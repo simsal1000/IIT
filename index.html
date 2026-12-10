@@ -360,6 +360,13 @@
     return arr;
   }
 
+  function splitItalianMeanings(itField) {
+    return String(itField)
+      .split("/")
+      .map(s => s.trim())
+      .filter(Boolean);
+  }
+
   function configureRangeOptions(total) {
     rangeSelect.innerHTML = "";
     const options = [{ value: "all", label: `Tutti i verbi (${total})` }];
@@ -415,11 +422,17 @@
   }
 
   function getQuestionConfig(current) {
+    const meanings = splitItalianMeanings(current.it);
+    const chosenMeaning = current.chosenIt || meanings[0] || current.it;
+    const perfInfo = current.perf ? ` (Perfekt: ${current.perf})` : "";
+
     if (current.qType === "trad_de_it") {
       return {
         badge: "Traduci in italiano",
         prompt: current.de,
-        expected: current.it,
+        acceptedAnswers: [current.it, ...meanings],
+        displayExpected: current.it,
+        feedbackExpected: current.it,
         placeholder: "Es. essere, andare...",
         label: "DE → IT",
         sourceLabel: current.de
@@ -428,17 +441,21 @@
     if (current.qType === "trad_it_de") {
       return {
         badge: "Traduci in tedesco",
-        prompt: current.it,
-        expected: current.de,
+        prompt: chosenMeaning,
+        acceptedAnswers: [current.de],
+        displayExpected: `${current.de}${perfInfo}`,
+        feedbackExpected: `${current.de}${perfInfo}`,
         placeholder: "Es. sein, gehen...",
         label: "IT → DE",
-        sourceLabel: current.it
+        sourceLabel: meanings.length > 1 ? `${chosenMeaning} (${current.it})` : chosenMeaning
       };
     }
     return {
       badge: "Scrivi il Perfekt (3ª pers. sing.)",
       prompt: current.de,
-      expected: current.perf,
+      acceptedAnswers: [current.perf],
+      displayExpected: current.perf,
+      feedbackExpected: current.perf,
       placeholder: "Es. ist gewesen, hat gemacht...",
       label: "Perfekt",
       sourceLabel: current.de
@@ -464,7 +481,9 @@
           mode === "mixed"
             ? mixedTypes[Math.floor(Math.random() * mixedTypes.length)]
             : mode;
-        return { ...item, qType };
+        const meanings = splitItalianMeanings(item.it);
+        const chosenIt = meanings[Math.floor(Math.random() * meanings.length)] || item.it;
+        return { ...item, qType, chosenIt };
       });
     }
 
@@ -510,7 +529,8 @@
 
     const current = deck[currentIndex];
     const cfg = getQuestionConfig(current);
-    const isCorrect = normalizza(userVal) === normalizza(cfg.expected);
+    const normUser = normalizza(userVal);
+    const isCorrect = cfg.acceptedAnswers.some(ans => normalizza(ans) === normUser);
 
     feedbackBox.classList.remove("hidden", "correct", "wrong");
 
@@ -518,10 +538,10 @@
       score++;
       document.getElementById("score-live").textContent = `Punti: ${score}`;
       feedbackBox.classList.add("correct");
-      feedbackBox.textContent = `Corretto! (${cfg.expected})`;
+      feedbackBox.textContent = `Corretto! (${cfg.feedbackExpected})`;
     } else {
       feedbackBox.classList.add("wrong");
-      feedbackBox.textContent = `Non esatto. Risposta corretta: "${cfg.expected}"`;
+      feedbackBox.textContent = `Non esatto. Risposta corretta: "${cfg.feedbackExpected}"`;
       errors.push({ ...current, userAnswer: userVal.trim() });
     }
 
@@ -554,7 +574,7 @@
       errors.forEach(err => {
         const cfg = getQuestionConfig(err);
         const li = document.createElement("li");
-        li.innerHTML = `<strong>${cfg.sourceLabel}</strong> (${cfg.label}): hai scritto <em>"${err.userAnswer}"</em> → corretto: <strong>${cfg.expected}</strong>`;
+        li.innerHTML = `<strong>${cfg.sourceLabel}</strong> (${cfg.label}): hai scritto <em>"${err.userAnswer}"</em> → corretto: <strong>${cfg.displayExpected}</strong>`;
         errorList.appendChild(li);
       });
     } else {
@@ -573,7 +593,13 @@
   });
 
   document.getElementById("retry-errors-btn").addEventListener("click", () => {
-    const retryDeck = errors.map(({ de, it, perf, qType }) => ({ de, it, perf, qType }));
+    const retryDeck = errors.map(({ de, it, perf, qType, chosenIt }) => ({
+      de,
+      it,
+      perf,
+      qType,
+      chosenIt
+    }));
     startSession(retryDeck);
   });
 
