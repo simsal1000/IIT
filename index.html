@@ -35,7 +35,6 @@
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      min-height: 100dvh;
     }
 
     .container {
@@ -549,6 +548,7 @@
   function getQuestionConfig(current) {
     const meanings = splitItalianMeanings(current.it);
     const fullItalian = current.it;
+    const isPerfMode = current.qType === "perf";
 
     if (current.qType === "trad_de_it") {
       return {
@@ -585,7 +585,7 @@
       badge: "Scrivi il Perfekt (3ª pers. sing.)",
       prompt: current.de,
       subPrompt: fullItalian,
-      showAux: true,
+      showAux: isPerfMode,
       acceptedAnswers: [current.perf],
       displayExpected: current.perf,
       correctHtml: `Corretto! "${current.perf}"`,
@@ -658,6 +658,7 @@
       auxButtons.forEach(btn => { btn.disabled = false; });
     } else {
       auxSelector.classList.add("hidden");
+      auxButtons.forEach(btn => { btn.disabled = true; });
     }
 
     answerInput.placeholder = cfg.placeholder;
@@ -677,7 +678,8 @@
 
     const current = deck[currentIndex];
     const cfg = getQuestionConfig(current);
-    const effectiveAnswer = cfg.showAux ? buildPerfektUserAnswer(rawVal) : rawVal.trim();
+    const useAux = current.qType === "perf" && cfg.showAux;
+    const effectiveAnswer = useAux ? buildPerfektUserAnswer(rawVal) : rawVal.trim();
     const normUser = normalizza(effectiveAnswer);
     const normAccepted = cfg.acceptedAnswers.map(normalizza);
     const isCorrect = normAccepted.includes(normUser);
@@ -757,7 +759,7 @@
   // Event Listeners
   auxButtons.forEach(btn => {
     btn.addEventListener("click", () => {
-      if (answered || btn.disabled) return;
+      if (answered || btn.disabled || deck[currentIndex]?.qType !== "perf") return;
       setAuxiliary(btn.getAttribute("data-aux"));
       answerInput.focus();
     });
