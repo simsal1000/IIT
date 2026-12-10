@@ -171,6 +171,41 @@
       line-height: 1.25;
     }
 
+    .verb-translation {
+      margin-top: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .aux-selector {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .aux-btn {
+      flex: 1;
+      margin: 0;
+      padding: 10px;
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .aux-btn:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .aux-btn.selected {
+      background: #eff6ff;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
     .umlaut-bar {
       display: flex;
       gap: 8px;
@@ -295,7 +330,15 @@
     <div style="text-align: center;">
       <span class="badge" id="question-type">Traduci in italiano</span>
     </div>
-    <div class="verb-display" id="verb-display">sein</div>
+    <div class="verb-display" id="verb-display">
+      <div id="verb-main">sein</div>
+      <div class="verb-translation hidden" id="verb-translation"></div>
+    </div>
+
+    <div class="aux-selector hidden" id="aux-selector">
+      <button type="button" class="aux-btn selected" data-aux="ist">ist</button>
+      <button type="button" class="aux-btn" data-aux="hat">hat</button>
+    </div>
 
     <input type="text" id="answer-input" placeholder="Scrivi la tua risposta..." autocomplete="off" />
 
@@ -339,6 +382,7 @@
   let errors = [];
   let answered = false;
   let retryUsedOnQuestion = false;
+  let selectedAux = "ist";
 
   const setupScreen = document.getElementById("setup-screen");
   const quizScreen = document.getElementById("quiz-screen");
@@ -348,6 +392,10 @@
   const startBtn = document.getElementById("start-btn");
   const subtitleInfo = document.getElementById("subtitle-info");
 
+  const verbMain = document.getElementById("verb-main");
+  const verbTranslation = document.getElementById("verb-translation");
+  const auxSelector = document.getElementById("aux-selector");
+  const auxButtons = document.querySelectorAll(".aux-btn");
   const answerInput = document.getElementById("answer-input");
   const feedbackBox = document.getElementById("feedback-box");
   const submitBtn = document.getElementById("submit-btn");
@@ -371,7 +419,6 @@
     const lenDiff = Math.abs(userNorm.length - expectedNorm.length);
     if (lenDiff > 1) return false;
 
-    // Stessa lunghezza: esattamente 1 carattere diverso
     if (userNorm.length === expectedNorm.length) {
       let diffs = 0;
       for (let i = 0; i < userNorm.length; i++) {
@@ -383,7 +430,6 @@
       return diffs === 1;
     }
 
-    // Lunghezza differente di 1: 1 inserimento o 1 cancellazione
     const longer = userNorm.length > expectedNorm.length ? userNorm : expectedNorm;
     const shorter = userNorm.length > expectedNorm.length ? expectedNorm : userNorm;
 
@@ -419,6 +465,22 @@
       .split("/")
       .map(s => s.trim())
       .filter(Boolean);
+  }
+
+  function setAuxiliary(aux) {
+    selectedAux = aux;
+    auxButtons.forEach(btn => {
+      btn.classList.toggle("selected", btn.getAttribute("data-aux") === aux);
+    });
+  }
+
+  function buildPerfektUserAnswer(rawInput) {
+    const trimmed = rawInput.trim();
+    const norm = normalizza(trimmed);
+    if (norm.startsWith("ist ") || norm.startsWith("hat ")) {
+      return trimmed;
+    }
+    return `${selectedAux} ${trimmed}`;
   }
 
   function configureRangeOptions(total) {
@@ -492,6 +554,8 @@
       return {
         badge: "Traduci in italiano",
         prompt: current.de,
+        subPrompt: "",
+        showAux: false,
         acceptedAnswers: [fullItalian, ...meanings],
         displayExpected: fullItalian,
         correctHtml: `Corretto! "${fullItalian}"`,
@@ -506,6 +570,8 @@
       return {
         badge: "Traduci in tedesco",
         prompt: fullItalian,
+        subPrompt: "",
+        showAux: false,
         acceptedAnswers: [current.de],
         displayExpected: `${current.de}${current.perf ? ` (Perfetto = "${current.perf}")` : ""}`,
         correctHtml: `Corretto! "${current.de}"${perfLine}`,
@@ -518,13 +584,15 @@
     return {
       badge: "Scrivi il Perfekt (3ª pers. sing.)",
       prompt: current.de,
+      subPrompt: fullItalian,
+      showAux: true,
       acceptedAnswers: [current.perf],
       displayExpected: current.perf,
       correctHtml: `Corretto! "${current.perf}"`,
       wrongHtml: `Sbagliato! Risposta corretta: "${current.perf}"`,
-      placeholder: "Es. ist gewesen, hat gemacht...",
+      placeholder: "Es. gewesen, gemacht...",
       label: "Perfekt",
-      sourceLabel: current.de
+      sourceLabel: `${current.de} (${fullItalian})`
     };
   }
 
@@ -565,6 +633,8 @@
   function renderQuestion() {
     answered = false;
     retryUsedOnQuestion = false;
+    setAuxiliary("ist");
+
     const current = deck[currentIndex];
     const cfg = getQuestionConfig(current);
 
@@ -573,7 +643,23 @@
     document.getElementById("progress-fill").style.width = `${(currentIndex / deck.length) * 100}%`;
 
     document.getElementById("question-type").textContent = cfg.badge;
-    document.getElementById("verb-display").textContent = cfg.prompt;
+    verbMain.textContent = cfg.prompt;
+
+    if (cfg.subPrompt) {
+      verbTranslation.textContent = cfg.subPrompt;
+      verbTranslation.classList.remove("hidden");
+    } else {
+      verbTranslation.textContent = "";
+      verbTranslation.classList.add("hidden");
+    }
+
+    if (cfg.showAux) {
+      auxSelector.classList.remove("hidden");
+      auxButtons.forEach(btn => { btn.disabled = false; });
+    } else {
+      auxSelector.classList.add("hidden");
+    }
+
     answerInput.placeholder = cfg.placeholder;
     answerInput.value = "";
     answerInput.disabled = false;
@@ -586,12 +672,13 @@
 
   function checkAnswer() {
     if (answered) return;
-    const userVal = answerInput.value;
-    if (!userVal.trim()) return;
+    const rawVal = answerInput.value;
+    if (!rawVal.trim()) return;
 
     const current = deck[currentIndex];
     const cfg = getQuestionConfig(current);
-    const normUser = normalizza(userVal);
+    const effectiveAnswer = cfg.showAux ? buildPerfektUserAnswer(rawVal) : rawVal.trim();
+    const normUser = normalizza(effectiveAnswer);
     const normAccepted = cfg.acceptedAnswers.map(normalizza);
     const isCorrect = normAccepted.includes(normUser);
 
@@ -600,6 +687,7 @@
     if (isCorrect) {
       answered = true;
       answerInput.disabled = true;
+      auxButtons.forEach(btn => { btn.disabled = true; });
       score++;
       document.getElementById("score-live").textContent = `Punti: ${score}`;
       feedbackBox.classList.add("correct");
@@ -624,9 +712,10 @@
 
     answered = true;
     answerInput.disabled = true;
+    auxButtons.forEach(btn => { btn.disabled = true; });
     feedbackBox.classList.add("wrong");
     feedbackBox.innerHTML = cfg.wrongHtml;
-    errors.push({ ...current, userAnswer: userVal.trim() });
+    errors.push({ ...current, userAnswer: effectiveAnswer });
 
     submitBtn.classList.add("hidden");
     nextBtn.classList.remove("hidden");
@@ -666,6 +755,14 @@
   }
 
   // Event Listeners
+  auxButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (answered || btn.disabled) return;
+      setAuxiliary(btn.getAttribute("data-aux"));
+      answerInput.focus();
+    });
+  });
+
   submitBtn.addEventListener("click", checkAnswer);
   nextBtn.addEventListener("click", nextQuestion);
 
