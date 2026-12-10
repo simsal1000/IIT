@@ -157,7 +157,7 @@
     }
 
     .verb-display {
-      font-size: 2rem;
+      font-size: 1.75rem;
       font-weight: 700;
       margin: 4px 0 18px 0;
       text-align: center;
@@ -165,6 +165,7 @@
       background: #f8fafc;
       border-radius: 12px;
       border: 1px solid var(--border);
+      line-height: 1.25;
     }
 
     .umlaut-bar {
@@ -432,16 +433,16 @@
 
   function getQuestionConfig(current) {
     const meanings = splitItalianMeanings(current.it);
-    const chosenMeaning = current.chosenIt || meanings[0] || current.it;
+    const fullItalian = current.it;
     const perfInfo = current.perf ? ` (Perfekt: ${current.perf})` : "";
 
     if (current.qType === "trad_de_it") {
       return {
         badge: "Traduci in italiano",
         prompt: current.de,
-        acceptedAnswers: [current.it, ...meanings],
-        displayExpected: current.it,
-        feedbackExpected: current.it,
+        acceptedAnswers: [fullItalian, ...meanings],
+        displayExpected: fullItalian,
+        feedbackExpected: fullItalian,
         placeholder: "Es. essere, andare...",
         label: "DE → IT",
         sourceLabel: current.de
@@ -450,13 +451,13 @@
     if (current.qType === "trad_it_de") {
       return {
         badge: "Traduci in tedesco",
-        prompt: chosenMeaning,
+        prompt: fullItalian,
         acceptedAnswers: [current.de],
         displayExpected: `${current.de}${perfInfo}`,
         feedbackExpected: `${current.de}${perfInfo}`,
         placeholder: "Es. sein, gehen...",
         label: "IT → DE",
-        sourceLabel: meanings.length > 1 ? `${chosenMeaning} (${current.it})` : chosenMeaning
+        sourceLabel: fullItalian
       };
     }
     return {
@@ -490,9 +491,7 @@
           mode === "mixed"
             ? mixedTypes[Math.floor(Math.random() * mixedTypes.length)]
             : mode;
-        const meanings = splitItalianMeanings(item.it);
-        const chosenIt = meanings[Math.floor(Math.random() * meanings.length)] || item.it;
-        return { ...item, qType, chosenIt };
+        return { ...item, qType };
       });
     }
 
@@ -601,12 +600,11 @@
   });
 
   document.getElementById("retry-errors-btn").addEventListener("click", () => {
-    const retryDeck = errors.map(({ de, it, perf, qType, chosenIt }) => ({
+    const retryDeck = errors.map(({ de, it, perf, qType }) => ({
       de,
       it,
       perf,
-      qType,
-      chosenIt
+      qType
     }));
     startSession(retryDeck);
   });
