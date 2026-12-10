@@ -118,7 +118,7 @@
     }
 
     .hidden {
-      display: none;
+      display: none !important;
     }
 
     /* Quiz Header & Progress */
@@ -473,6 +473,13 @@
     });
   }
 
+  function syncAuxVisibility(isPerf) {
+    auxSelector.classList.toggle("hidden", !isPerf);
+    auxButtons.forEach(btn => {
+      btn.disabled = !isPerf;
+    });
+  }
+
   function buildPerfektUserAnswer(rawInput) {
     const trimmed = rawInput.trim();
     const norm = normalizza(trimmed);
@@ -637,6 +644,7 @@
 
     const current = deck[currentIndex];
     const cfg = getQuestionConfig(current);
+    const isPerf = current.qType === "perf" && cfg.showAux;
 
     document.getElementById("progress-text").textContent = `Domanda ${currentIndex + 1} di ${deck.length}`;
     document.getElementById("score-live").textContent = `Punti: ${score}`;
@@ -653,13 +661,7 @@
       verbTranslation.classList.add("hidden");
     }
 
-    if (cfg.showAux) {
-      auxSelector.classList.remove("hidden");
-      auxButtons.forEach(btn => { btn.disabled = false; });
-    } else {
-      auxSelector.classList.add("hidden");
-      auxButtons.forEach(btn => { btn.disabled = true; });
-    }
+    syncAuxVisibility(isPerf);
 
     answerInput.placeholder = cfg.placeholder;
     answerInput.value = "";
