@@ -41,7 +41,7 @@
   { "de": "spielen", "it": "giocare / suonare", "perf": "hat gespielt" },
   { "de": "arbeiten", "it": "lavorare / funzionare", "perf": "hat gearbeitet" },
   { "de": "brauchen", "it": "avere bisogno / occorrere", "perf": "hat gebraucht" },
-  { "de": "folgen", "it": "seguire / succedere", "ist gefolgt" },
+  { "de": "folgen", "it": "seguire / succedere", "perf": "ist gefolgt" },
   { "de": "lernen", "it": "imparare / studiare", "perf": "hat gelernt" },
   { "de": "bestehen", "it": "superare / esistere", "perf": "hat bestanden" },
   { "de": "verstehen", "it": "capire / comprendere", "perf": "hat verstanden" },
