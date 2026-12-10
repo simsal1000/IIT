@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Allenamento Verbi Tedeschi (Top 100)</title>
+  <title>Allenamento Verbi Tedeschi</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -97,8 +97,13 @@
       margin-top: 8px;
     }
 
-    button:hover {
+    button:hover:not(:disabled) {
       background: var(--primary-hover);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     button.secondary {
@@ -106,7 +111,7 @@
       color: var(--text);
     }
 
-    button.secondary:hover {
+    button.secondary:hover:not(:disabled) {
       background: #cbd5e1;
     }
 
@@ -238,25 +243,22 @@
 <body>
 
 <div class="container">
-  <h1>Verbi Tedeschi Top 100</h1>
-  <div class="subtitle">Allenati con traduzione e Perfekt</div>
+  <h1>Verbi Tedeschi</h1>
+  <div class="subtitle" id="subtitle-info">Caricamento lista verbi in corso...</div>
 
   <!-- SCHERMATA INIZIALE -->
   <div id="setup-screen">
     <div class="form-group">
       <label for="range-select">Fascia di verbi</label>
-      <select id="range-select">
-        <option value="all">Tutti i 100 verbi</option>
-        <option value="first50">Primi 50 (Livello Base)</option>
-        <option value="second50">Dal 51 al 100 (Livello Intermedio)</option>
-      </select>
+      <select id="range-select"></select>
     </div>
 
     <div class="form-group">
       <label for="mode-select">Modalità di allenamento</label>
       <select id="mode-select">
-        <option value="mixed">Mista (Traduzione + Perfekt)</option>
-        <option value="trad">Solo Traduzione (Tedesco → Italiano)</option>
+        <option value="mixed">Mista (DE → IT, IT → DE, Perfekt)</option>
+        <option value="trad_de_it">Traduzione Tedesco → Italiano</option>
+        <option value="trad_it_de">Traduzione Italiano → Tedesco</option>
         <option value="perf">Solo Perfekt (es. ist gewesen / hat gemacht)</option>
       </select>
     </div>
@@ -266,7 +268,7 @@
       <input type="number" id="count-input" min="1" max="100" value="15" />
     </div>
 
-    <button id="start-btn">Inizia Allenamento</button>
+    <button id="start-btn" disabled>Caricamento...</button>
   </div>
 
   <!-- SCHERMATA QUIZ -->
@@ -317,113 +319,9 @@
 </div>
 
 <script>
-  const VERBI = [
-    // 1 - 25
-    { de: "sein", it: "essere", perf: "ist gewesen" },
-    { de: "haben", it: "avere", perf: "hat gehabt" },
-    { de: "werden", it: "diventare", perf: "ist geworden" },
-    { de: "können", it: "potere", perf: "hat gekonnt" },
-    { de: "müssen", it: "dovere", perf: "hat gemusst" },
-    { de: "sagen", it: "dire", perf: "hat gesagt" },
-    { de: "machen", it: "fare", perf: "hat gemacht" },
-    { de: "geben", it: "dare", perf: "hat gegeben" },
-    { de: "kommen", it: "venire", perf: "ist gekommen" },
-    { de: "sollen", it: "dovere", perf: "hat gesollt" },
-    { de: "wollen", it: "volere", perf: "hat gewollt" },
-    { de: "gehen", it: "andare", perf: "ist gegangen" },
-    { de: "wissen", it: "sapere", perf: "hat gewusst" },
-    { de: "sehen", it: "vedere", perf: "hat gesehen" },
-    { de: "lassen", it: "lasciare", perf: "hat gelassen" },
-    { de: "stehen", it: "stare in piedi", perf: "hat gestanden" },
-    { de: "finden", it: "trovare", perf: "hat gefunden" },
-    { de: "bleiben", it: "rimanere", perf: "ist geblieben" },
-    { de: "liegen", it: "giacere", perf: "hat gelegen" },
-    { de: "heißen", it: "chiamarsi", perf: "hat geheißen" },
-    { de: "denken", it: "pensare", perf: "hat gedacht" },
-    { de: "nehmen", it: "prendere", perf: "hat genommen" },
-    { de: "tun", it: "fare", perf: "hat getan" },
-    { de: "dürfen", it: "potere", perf: "hat gedurft" },
-    { de: "glauben", it: "credere", perf: "hat geglaubt" },
-    // 26 - 50
-    { de: "halten", it: "tenere", perf: "hat gehalten" },
-    { de: "nennen", it: "nominare", perf: "hat genannt" },
-    { de: "mögen", it: "piacere", perf: "hat gemocht" },
-    { de: "zeigen", it: "mostrare", perf: "hat gezeigt" },
-    { de: "führen", it: "condurre", perf: "hat geführt" },
-    { de: "sprechen", it: "parlare", perf: "hat gesprochen" },
-    { de: "bringen", it: "portare", perf: "hat gebracht" },
-    { de: "leben", it: "vivere", perf: "hat gelebt" },
-    { de: "fahren", it: "andare", perf: "ist gefahren" },
-    { de: "meinen", it: "pensare", perf: "hat gemeint" },
-    { de: "fragen", it: "chiedere", perf: "hat gefragt" },
-    { de: "kennen", it: "conoscere", perf: "hat gekannt" },
-    { de: "gelten", it: "valere", perf: "hat gegolten" },
-    { de: "stellen", it: "mettere", perf: "hat gestellt" },
-    { de: "spielen", it: "giocare", perf: "hat gespielt" },
-    { de: "arbeiten", it: "lavorare", perf: "hat gearbeitet" },
-    { de: "brauchen", it: "avere bisogno", perf: "hat gebraucht" },
-    { de: "folgen", it: "seguire", perf: "ist gefolgt" },
-    { de: "lernen", it: "imparare", perf: "hat gelernt" },
-    { de: "bestehen", it: "superare", perf: "hat bestanden" },
-    { de: "verstehen", it: "capire", perf: "hat verstanden" },
-    { de: "setzen", it: "mettere", perf: "hat gesetzt" },
-    { de: "bekommen", it: "ricevere", perf: "hat bekommen" },
-    { de: "beginnen", it: "iniziare", perf: "hat begonnen" },
-    { de: "erzählen", it: "raccontare", perf: "hat erzählt" },
-    // 51 - 75
-    { de: "versuchen", it: "provare", perf: "hat versucht" },
-    { de: "schreiben", it: "scrivere", perf: "hat geschrieben" },
-    { de: "laufen", it: "correre", perf: "ist gelaufen" },
-    { de: "erklären", it: "spiegare", perf: "hat erklärt" },
-    { de: "entsprechen", it: "corrispondere", perf: "hat entsprochen" },
-    { de: "sitzen", it: "stare seduto", perf: "hat gesessen" },
-    { de: "ziehen", it: "tirare", perf: "hat gezogen" },
-    { de: "scheinen", it: "sembrare", perf: "hat geschienen" },
-    { de: "fallen", it: "cadere", perf: "ist gefallen" },
-    { de: "gehören", it: "appartenere", perf: "hat gehört" },
-    { de: "entstehen", it: "nascere", perf: "ist entstanden" },
-    { de: "erhalten", it: "ricevere", perf: "hat erhalten" },
-    { de: "treffen", it: "incontrare", perf: "hat getroffen" },
-    { de: "suchen", it: "cercare", perf: "hat gesucht" },
-    { de: "legen", it: "posare", perf: "hat gelegt" },
-    { de: "vorstellen", it: "presentare", perf: "hat vorgestellt" },
-    { de: "handeln", it: "agire", perf: "hat gehandelt" },
-    { de: "erreichen", it: "raggiungere", perf: "hat erreicht" },
-    { de: "tragen", it: "portare", perf: "hat getragen" },
-    { de: "schaffen", it: "creare", perf: "hat geschaffen" },
-    { de: "lesen", it: "leggere", perf: "hat gelesen" },
-    { de: "verlieren", it: "perdere", perf: "hat verloren" },
-    { de: "darstellen", it: "rappresentare", perf: "hat dargestellt" },
-    { de: "erkennen", it: "riconoscere", perf: "hat erkannt" },
-    { de: "entwickeln", it: "sviluppare", perf: "hat entwickelt" },
-    // 76 - 100
-    { de: "reden", it: "parlare", perf: "hat geredet" },
-    { de: "aussehen", it: "sembrare", perf: "hat ausgesehen" },
-    { de: "erscheinen", it: "apparire", perf: "ist erschienen" },
-    { de: "bilden", it: "formare", perf: "hat gebildet" },
-    { de: "anfangen", it: "iniziare", perf: "hat angefangen" },
-    { de: "erwarten", it: "aspettarsi", perf: "hat erwartet" },
-    { de: "wohnen", it: "abitare", perf: "hat gewohnt" },
-    { de: "betreffen", it: "riguardare", perf: "hat betroffen" },
-    { de: "warten", it: "aspettare", perf: "hat gewartet" },
-    { de: "vergehen", it: "passare", perf: "ist vergangen" },
-    { de: "helfen", it: "aiutare", perf: "hat geholfen" },
-    { de: "gewinnen", it: "vincere", perf: "hat gewonnen" },
-    { de: "schließen", it: "chiudere", perf: "hat geschlossen" },
-    { de: "fühlen", it: "sentire", perf: "hat gefühlt" },
-    { de: "bieten", it: "offrire", perf: "hat geboten" },
-    { de: "interessieren", it: "interessare", perf: "hat interessiert" },
-    { de: "erinnern", it: "ricordare", perf: "hat erinnert" },
-    { de: "ergeben", it: "risultare", perf: "hat ergeben" },
-    { de: "anbieten", it: "offrire", perf: "hat angeboten" },
-    { de: "studieren", it: "studiare", perf: "hat studiert" },
-    { de: "verbinden", it: "collegare", perf: "hat verbunden" },
-    { de: "ansehen", it: "guardare", perf: "hat angesehen" },
-    { de: "fehlen", it: "mancare", perf: "hat gefehlt" },
-    { de: "bedeuten", it: "significare", perf: "hat bedeutet" },
-    { de: "vergleichen", it: "confrontare", perf: "hat verglichen" }
-  ];
+  const DATA_URL = "./verbi.json";
 
+  let verbi = [];
   let deck = [];
   let currentIndex = 0;
   let score = 0;
@@ -433,6 +331,10 @@
   const setupScreen = document.getElementById("setup-screen");
   const quizScreen = document.getElementById("quiz-screen");
   const resultScreen = document.getElementById("result-screen");
+  const rangeSelect = document.getElementById("range-select");
+  const countInput = document.getElementById("count-input");
+  const startBtn = document.getElementById("start-btn");
+  const subtitleInfo = document.getElementById("subtitle-info");
 
   const answerInput = document.getElementById("answer-input");
   const feedbackBox = document.getElementById("feedback-box");
@@ -458,23 +360,110 @@
     return arr;
   }
 
+  function configureRangeOptions(total) {
+    rangeSelect.innerHTML = "";
+    const options = [{ value: "all", label: `Tutti i verbi (${total})` }];
+
+    if (total >= 50) {
+      options.push({ value: "first50", label: "Primi 50 (Livello Base)" });
+    }
+    if (total > 50) {
+      options.push({ value: "from51", label: `Dal 51 al ${total} (Livello Intermedio)` });
+    }
+
+    for (const opt of options) {
+      const el = document.createElement("option");
+      el.value = opt.value;
+      el.textContent = opt.label;
+      rangeSelect.appendChild(el);
+    }
+
+    countInput.max = total;
+    countInput.value = Math.min(15, total);
+  }
+
+  async function loadVerbi() {
+    try {
+      const res = await fetch(`${DATA_URL}?v=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      if (!Array.isArray(data) || data.length === 0) {
+        throw new Error("Il file verbi.json è vuoto o non è un array valido.");
+      }
+
+      verbi = data;
+      configureRangeOptions(verbi.length);
+      subtitleInfo.textContent = `${verbi.length} verbi caricati da verbi.json`;
+      startBtn.disabled = false;
+      startBtn.textContent = "Inizia Allenamento";
+    } catch (err) {
+      subtitleInfo.textContent = "Errore nel caricamento di verbi.json";
+      startBtn.textContent = "Riprova caricamento";
+      startBtn.disabled = false;
+      startBtn.onclick = loadVerbi;
+      console.error(err);
+    }
+  }
+
+  function getSelectedPool() {
+    const range = rangeSelect.value;
+    if (range === "first50") return verbi.slice(0, 50);
+    if (range === "from51") return verbi.slice(50);
+    return verbi;
+  }
+
+  function getQuestionConfig(current) {
+    if (current.qType === "trad_de_it") {
+      return {
+        badge: "Traduci in italiano",
+        prompt: current.de,
+        expected: current.it,
+        placeholder: "Es. essere, andare...",
+        label: "DE → IT",
+        sourceLabel: current.de
+      };
+    }
+    if (current.qType === "trad_it_de") {
+      return {
+        badge: "Traduci in tedesco",
+        prompt: current.it,
+        expected: current.de,
+        placeholder: "Es. sein, gehen...",
+        label: "IT → DE",
+        sourceLabel: current.it
+      };
+    }
+    return {
+      badge: "Scrivi il Perfekt (3ª pers. sing.)",
+      prompt: current.de,
+      expected: current.perf,
+      placeholder: "Es. ist gewesen, hat gemacht...",
+      label: "Perfekt",
+      sourceLabel: current.de
+    };
+  }
+
   function startSession(customDeck = null) {
+    if (!verbi.length) return;
+
     if (customDeck) {
       deck = shuffle(customDeck);
     } else {
-      const range = document.getElementById("range-select").value;
       const mode = document.getElementById("mode-select").value;
-      let count = parseInt(document.getElementById("count-input").value, 10) || 15;
-
-      let pool = VERBI;
-      if (range === "first50") pool = VERBI.slice(0, 50);
-      if (range === "second50") pool = VERBI.slice(50);
+      const pool = getSelectedPool();
+      let count = parseInt(countInput.value, 10) || 15;
 
       count = Math.min(Math.max(1, count), pool.length);
       const selected = shuffle(pool).slice(0, count);
+      const mixedTypes = ["trad_de_it", "trad_it_de", "perf"];
 
       deck = selected.map(item => {
-        const qType = mode === "mixed" ? (Math.random() < 0.5 ? "trad" : "perf") : mode;
+        const qType =
+          mode === "mixed"
+            ? mixedTypes[Math.floor(Math.random() * mixedTypes.length)]
+            : mode;
         return { ...item, qType };
       });
     }
@@ -493,21 +482,15 @@
   function renderQuestion() {
     answered = false;
     const current = deck[currentIndex];
+    const cfg = getQuestionConfig(current);
 
     document.getElementById("progress-text").textContent = `Domanda ${currentIndex + 1} di ${deck.length}`;
     document.getElementById("score-live").textContent = `Punti: ${score}`;
     document.getElementById("progress-fill").style.width = `${(currentIndex / deck.length) * 100}%`;
 
-    const badge = document.getElementById("question-type");
-    if (current.qType === "trad") {
-      badge.textContent = "Traduci in italiano";
-      answerInput.placeholder = "Es. essere, andare...";
-    } else {
-      badge.textContent = "Scrivi il Perfekt (3ª pers. sing.)";
-      answerInput.placeholder = "Es. ist gewesen, hat gemacht...";
-    }
-
-    document.getElementById("verb-display").textContent = current.de;
+    document.getElementById("question-type").textContent = cfg.badge;
+    document.getElementById("verb-display").textContent = cfg.prompt;
+    answerInput.placeholder = cfg.placeholder;
     answerInput.value = "";
     answerInput.disabled = false;
     answerInput.focus();
@@ -526,8 +509,8 @@
     answerInput.disabled = true;
 
     const current = deck[currentIndex];
-    const expected = current.qType === "trad" ? current.it : current.perf;
-    const isCorrect = normalizza(userVal) === normalizza(expected);
+    const cfg = getQuestionConfig(current);
+    const isCorrect = normalizza(userVal) === normalizza(cfg.expected);
 
     feedbackBox.classList.remove("hidden", "correct", "wrong");
 
@@ -535,10 +518,10 @@
       score++;
       document.getElementById("score-live").textContent = `Punti: ${score}`;
       feedbackBox.classList.add("correct");
-      feedbackBox.textContent = `Corretto! (${expected})`;
+      feedbackBox.textContent = `Corretto! (${cfg.expected})`;
     } else {
       feedbackBox.classList.add("wrong");
-      feedbackBox.textContent = `Non esatto. Risposta corretta: "${expected}"`;
+      feedbackBox.textContent = `Non esatto. Risposta corretta: "${cfg.expected}"`;
       errors.push({ ...current, userAnswer: userVal.trim() });
     }
 
@@ -569,10 +552,9 @@
     if (errors.length > 0) {
       errorsContainer.classList.remove("hidden");
       errors.forEach(err => {
-        const expected = err.qType === "trad" ? err.it : err.perf;
-        const label = err.qType === "trad" ? "Traduzione" : "Perfekt";
+        const cfg = getQuestionConfig(err);
         const li = document.createElement("li");
-        li.innerHTML = `<strong>${err.de}</strong> (${label}): hai scritto <em>"${err.userAnswer}"</em> → corretto: <strong>${expected}</strong>`;
+        li.innerHTML = `<strong>${cfg.sourceLabel}</strong> (${cfg.label}): hai scritto <em>"${err.userAnswer}"</em> → corretto: <strong>${cfg.expected}</strong>`;
         errorList.appendChild(li);
       });
     } else {
@@ -581,7 +563,7 @@
   }
 
   // Event Listeners
-  document.getElementById("start-btn").addEventListener("click", () => startSession());
+  startBtn.addEventListener("click", () => startSession());
   submitBtn.addEventListener("click", checkAnswer);
   nextBtn.addEventListener("click", nextQuestion);
 
@@ -595,7 +577,6 @@
     startSession(retryDeck);
   });
 
-  // Invio da tastiera per verificare o andare avanti
   document.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && !quizScreen.classList.contains("hidden")) {
       e.preventDefault();
@@ -607,7 +588,6 @@
     }
   });
 
-  // Pulsanti caratteri speciali tedeschi
   document.querySelectorAll(".umlaut-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       if (answerInput.disabled) return;
@@ -620,6 +600,8 @@
       answerInput.setSelectionRange(start + 1, start + 1);
     });
   });
+
+  loadVerbi();
 </script>
 
 </body>
