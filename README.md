@@ -1,2 +1,0 @@
-# IIT
-Impara il tedesco
