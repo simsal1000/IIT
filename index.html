@@ -195,6 +195,7 @@
       border-radius: 10px;
       font-weight: 500;
       font-size: 0.95rem;
+      line-height: 1.45;
     }
 
     .feedback.correct {
@@ -434,7 +435,6 @@
   function getQuestionConfig(current) {
     const meanings = splitItalianMeanings(current.it);
     const fullItalian = current.it;
-    const perfInfo = current.perf ? ` (Perfekt: ${current.perf})` : "";
 
     if (current.qType === "trad_de_it") {
       return {
@@ -442,19 +442,22 @@
         prompt: current.de,
         acceptedAnswers: [fullItalian, ...meanings],
         displayExpected: fullItalian,
-        feedbackExpected: fullItalian,
+        correctHtml: `Corretto! "${fullItalian}"`,
+        wrongHtml: `Sbagliato! Risposta corretta: "${fullItalian}"`,
         placeholder: "Es. essere, andare...",
         label: "DE → IT",
         sourceLabel: current.de
       };
     }
     if (current.qType === "trad_it_de") {
+      const perfLine = current.perf ? `<br>Perfetto = "${current.perf}"` : "";
       return {
         badge: "Traduci in tedesco",
         prompt: fullItalian,
         acceptedAnswers: [current.de],
-        displayExpected: `${current.de}${perfInfo}`,
-        feedbackExpected: `${current.de}${perfInfo}`,
+        displayExpected: `${current.de}${current.perf ? ` (Perfetto = "${current.perf}")` : ""}`,
+        correctHtml: `Corretto! "${current.de}"${perfLine}`,
+        wrongHtml: `Sbagliato! Risposta corretta: "${current.de}"${perfLine}`,
         placeholder: "Es. sein, gehen...",
         label: "IT → DE",
         sourceLabel: fullItalian
@@ -465,7 +468,8 @@
       prompt: current.de,
       acceptedAnswers: [current.perf],
       displayExpected: current.perf,
-      feedbackExpected: current.perf,
+      correctHtml: `Corretto! "${current.perf}"`,
+      wrongHtml: `Sbagliato! Risposta corretta: "${current.perf}"`,
       placeholder: "Es. ist gewesen, hat gemacht...",
       label: "Perfekt",
       sourceLabel: current.de
@@ -546,10 +550,10 @@
       score++;
       document.getElementById("score-live").textContent = `Punti: ${score}`;
       feedbackBox.classList.add("correct");
-      feedbackBox.textContent = `Corretto! (${cfg.feedbackExpected})`;
+      feedbackBox.innerHTML = cfg.correctHtml;
     } else {
       feedbackBox.classList.add("wrong");
-      feedbackBox.textContent = `Non esatto. Risposta corretta: "${cfg.feedbackExpected}"`;
+      feedbackBox.innerHTML = cfg.wrongHtml;
       errors.push({ ...current, userAnswer: userVal.trim() });
     }
 
