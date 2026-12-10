@@ -14,6 +14,9 @@
       --primary-hover: #1d4ed8;
       --success: #16a34a;
       --success-bg: #dcfce7;
+      --warning: #a16207;
+      --warning-bg: #fef9c3;
+      --warning-border: #fde047;
       --error: #dc2626;
       --error-bg: #fee2e2;
       --border: #e2e8f0;
@@ -203,6 +206,12 @@
       color: var(--success);
     }
 
+    .feedback.retry {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+    }
+
     .feedback.wrong {
       background: var(--error-bg);
       color: var(--error);
@@ -329,6 +338,7 @@
   let score = 0;
   let errors = [];
   let answered = false;
+  let retryUsedOnQuestion = false;
 
   const setupScreen = document.getElementById("setup-screen");
   const quizScreen = document.getElementById("quiz-screen");
@@ -351,6 +361,48 @@
       .replace(/ß/g, "ss")
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function isOneLetterOff(userNorm, expectedNorm) {
+    if (!userNorm || !expectedNorm || userNorm === expectedNorm) {
+      return false;
+    }
+
+    const lenDiff = Math.abs(userNorm.length - expectedNorm.length);
+    if (lenDiff > 1) return false;
+
+    // Stessa lunghezza: esattamente 1 carattere diverso
+    if (userNorm.length === expectedNorm.length) {
+      let diffs = 0;
+      for (let i = 0; i < userNorm.length; i++) {
+        if (userNorm[i] !== expectedNorm[i]) {
+          diffs++;
+          if (diffs > 1) return false;
+        }
+      }
+      return diffs === 1;
+    }
+
+    // Lunghezza differente di 1: 1 inserimento o 1 cancellazione
+    const longer = userNorm.length > expectedNorm.length ? userNorm : expectedNorm;
+    const shorter = userNorm.length > expectedNorm.length ? expectedNorm : userNorm;
+
+    let i = 0;
+    let j = 0;
+    let diffs = 0;
+
+    while (i < longer.length && j < shorter.length) {
+      if (longer[i] === shorter[j]) {
+        i++;
+        j++;
+      } else {
+        diffs++;
+        if (diffs > 1) return false;
+        i++;
+      }
+    }
+
+    return true;
   }
 
   function shuffle(array) {
@@ -512,6 +564,7 @@
 
   function renderQuestion() {
     answered = false;
+    retryUsedOnQuestion = false;
     const current = deck[currentIndex];
     const cfg = getQuestionConfig(current);
 
@@ -536,26 +589,44 @@
     const userVal = answerInput.value;
     if (!userVal.trim()) return;
 
-    answered = true;
-    answerInput.disabled = true;
-
     const current = deck[currentIndex];
     const cfg = getQuestionConfig(current);
     const normUser = normalizza(userVal);
-    const isCorrect = cfg.acceptedAnswers.some(ans => normalizza(ans) === normUser);
+    const normAccepted = cfg.acceptedAnswers.map(normalizza);
+    const isCorrect = normAccepted.includes(normUser);
 
-    feedbackBox.classList.remove("hidden", "correct", "wrong");
+    feedbackBox.classList.remove("hidden", "correct", "retry", "wrong");
 
     if (isCorrect) {
+      answered = true;
+      answerInput.disabled = true;
       score++;
       document.getElementById("score-live").textContent = `Punti: ${score}`;
       feedbackBox.classList.add("correct");
       feedbackBox.innerHTML = cfg.correctHtml;
-    } else {
-      feedbackBox.classList.add("wrong");
-      feedbackBox.innerHTML = cfg.wrongHtml;
-      errors.push({ ...current, userAnswer: userVal.trim() });
+      submitBtn.classList.add("hidden");
+      nextBtn.classList.remove("hidden");
+      nextBtn.textContent = currentIndex === deck.length - 1 ? "Vedi risultati" : "Prossima domanda →";
+      return;
     }
+
+    const closeMatch = !retryUsedOnQuestion && normAccepted.some(ans => isOneLetterOff(normUser, ans));
+
+    if (closeMatch) {
+      retryUsedOnQuestion = true;
+      feedbackBox.classList.add("retry");
+      feedbackBox.innerHTML = "Riprova!";
+      answerInput.disabled = false;
+      answerInput.focus();
+      answerInput.select();
+      return;
+    }
+
+    answered = true;
+    answerInput.disabled = true;
+    feedbackBox.classList.add("wrong");
+    feedbackBox.innerHTML = cfg.wrongHtml;
+    errors.push({ ...current, userAnswer: userVal.trim() });
 
     submitBtn.classList.add("hidden");
     nextBtn.classList.remove("hidden");
