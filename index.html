@@ -393,11 +393,19 @@
     try {
       const res = await fetch(`${DATA_URL}?v=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) {
-        throw new Error(`HTTP ${res.status}`);
+        throw new Error(`HTTP ${res.status} su verbi.json`);
       }
-      const data = await res.json();
+
+      const rawText = await res.text();
+      let data;
+      try {
+        data = JSON.parse(rawText);
+      } catch (parseErr) {
+        throw new Error(`JSON non valido (${parseErr.message})`);
+      }
+
       if (!Array.isArray(data) || data.length === 0) {
-        throw new Error("Il file verbi.json è vuoto o non è un array valido.");
+        throw new Error("Il file verbi.json non contiene un elenco di verbi.");
       }
 
       verbi = data;
@@ -405,8 +413,9 @@
       subtitleInfo.textContent = `${verbi.length} verbi caricati da verbi.json`;
       startBtn.disabled = false;
       startBtn.textContent = "Inizia Allenamento";
+      startBtn.onclick = () => startSession();
     } catch (err) {
-      subtitleInfo.textContent = "Errore nel caricamento di verbi.json";
+      subtitleInfo.textContent = `Errore nel caricamento di verbi.json: ${err.message}`;
       startBtn.textContent = "Riprova caricamento";
       startBtn.disabled = false;
       startBtn.onclick = loadVerbi;
@@ -583,7 +592,6 @@
   }
 
   // Event Listeners
-  startBtn.addEventListener("click", () => startSession());
   submitBtn.addEventListener("click", checkAnswer);
   nextBtn.addEventListener("click", nextQuestion);
 
