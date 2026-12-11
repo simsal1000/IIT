@@ -64,6 +64,18 @@
       margin-bottom: 16px;
     }
 
+    .range-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .range-hint {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
     label {
       display: block;
       font-weight: 600;
@@ -296,8 +308,18 @@
   <!-- SCHERMATA INIZIALE -->
   <div id="setup-screen">
     <div class="form-group">
-      <label for="range-select">Fascia di verbi</label>
-      <select id="range-select"></select>
+      <label>Intervallo di indici verbi</label>
+      <div class="range-row">
+        <div>
+          <label for="start-index-input" style="font-weight: 500; font-size: 0.82rem; color: var(--muted);">Da indice</label>
+          <input type="number" id="start-index-input" min="1" value="1" />
+        </div>
+        <div>
+          <label for="end-index-input" style="font-weight: 500; font-size: 0.82rem; color: var(--muted);">A indice</label>
+          <input type="number" id="end-index-input" min="1" value="200" />
+        </div>
+      </div>
+      <div class="range-hint" id="range-hint">Verbi selezionati: 1 – 200 (200 verbi)</div>
     </div>
 
     <div class="form-group">
@@ -312,7 +334,7 @@
 
     <div class="form-group">
       <label for="count-input">Numero di domande</label>
-      <input type="number" id="count-input" min="1" max="100" value="15" />
+      <input type="number" id="count-input" min="1" max="200" value="15" />
     </div>
 
     <button id="start-btn" disabled>Caricamento...</button>
@@ -389,7 +411,9 @@
   const setupScreen = document.getElementById("setup-screen");
   const quizScreen = document.getElementById("quiz-screen");
   const resultScreen = document.getElementById("result-screen");
-  const rangeSelect = document.getElementById("range-select");
+  const startIndexInput = document.getElementById("start-index-input");
+  const endIndexInput = document.getElementById("end-index-input");
+  const rangeHint = document.getElementById("range-hint");
   const countInput = document.getElementById("count-input");
   const startBtn = document.getElementById("start-btn");
   const subtitleInfo = document.getElementById("subtitle-info");
@@ -492,26 +516,61 @@
     return `${selectedAux} ${trimmed}`;
   }
 
-  function configureRangeOptions(total) {
-    rangeSelect.innerHTML = "";
-    const options = [{ value: "all", label: `Tutti i verbi (${total})` }];
+  function getNormalizedIndexBounds() {
+    const total = verbi.length;
+    if (!total) return { start: 1, end: 1, poolSize: 0 };
 
-    if (total >= 50) {
-      options.push({ value: "first50", label: "Primi 50 (Livello Base)" });
-    }
-    if (total > 50) {
-      options.push({ value: "from51", label: `Dal 51 al ${total} (Livello Intermedio)` });
+    let start = parseInt(startIndexInput.value, 10);
+    let end = parseInt(endIndexInput.value, 10);
+
+    if (Number.isNaN(start)) start = 1;
+    if (Number.isNaN(end)) end = total;
+
+    start = Math.min(Math.max(1, start), total);
+    end = Math.min(Math.max(1, end), total);
+
+    if (start > end) {
+      [start, end] = [end, start];
     }
 
-    for (const opt of options) {
-      const el = document.createElement("option");
-      el.value = opt.value;
-      el.textContent = opt.label;
-      rangeSelect.appendChild(el);
+    return { start, end, poolSize: end - start + 1 };
+  }
+
+  function updateRangeUI({ clampInputs = false } = {}) {
+    const total = verbi.length;
+    if (!total) return;
+
+    const { start, end, poolSize } = getNormalizedIndexBounds();
+
+    if (clampInputs) {
+      startIndexInput.value = start;
+      endIndexInput.value = end;
     }
+
+    countInput.max = poolSize;
+    const currentCount = parseInt(countInput.value, 10);
+    if (Number.isNaN(currentCount) || currentCount < 1) {
+      countInput.value = Math.min(15, poolSize);
+    } else if (currentCount > poolSize) {
+      countInput.value = poolSize;
+    }
+
+    const verboLabel = poolSize === 1 ? "verbo" : "verbi";
+    rangeHint.textContent = `Verbi selezionati: ${start} – ${end} (${poolSize} ${verboLabel} su ${total})`;
+  }
+
+  function configureRangeInputs(total) {
+    startIndexInput.min = 1;
+    startIndexInput.max = total;
+    startIndexInput.value = 1;
+
+    endIndexInput.min = 1;
+    endIndexInput.max = total;
+    endIndexInput.value = total;
 
     countInput.max = total;
     countInput.value = Math.min(15, total);
+    updateRangeUI();
   }
 
   async function loadVerbi() {
@@ -534,7 +593,7 @@
       }
 
       verbi = data;
-      configureRangeOptions(verbi.length);
+      configureRangeInputs(verbi.length);
       subtitleInfo.textContent = `${verbi.length} verbi caricati da verbi.json`;
       startBtn.disabled = false;
       startBtn.textContent = "Inizia Allenamento";
@@ -549,10 +608,8 @@
   }
 
   function getSelectedPool() {
-    const range = rangeSelect.value;
-    if (range === "first50") return verbi.slice(0, 50);
-    if (range === "from51") return verbi.slice(50);
-    return verbi;
+    const { start, end } = getNormalizedIndexBounds();
+    return verbi.slice(start - 1, end);
   }
 
   function getQuestionConfig(current) {
@@ -612,6 +669,7 @@
     if (customDeck) {
       deck = shuffle(customDeck);
     } else {
+      updateRangeUI({ clampInputs: true });
       const mode = document.getElementById("mode-select").value;
       const pool = getSelectedPool();
       let count = parseInt(countInput.value, 10) || 15;
@@ -764,6 +822,11 @@
   }
 
   // Event Listeners
+  startIndexInput.addEventListener("input", () => updateRangeUI());
+  endIndexInput.addEventListener("input", () => updateRangeUI());
+  startIndexInput.addEventListener("change", () => updateRangeUI({ clampInputs: true }));
+  endIndexInput.addEventListener("change", () => updateRangeUI({ clampInputs: true }));
+
   auxButtons.forEach(btn => {
     btn.addEventListener("click", () => {
       if (answered || btn.disabled || deck[currentIndex]?.qType !== "perf") return;
@@ -779,6 +842,7 @@
     resultScreen.classList.add("hidden");
     headerBlock.classList.remove("hidden");
     setupScreen.classList.remove("hidden");
+    updateRangeUI();
   });
 
   document.getElementById("retry-errors-btn").addEventListener("click", () => {
