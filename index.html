@@ -26,41 +26,47 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
+    html {
+      min-height: 100%;
+    }
+
     body {
       background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 20px;
+      padding: 16px;
+      overflow-x: hidden;
     }
 
     .app-container {
       background: var(--card);
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       border-radius: 16px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
-      padding: 28px;
+      padding: 22px 24px;
     }
 
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 22px;
-      padding-bottom: 14px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
       border-bottom: 1px solid #e2e8f0;
     }
 
     h1 {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
     }
 
     .stats {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
       font-weight: 600;
     }
@@ -71,19 +77,19 @@
 
     /* Schermata iniziale */
     .setup-intro {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       color: var(--muted);
-      margin-bottom: 18px;
-      line-height: 1.45;
+      margin-bottom: 14px;
+      line-height: 1.4;
     }
 
     .controls {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      margin-bottom: 24px;
+      gap: 14px;
+      margin-bottom: 16px;
       background: #f8fafc;
-      padding: 18px;
+      padding: 14px 16px;
       border-radius: 12px;
       border: 1px solid #e2e8f0;
     }
@@ -91,11 +97,11 @@
     .control-group {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .control-label {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--text);
       text-transform: uppercase;
@@ -103,24 +109,23 @@
     }
 
     .control-sublabel {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
-      margin-top: -4px;
     }
 
     .toggle-group {
       display: flex;
-      gap: 10px;
+      gap: 8px;
     }
 
     .toggle-btn {
       flex: 1;
-      padding: 12px 14px;
+      padding: 10px 12px;
       border: 1.5px solid var(--border);
       background: #fff;
       color: var(--muted);
       border-radius: 10px;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -137,24 +142,98 @@
       color: #fff;
     }
 
+    /* Selezione gruppo / indici */
+    .range-inputs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .range-field {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .range-field label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input[type="number"]:focus {
+      border-color: var(--primary);
+    }
+
+    .range-sep {
+      font-weight: 700;
+      color: var(--muted);
+      padding-top: 16px;
+    }
+
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .range-info {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
     /* Schermata allenamento */
     .quiz-topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .mode-summary {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
       font-weight: 600;
     }
 
     .secondary-btn {
       padding: 6px 12px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--primary);
       background: #eff6ff;
@@ -170,22 +249,23 @@
 
     .card-box {
       text-align: center;
-      padding: 26px 18px;
+      padding: 22px 16px;
       background: #f8fafc;
       border-radius: 12px;
       border: 1px solid #e2e8f0;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .badges {
       display: flex;
       justify-content: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
     .badge {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -201,24 +281,29 @@
       border: 1px solid #cbd5e1;
     }
 
+    .badge.idx {
+      background: #ecfdf5;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+    }
+
     .prompt-word {
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       font-weight: 700;
       line-height: 1.3;
       color: var(--text);
-      margin-top: 6px;
     }
 
     .input-area {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     input[type="text"] {
       width: 100%;
-      padding: 13px 15px;
-      font-size: 1.05rem;
+      padding: 12px 14px;
+      font-size: 1.02rem;
       border: 2px solid var(--border);
       border-radius: 10px;
       outline: none;
@@ -237,7 +322,7 @@
 
     .umlaut-btn {
       padding: 4px 10px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
       border: 1px solid var(--border);
       background: #fff;
@@ -251,8 +336,8 @@
 
     .action-btn {
       width: 100%;
-      padding: 13px;
-      font-size: 1rem;
+      padding: 12px;
+      font-size: 0.98rem;
       font-weight: 700;
       color: #fff;
       background: var(--primary);
@@ -260,7 +345,6 @@
       border-radius: 10px;
       cursor: pointer;
       transition: background 0.15s;
-      margin-top: 4px;
     }
 
     .action-btn:hover {
@@ -273,11 +357,11 @@
     }
 
     .feedback {
-      margin-top: 16px;
-      padding: 14px;
+      margin-top: 12px;
+      padding: 12px 14px;
       border-radius: 10px;
-      font-size: 0.95rem;
-      line-height: 1.45;
+      font-size: 0.92rem;
+      line-height: 1.4;
       display: none;
     }
 
@@ -296,16 +380,16 @@
     }
 
     .hint-text {
-      margin-top: 12px;
+      margin-top: 10px;
       text-align: center;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
     .load-status {
-      margin-top: 10px;
+      margin-top: 8px;
       text-align: center;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
   </style>
@@ -318,10 +402,10 @@
     <div class="stats hidden" id="stats">Corrette: 0 / 0</div>
   </header>
 
-  <!-- SCHERMATA INIZIALE: SELEZIONE MODALITÀ -->
+  <!-- SCHERMATA INIZIALE: SELEZIONE MODALITÀ E GRUPPO -->
   <section id="setup-screen">
     <p class="setup-intro">
-      Configura la sessione di allenamento. Puoi selezionare una sola opzione o attivarle entrambe in ciascuna categoria.
+      Configura la sessione di allenamento scegliendo lingua, tempo e gruppo di verbi tramite indici.
     </p>
 
     <div class="controls">
@@ -342,6 +426,30 @@
           <button type="button" id="btn-past" class="toggle-btn" onclick="toggleTense('past')">Passato (Perfekt)</button>
         </div>
       </div>
+
+      <div class="control-group">
+        <span class="control-label">Gruppo di verbi (indici)</span>
+        <span class="control-sublabel" id="range-sublabel">Seleziona l'intervallo di indice</span>
+        <div class="range-inputs">
+          <div class="range-field">
+            <label for="idx-start">Indice iniziale</label>
+            <input type="number" id="idx-start" min="1" max="300" value="1" oninput="aggiornaInfoGruppo()" />
+          </div>
+          <span class="range-sep">–</span>
+          <div class="range-field">
+            <label for="idx-end">Indice finale</label>
+            <input type="number" id="idx-end" min="1" max="300" value="300" oninput="aggiornaInfoGruppo()" />
+          </div>
+        </div>
+        <div class="preset-chips" id="preset-chips">
+          <button type="button" class="chip-btn" onclick="impostaGruppo(1, 50)">1–50 (Essenziali)</button>
+          <button type="button" class="chip-btn" onclick="impostaGruppo(51, 120)">51–120</button>
+          <button type="button" class="chip-btn" onclick="impostaGruppo(121, 220)">121–220</button>
+          <button type="button" class="chip-btn" onclick="impostaGruppo(221, 300)">221–300</button>
+          <button type="button" class="chip-btn" onclick="impostaGruppo(1, 300)">Tutti</button>
+        </div>
+        <div id="range-info" class="range-info">Verbi inclusi: 300</div>
+      </div>
     </div>
 
     <button id="start-btn" class="action-btn" onclick="avviaAllenamento()" disabled>
@@ -361,6 +469,7 @@
       <div class="badges">
         <span id="badge-dir" class="badge">IT → DE</span>
         <span id="badge-tense" class="badge tense">Presente / Infinito</span>
+        <span id="badge-idx" class="badge idx">#1</span>
       </div>
       <div id="prompt-word" class="prompt-word"></div>
     </div>
@@ -392,6 +501,7 @@
 
 <script>
   let verbi = [];
+  let verbiAttivi = [];
   let domandaCorrente = null;
   let inAttesaProssima = false;
   let sessioneAttiva = false;
@@ -399,8 +509,10 @@
   let corrette = 0;
 
   const state = {
-    dirs: new Set(['it-de']),   // 'it-de', 'de-it' (almeno 1 attivo)
-    tenses: new Set(['pres'])   // 'pres', 'past' (almeno 1 attivo)
+    dirs: new Set(['it-de']),
+    tenses: new Set(['pres']),
+    startIdx: 1,
+    endIdx: 300
   };
 
   async function init() {
@@ -410,15 +522,75 @@
       const response = await fetch('verbi.json');
       if (!response.ok) throw new Error('Errore nel caricamento di verbi.json');
       verbi = await response.json();
+
+      const maxIdx = verbi.length;
+      const startInput = document.getElementById('idx-start');
+      const endInput = document.getElementById('idx-end');
+      startInput.max = maxIdx;
+      endInput.max = maxIdx;
+      startInput.value = 1;
+      endInput.value = maxIdx;
+      state.startIdx = 1;
+      state.endIdx = maxIdx;
+
+      document.getElementById('range-sublabel').textContent =
+        `Seleziona l'intervallo di indice (da 1 a ${maxIdx})`;
+
+      aggiornaInfoGruppo();
+
       startBtn.disabled = false;
       startBtn.textContent = 'Inizia allenamento';
-      loadStatus.textContent = `${verbi.length} verbi pronti`;
+      loadStatus.textContent = `${maxIdx} verbi caricati da verbi.json`;
     } catch (err) {
       startBtn.textContent = 'Errore caricamento';
       loadStatus.textContent =
         'Impossibile caricare verbi.json. Avvia tramite server locale (es. Live Server).';
       console.error(err);
     }
+  }
+
+  function impostaGruppo(inizio, fine) {
+    const maxIdx = verbi.length || 300;
+    const startInput = document.getElementById('idx-start');
+    const endInput = document.getElementById('idx-end');
+    startInput.value = Math.max(1, Math.min(inizio, maxIdx));
+    endInput.value = Math.max(1, Math.min(fine, maxIdx));
+    aggiornaInfoGruppo();
+  }
+
+  function normalizzaIntervallo() {
+    const maxIdx = verbi.length || 300;
+    const startInput = document.getElementById('idx-start');
+    const endInput = document.getElementById('idx-end');
+
+    let start = parseInt(startInput.value, 10);
+    let end = parseInt(endInput.value, 10);
+
+    if (Number.isNaN(start)) start = 1;
+    if (Number.isNaN(end)) end = maxIdx;
+
+    start = Math.max(1, Math.min(start, maxIdx));
+    end = Math.max(1, Math.min(end, maxIdx));
+
+    if (start > end) {
+      const temp = start;
+      start = end;
+      end = temp;
+    }
+
+    state.startIdx = start;
+    state.endIdx = end;
+    return { start, end };
+  }
+
+  function aggiornaInfoGruppo() {
+    if (!verbi.length) return;
+    const { start, end } = normalizzaIntervallo();
+    const count = end - start + 1;
+    const primo = verbi[start - 1]?.de || '';
+    const ultimo = verbi[end - 1]?.de || '';
+    document.getElementById('range-info').textContent =
+      `Verbi inclusi: ${count} (dal #${start} "${primo}" al #${end} "${ultimo}")`;
   }
 
   function toggleDir(dir) {
@@ -444,6 +616,15 @@
   function avviaAllenamento() {
     if (!verbi.length) return;
 
+    const { start, end } = normalizzaIntervallo();
+    document.getElementById('idx-start').value = start;
+    document.getElementById('idx-end').value = end;
+
+    verbiAttivi = verbi.slice(start - 1, end).map((v, i) => ({
+      ...v,
+      indiceReale: start + i
+    }));
+
     totale = 0;
     corrette = 0;
     sessioneAttiva = true;
@@ -465,7 +646,8 @@
         ? 'Presente'
         : 'Passato';
 
-    document.getElementById('mode-summary').textContent = `${dirText} · ${tenseText}`;
+    document.getElementById('mode-summary').textContent =
+      `${dirText} · ${tenseText} · Indici ${start}–${end}`;
 
     document.getElementById('setup-screen').classList.add('hidden');
     document.getElementById('quiz-screen').classList.remove('hidden');
@@ -475,6 +657,7 @@
 
   function tornaAllaHome() {
     sessioneAttiva = false;
+    aggiornaInfoGruppo();
     document.getElementById('quiz-screen').classList.add('hidden');
     document.getElementById('stats').classList.add('hidden');
     document.getElementById('setup-screen').classList.remove('hidden');
@@ -498,9 +681,9 @@
   }
 
   function prossimaDomanda() {
-    if (!verbi.length) return;
+    if (!verbiAttivi.length) return;
 
-    const verbo = verbi[Math.floor(Math.random() * verbi.length)];
+    const verbo = verbiAttivi[Math.floor(Math.random() * verbiAttivi.length)];
     const dirsArray = [...state.dirs];
     const tensesArray = [...state.tenses];
 
@@ -537,6 +720,7 @@
 
     document.getElementById('badge-dir').textContent = labelDir;
     document.getElementById('badge-tense').textContent = labelTense;
+    document.getElementById('badge-idx').textContent = `#${verbo.indiceReale}`;
     document.getElementById('prompt-word').textContent = prompt;
 
     const input = document.getElementById('answer-input');
@@ -568,10 +752,10 @@
 
     if (isCorretta) {
       feedback.className = 'feedback correct';
-      feedback.innerHTML = `<strong>Corretto!</strong><br>${v.de} — <em>${v.perf}</em><br>${v.it}`;
+      feedback.innerHTML = `<strong>Corretto!</strong> (#${v.indiceReale})<br>${v.de} — <em>${v.perf}</em><br>${v.it}`;
     } else {
       feedback.className = 'feedback wrong';
-      feedback.innerHTML = `<strong>Non esatto.</strong> Risposta attesa: <strong>${domandaCorrente.rispostaCompleta}</strong><br><small>${v.de} — ${v.perf} (${v.it})</small>`;
+      feedback.innerHTML = `<strong>Non esatto.</strong> Risposta attesa: <strong>${domandaCorrente.rispostaCompleta}</strong><br><small>#${v.indiceReale} · ${v.de} — ${v.perf} (${v.it})</small>`;
     }
 
     input.disabled = true;
