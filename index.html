@@ -26,47 +26,52 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    html {
-      min-height: 100%;
+    html,
+    body {
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
     }
 
     body {
       background-color: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      min-height: 100dvh;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 16px;
-      overflow-x: hidden;
+      padding: 12px;
     }
 
     .app-container {
       background: var(--card);
       width: 100%;
       max-width: 580px;
+      max-height: 100%;
+      overflow-y: auto;
       border-radius: 16px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
-      padding: 22px 24px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
     }
 
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
       border-bottom: 1px solid #e2e8f0;
+      flex-shrink: 0;
     }
 
     h1 {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 700;
     }
 
     .stats {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
       font-weight: 600;
     }
@@ -77,19 +82,19 @@
 
     /* Schermata iniziale */
     .setup-intro {
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       color: var(--muted);
-      margin-bottom: 14px;
-      line-height: 1.4;
+      margin-bottom: 10px;
+      line-height: 1.35;
     }
 
     .controls {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      margin-bottom: 16px;
+      gap: 11px;
+      margin-bottom: 12px;
       background: #f8fafc;
-      padding: 14px 16px;
+      padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid #e2e8f0;
     }
@@ -97,11 +102,11 @@
     .control-group {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .control-label {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--text);
       text-transform: uppercase;
@@ -115,12 +120,12 @@
 
     .toggle-btn {
       flex: 1;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border: 1.5px solid var(--border);
       background: #fff;
       color: var(--muted);
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -148,19 +153,19 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
 
     .range-field label {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
       color: var(--muted);
     }
 
     input[type="number"] {
       width: 100%;
-      padding: 8px 10px;
-      font-size: 0.94rem;
+      padding: 7px 10px;
+      font-size: 0.9rem;
       font-weight: 600;
       border: 1.5px solid var(--border);
       border-radius: 9px;
@@ -177,7 +182,7 @@
     .range-sep {
       font-weight: 700;
       color: var(--muted);
-      padding-top: 16px;
+      padding-top: 14px;
     }
 
     .preset-chips {
@@ -187,8 +192,8 @@
     }
 
     .chip-btn {
-      padding: 5px 10px;
-      font-size: 0.76rem;
+      padding: 4px 10px;
+      font-size: 0.74rem;
       font-weight: 600;
       border: 1px solid var(--border);
       background: #fff;
@@ -204,49 +209,47 @@
       background: #eff6ff;
     }
 
-    .range-info {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--primary);
+    /* Schermata allenamento */
+    #quiz-screen {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    /* Schermata allenamento */
     .quiz-topbar {
       display: flex;
       justify-content: flex-start;
       align-items: center;
-      margin-bottom: 12px;
     }
 
     .mode-summary {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
       font-weight: 600;
     }
 
     .card-box {
       text-align: center;
-      padding: 22px 16px;
+      padding: 18px 14px;
       background: #f8fafc;
       border-radius: 12px;
       border: 1px solid #e2e8f0;
-      margin-bottom: 14px;
     }
 
     .badges {
       display: flex;
       justify-content: center;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 6px;
+      margin-bottom: 8px;
       flex-wrap: wrap;
     }
 
     .badge {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: #e0e7ff;
       color: #1e40af;
@@ -258,16 +261,10 @@
       border: 1px solid #cbd5e1;
     }
 
-    .badge.idx {
-      background: #ecfdf5;
-      color: #15803d;
-      border: 1px solid #bbf7d0;
-    }
-
     .prompt-word {
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.25;
       color: var(--text);
     }
 
@@ -279,8 +276,8 @@
 
     input[type="text"] {
       width: 100%;
-      padding: 12px 14px;
-      font-size: 1.02rem;
+      padding: 11px 14px;
+      font-size: 1rem;
       border: 2px solid var(--border);
       border-radius: 10px;
       outline: none;
@@ -298,8 +295,8 @@
     }
 
     .umlaut-btn {
-      padding: 4px 10px;
-      font-size: 0.92rem;
+      padding: 3px 9px;
+      font-size: 0.9rem;
       font-weight: 600;
       border: 1px solid var(--border);
       background: #fff;
@@ -313,8 +310,8 @@
 
     .action-btn {
       width: 100%;
-      padding: 12px;
-      font-size: 0.98rem;
+      padding: 11px;
+      font-size: 0.96rem;
       font-weight: 700;
       color: #fff;
       background: var(--primary);
@@ -334,10 +331,9 @@
     }
 
     .feedback {
-      margin-top: 12px;
-      padding: 12px 14px;
+      padding: 10px 12px;
       border-radius: 10px;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       line-height: 1.4;
       display: none;
     }
@@ -357,9 +353,9 @@
     }
 
     .load-status {
-      margin-top: 8px;
+      margin-top: 6px;
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
   </style>
@@ -400,12 +396,12 @@
         <div class="range-inputs">
           <div class="range-field">
             <label for="idx-start">Indice iniziale</label>
-            <input type="number" id="idx-start" min="1" max="300" value="1" oninput="aggiornaInfoGruppo()" />
+            <input type="number" id="idx-start" min="1" max="300" value="1" oninput="normalizzaIntervallo()" />
           </div>
           <span class="range-sep">–</span>
           <div class="range-field">
             <label for="idx-end">Indice finale</label>
-            <input type="number" id="idx-end" min="1" max="300" value="300" oninput="aggiornaInfoGruppo()" />
+            <input type="number" id="idx-end" min="1" max="300" value="300" oninput="normalizzaIntervallo()" />
           </div>
         </div>
         <div class="preset-chips" id="preset-chips">
@@ -414,7 +410,6 @@
           <button type="button" class="chip-btn" onclick="impostaGruppo(1, 200)">1-200</button>
           <button type="button" class="chip-btn" onclick="impostaGruppoTutti()">Tutti</button>
         </div>
-        <div id="range-info" class="range-info">Verbi inclusi: 300</div>
       </div>
     </div>
 
@@ -434,7 +429,6 @@
       <div class="badges">
         <span id="badge-dir" class="badge">IT → DE</span>
         <span id="badge-tense" class="badge tense">Presente / Infinito</span>
-        <span id="badge-idx" class="badge idx">#1</span>
       </div>
       <div id="prompt-word" class="prompt-word"></div>
     </div>
@@ -497,8 +491,6 @@
       state.startIdx = 1;
       state.endIdx = maxIdx;
 
-      aggiornaInfoGruppo();
-
       startBtn.disabled = false;
       startBtn.textContent = 'Inizia allenamento';
       loadStatus.textContent = `${maxIdx} verbi caricati da verbi.json`;
@@ -516,7 +508,7 @@
     const endInput = document.getElementById('idx-end');
     startInput.value = Math.max(1, Math.min(inizio, maxIdx));
     endInput.value = Math.max(1, Math.min(fine, maxIdx));
-    aggiornaInfoGruppo();
+    normalizzaIntervallo();
   }
 
   function impostaGruppoTutti() {
@@ -549,16 +541,6 @@
     return { start, end };
   }
 
-  function aggiornaInfoGruppo() {
-    if (!verbi.length) return;
-    const { start, end } = normalizzaIntervallo();
-    const count = end - start + 1;
-    const primo = verbi[start - 1]?.de || '';
-    const ultimo = verbi[end - 1]?.de || '';
-    document.getElementById('range-info').textContent =
-      `Verbi inclusi: ${count} (dal #${start} "${primo}" al #${end} "${ultimo}")`;
-  }
-
   function toggleDir(dir) {
     if (state.dirs.has(dir) && state.dirs.size === 1) return;
     if (state.dirs.has(dir)) {
@@ -586,10 +568,7 @@
     document.getElementById('idx-start').value = start;
     document.getElementById('idx-end').value = end;
 
-    verbiAttivi = verbi.slice(start - 1, end).map((v, i) => ({
-      ...v,
-      indiceReale: start + i
-    }));
+    verbiAttivi = verbi.slice(start - 1, end);
 
     totale = 0;
     corrette = 0;
@@ -678,7 +657,6 @@
 
     document.getElementById('badge-dir').textContent = labelDir;
     document.getElementById('badge-tense').textContent = labelTense;
-    document.getElementById('badge-idx').textContent = `#${verbo.indiceReale}`;
     document.getElementById('prompt-word').textContent = prompt;
 
     const input = document.getElementById('answer-input');
@@ -710,10 +688,10 @@
 
     if (isCorretta) {
       feedback.className = 'feedback correct';
-      feedback.innerHTML = `<strong>Corretto!</strong> (#${v.indiceReale})<br>${v.de} — <em>${v.perf}</em><br>${v.it}`;
+      feedback.innerHTML = `<strong>Corretto!</strong><br>Presente: <strong>${v.de}</strong><br>Passato: <strong>${v.perf}</strong>`;
     } else {
       feedback.className = 'feedback wrong';
-      feedback.innerHTML = `<strong>Non esatto.</strong> Risposta attesa: <strong>${domandaCorrente.rispostaCompleta}</strong><br><small>#${v.indiceReale} · ${v.de} — ${v.perf} (${v.it})</small>`;
+      feedback.innerHTML = `<strong>Sbagliato!</strong> Risposta: <strong>${domandaCorrente.rispostaCompleta}</strong><br>Presente: <strong>${v.de}</strong><br>Passato: <strong>${v.perf}</strong>`;
     }
 
     input.disabled = true;
