@@ -405,6 +405,15 @@
       border: 1px solid #fca5a5;
     }
 
+    .conj-box {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(0, 0, 0, 0.12);
+      color: var(--text);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
     .summary-box {
       display: flex;
       flex-direction: column;
@@ -818,6 +827,19 @@
     };
   }
 
+  function formattaConiugazione(verbo) {
+    const c = verbo.pres_conj;
+    if (!c) return '';
+    return [
+      `ich ${c.ich}`,
+      `du ${c.du}`,
+      `er/sie/es ${c.er_sie_es}`,
+      `wir ${c.wir}`,
+      `ihr ${c.ihr}`,
+      `sie/Sie ${c.sie_Sie}`
+    ].join('<br>');
+  }
+
   function avviaAllenamento() {
     if (!verbi.length) return;
 
@@ -1005,13 +1027,14 @@
 
     const feedback = document.getElementById('feedback');
     const v = domandaCorrente.verbo;
+    const conjHtml = `<div class="conj-box">${formattaConiugazione(v)}</div>`;
 
     if (isCorretta) {
       feedback.className = 'feedback correct';
-      feedback.innerHTML = `<strong>Corretto!</strong><br>Presente: <strong>${v.de}</strong><br>Passato: <strong>${v.perf}</strong>`;
+      feedback.innerHTML = `<strong>Corretto!</strong><br>Presente: <strong>${v.de}</strong><br>Passato: <strong>${v.perf}</strong>${conjHtml}`;
     } else {
       feedback.className = 'feedback wrong';
-      feedback.innerHTML = `<strong>Sbagliato!</strong> Risposta: <strong>${domandaCorrente.rispostaCompleta}</strong><br>Presente: <strong>${v.de}</strong><br>Passato: <strong>${v.perf}</strong>`;
+      feedback.innerHTML = `<strong>Sbagliato!</strong> Risposta: <strong>${domandaCorrente.rispostaCompleta}</strong><br>Presente: <strong>${v.de}</strong><br>Passato: <strong>${v.perf}</strong>${conjHtml}`;
     }
 
     input.disabled = true;

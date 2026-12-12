@@ -2,1501 +2,3901 @@
   {
     "de": "sein",
     "it": "essere / esserci / esistere",
-    "perf": "ist gewesen"
+    "perf": "ist gewesen",
+    "pres_conj": {
+      "ich": "bin",
+      "du": "bist",
+      "er_sie_es": "ist",
+      "wir": "sind",
+      "ihr": "seid",
+      "sie_Sie": "sind"
+    }
   },
   {
     "de": "haben",
     "it": "avere / possedere / tenere con sé",
-    "perf": "hat gehabt"
+    "perf": "hat gehabt",
+    "pres_conj": {
+      "ich": "habe",
+      "du": "hast",
+      "er_sie_es": "hat",
+      "wir": "haben",
+      "ihr": "habt",
+      "sie_Sie": "haben"
+    }
   },
   {
     "de": "werden",
     "it": "diventare / venire / trasformarsi",
-    "perf": "ist geworden"
+    "perf": "ist geworden",
+    "pres_conj": {
+      "ich": "werde",
+      "du": "wirst",
+      "er_sie_es": "wird",
+      "wir": "werden",
+      "ihr": "werdet",
+      "sie_Sie": "werden"
+    }
   },
   {
     "de": "können",
     "it": "potere / saper fare / essere in grado",
-    "perf": "hat gekonnt"
+    "perf": "hat gekonnt",
+    "pres_conj": {
+      "ich": "kann",
+      "du": "kannst",
+      "er_sie_es": "kann",
+      "wir": "können",
+      "ihr": "könnt",
+      "sie_Sie": "können"
+    }
   },
   {
     "de": "müssen",
     "it": "dovere / esser costretto / aver bisogno di",
-    "perf": "hat gemusst"
+    "perf": "hat gemusst",
+    "pres_conj": {
+      "ich": "muss",
+      "du": "musst",
+      "er_sie_es": "muss",
+      "wir": "müssen",
+      "ihr": "müsst",
+      "sie_Sie": "müssen"
+    }
   },
   {
     "de": "wollen",
     "it": "volere / desiderare / avere intenzione",
-    "perf": "hat gewollt"
+    "perf": "hat gewollt",
+    "pres_conj": {
+      "ich": "will",
+      "du": "willst",
+      "er_sie_es": "will",
+      "wir": "wollen",
+      "ihr": "wollt",
+      "sie_Sie": "wollen"
+    }
   },
   {
     "de": "sollen",
     "it": "dovere morale / esser tenuto a / doversi",
-    "perf": "hat gesollt"
+    "perf": "hat gesollt",
+    "pres_conj": {
+      "ich": "soll",
+      "du": "sollst",
+      "er_sie_es": "soll",
+      "wir": "sollen",
+      "ihr": "sollt",
+      "sie_Sie": "sollen"
+    }
   },
   {
     "de": "dürfen",
     "it": "potere permesso / aver facoltà / essere lecito",
-    "perf": "hat gedurft"
+    "perf": "hat gedurft",
+    "pres_conj": {
+      "ich": "darf",
+      "du": "darfst",
+      "er_sie_es": "darf",
+      "wir": "dürfen",
+      "ihr": "dürft",
+      "sie_Sie": "dürfen"
+    }
   },
   {
     "de": "mögen",
     "it": "piacere / gradire / voler bene a",
-    "perf": "hat gemocht"
+    "perf": "hat gemocht",
+    "pres_conj": {
+      "ich": "mag",
+      "du": "magst",
+      "er_sie_es": "mag",
+      "wir": "mögen",
+      "ihr": "mögt",
+      "sie_Sie": "mögen"
+    }
   },
   {
     "de": "machen",
     "it": "fare / realizzare / compiere",
-    "perf": "hat gemacht"
+    "perf": "hat gemacht",
+    "pres_conj": {
+      "ich": "mache",
+      "du": "machst",
+      "er_sie_es": "macht",
+      "wir": "machen",
+      "ihr": "macht",
+      "sie_Sie": "machen"
+    }
   },
   {
     "de": "tun",
     "it": "agire / fare concretamente / darsi da fare",
-    "perf": "hat getan"
+    "perf": "hat getan",
+    "pres_conj": {
+      "ich": "tue",
+      "du": "tust",
+      "er_sie_es": "tut",
+      "wir": "tun",
+      "ihr": "tut",
+      "sie_Sie": "tun"
+    }
   },
   {
     "de": "sagen",
     "it": "dire / raccontare / esprimere a parole",
-    "perf": "hat gesagt"
+    "perf": "hat gesagt",
+    "pres_conj": {
+      "ich": "sage",
+      "du": "sagst",
+      "er_sie_es": "sagt",
+      "wir": "sagen",
+      "ihr": "sagt",
+      "sie_Sie": "sagen"
+    }
   },
   {
     "de": "geben",
     "it": "dare / porgere / offrire",
-    "perf": "hat gegeben"
+    "perf": "hat gegeben",
+    "pres_conj": {
+      "ich": "gebe",
+      "du": "gibst",
+      "er_sie_es": "gibt",
+      "wir": "geben",
+      "ihr": "gebt",
+      "sie_Sie": "geben"
+    }
   },
   {
     "de": "kommen",
     "it": "venire / arrivare / giungere in un luogo",
-    "perf": "ist gekommen"
+    "perf": "ist gekommen",
+    "pres_conj": {
+      "ich": "komme",
+      "du": "kommst",
+      "er_sie_es": "kommt",
+      "wir": "kommen",
+      "ihr": "kommt",
+      "sie_Sie": "kommen"
+    }
   },
   {
     "de": "gehen",
     "it": "andare / camminare a piedi / procedere",
-    "perf": "ist gegangen"
+    "perf": "ist gegangen",
+    "pres_conj": {
+      "ich": "gehe",
+      "du": "gehst",
+      "er_sie_es": "geht",
+      "wir": "gehen",
+      "ihr": "geht",
+      "sie_Sie": "gehen"
+    }
   },
   {
     "de": "fahren",
     "it": "andare con un mezzo / guidare / viaggiare in auto",
-    "perf": "ist gefahren"
+    "perf": "ist gefahren",
+    "pres_conj": {
+      "ich": "fahre",
+      "du": "fährst",
+      "er_sie_es": "fährt",
+      "wir": "fahren",
+      "ihr": "fahrt",
+      "sie_Sie": "fahren"
+    }
   },
   {
     "de": "sehen",
     "it": "vedere / guardare / scorgere",
-    "perf": "hat gesehen"
+    "perf": "hat gesehen",
+    "pres_conj": {
+      "ich": "sehe",
+      "du": "siehst",
+      "er_sie_es": "sieht",
+      "wir": "sehen",
+      "ihr": "seht",
+      "sie_Sie": "sehen"
+    }
   },
   {
     "de": "wissen",
     "it": "sapere / conoscere un fatto / essere a conoscenza",
-    "perf": "hat gewusst"
+    "perf": "hat gewusst",
+    "pres_conj": {
+      "ich": "weiß",
+      "du": "weißt",
+      "er_sie_es": "weiß",
+      "wir": "wissen",
+      "ihr": "wisst",
+      "sie_Sie": "wissen"
+    }
   },
   {
     "de": "denken",
     "it": "pensare / riflettere / formulare un'idea",
-    "perf": "hat gedacht"
+    "perf": "hat gedacht",
+    "pres_conj": {
+      "ich": "denke",
+      "du": "denkst",
+      "er_sie_es": "denkt",
+      "wir": "denken",
+      "ihr": "denkt",
+      "sie_Sie": "denken"
+    }
   },
   {
     "de": "nehmen",
     "it": "prendere / afferrare / assumere",
-    "perf": "hat genommen"
+    "perf": "hat genommen",
+    "pres_conj": {
+      "ich": "nehme",
+      "du": "nimmst",
+      "er_sie_es": "nimmt",
+      "wir": "nehmen",
+      "ihr": "nehmt",
+      "sie_Sie": "nehmen"
+    }
   },
   {
     "de": "lassen",
     "it": "lasciare / far fare / permettere che",
-    "perf": "hat gelassen"
+    "perf": "hat gelassen",
+    "pres_conj": {
+      "ich": "lasse",
+      "du": "lässt",
+      "er_sie_es": "lässt",
+      "wir": "lassen",
+      "ihr": "lasst",
+      "sie_Sie": "lassen"
+    }
   },
   {
     "de": "stehen",
     "it": "stare in piedi / trovarsi dritto / essere collocato",
-    "perf": "hat gestanden"
+    "perf": "hat gestanden",
+    "pres_conj": {
+      "ich": "stehe",
+      "du": "stehst",
+      "er_sie_es": "steht",
+      "wir": "stehen",
+      "ihr": "steht",
+      "sie_Sie": "stehen"
+    }
   },
   {
     "de": "liegen",
     "it": "giacere / essere sdraiato / trovarsi in orizzontale",
-    "perf": "hat gelegen"
+    "perf": "hat gelegen",
+    "pres_conj": {
+      "ich": "liege",
+      "du": "liegst",
+      "er_sie_es": "liegt",
+      "wir": "liegen",
+      "ihr": "liegt",
+      "sie_Sie": "liegen"
+    }
   },
   {
     "de": "sitzen",
     "it": "stare seduto / sedere / essere accomodato",
-    "perf": "hat gesessen"
+    "perf": "hat gesessen",
+    "pres_conj": {
+      "ich": "sitze",
+      "du": "sitzt",
+      "er_sie_es": "sitzt",
+      "wir": "sitzen",
+      "ihr": "sitzt",
+      "sie_Sie": "sitzen"
+    }
   },
   {
     "de": "bleiben",
     "it": "rimanere / restare / trattenersi",
-    "perf": "ist geblieben"
+    "perf": "ist geblieben",
+    "pres_conj": {
+      "ich": "bleibe",
+      "du": "bleibst",
+      "er_sie_es": "bleibt",
+      "wir": "bleiben",
+      "ihr": "bleibt",
+      "sie_Sie": "bleiben"
+    }
   },
   {
     "de": "finden",
     "it": "trovare / scovare / ritenere",
-    "perf": "hat gefunden"
+    "perf": "hat gefunden",
+    "pres_conj": {
+      "ich": "finde",
+      "du": "findest",
+      "er_sie_es": "findet",
+      "wir": "finden",
+      "ihr": "findet",
+      "sie_Sie": "finden"
+    }
   },
   {
     "de": "heißen",
     "it": "chiamarsi / avere nome / significare",
-    "perf": "hat geheißen"
+    "perf": "hat geheißen",
+    "pres_conj": {
+      "ich": "heiße",
+      "du": "heißt",
+      "er_sie_es": "heißt",
+      "wir": "heißen",
+      "ihr": "heißt",
+      "sie_Sie": "heißen"
+    }
   },
   {
     "de": "glauben",
     "it": "credere / prestar fede / supporre",
-    "perf": "hat geglaubt"
+    "perf": "hat geglaubt",
+    "pres_conj": {
+      "ich": "glaube",
+      "du": "glaubst",
+      "er_sie_es": "glaubt",
+      "wir": "glauben",
+      "ihr": "glaubt",
+      "sie_Sie": "glauben"
+    }
   },
   {
     "de": "meinen",
     "it": "intendere / essere dell'avviso / voler dire",
-    "perf": "hat gemeint"
+    "perf": "hat gemeint",
+    "pres_conj": {
+      "ich": "meine",
+      "du": "meinst",
+      "er_sie_es": "meint",
+      "wir": "meinen",
+      "ihr": "meint",
+      "sie_Sie": "meinen"
+    }
   },
   {
     "de": "sprechen",
     "it": "parlare / conversare / discorrere a voce",
-    "perf": "hat gesprochen"
+    "perf": "hat gesprochen",
+    "pres_conj": {
+      "ich": "spreche",
+      "du": "sprichst",
+      "er_sie_es": "spricht",
+      "wir": "sprechen",
+      "ihr": "sprecht",
+      "sie_Sie": "sprechen"
+    }
   },
   {
     "de": "fragen",
     "it": "chiedere / domandare / porre una domanda",
-    "perf": "hat gefragt"
+    "perf": "hat gefragt",
+    "pres_conj": {
+      "ich": "frage",
+      "du": "fragst",
+      "er_sie_es": "fragt",
+      "wir": "fragen",
+      "ihr": "fragt",
+      "sie_Sie": "fragen"
+    }
   },
   {
     "de": "antworten",
     "it": "rispondere / replicare / dare riscontro",
-    "perf": "hat geantwortet"
+    "perf": "hat geantwortet",
+    "pres_conj": {
+      "ich": "antworte",
+      "du": "antwortest",
+      "er_sie_es": "antwortet",
+      "wir": "antworten",
+      "ihr": "antwortet",
+      "sie_Sie": "antworten"
+    }
   },
   {
     "de": "kennen",
     "it": "conoscere / avere familiarità / aver già visto",
-    "perf": "hat gekannt"
+    "perf": "hat gekannt",
+    "pres_conj": {
+      "ich": "kenne",
+      "du": "kennst",
+      "er_sie_es": "kennt",
+      "wir": "kennen",
+      "ihr": "kennt",
+      "sie_Sie": "kennen"
+    }
   },
   {
     "de": "bringen",
     "it": "portare / accompagnare / recare con sé",
-    "perf": "hat gebracht"
+    "perf": "hat gebracht",
+    "pres_conj": {
+      "ich": "bringe",
+      "du": "bringst",
+      "er_sie_es": "bringt",
+      "wir": "bringen",
+      "ihr": "bringt",
+      "sie_Sie": "bringen"
+    }
   },
   {
     "de": "holen",
     "it": "andare a prendere / procurarsi / andare a recuperare",
-    "perf": "hat geholt"
+    "perf": "hat geholt",
+    "pres_conj": {
+      "ich": "hole",
+      "du": "holst",
+      "er_sie_es": "holt",
+      "wir": "holen",
+      "ihr": "holt",
+      "sie_Sie": "holen"
+    }
   },
   {
     "de": "bekommen",
     "it": "ricevere / ottenere / procurarsi qualcosa",
-    "perf": "hat bekommen"
+    "perf": "hat bekommen",
+    "pres_conj": {
+      "ich": "bekomme",
+      "du": "bekommst",
+      "er_sie_es": "bekommt",
+      "wir": "bekommen",
+      "ihr": "bekommt",
+      "sie_Sie": "bekommen"
+    }
   },
   {
     "de": "halten",
     "it": "tenere / fermare / mantenere fermo",
-    "perf": "hat gehalten"
+    "perf": "hat gehalten",
+    "pres_conj": {
+      "ich": "halte",
+      "du": "hältst",
+      "er_sie_es": "hält",
+      "wir": "halten",
+      "ihr": "haltet",
+      "sie_Sie": "halten"
+    }
   },
   {
     "de": "stellen",
     "it": "mettere in piedi / collocare / porre in posizione",
-    "perf": "hat gestellt"
+    "perf": "hat gestellt",
+    "pres_conj": {
+      "ich": "stelle",
+      "du": "stellst",
+      "er_sie_es": "stellt",
+      "wir": "stellen",
+      "ihr": "stellt",
+      "sie_Sie": "stellen"
+    }
   },
   {
     "de": "legen",
     "it": "posare / appoggiare / mettere sdraiato",
-    "perf": "hat gelegt"
+    "perf": "hat gelegt",
+    "pres_conj": {
+      "ich": "lege",
+      "du": "legst",
+      "er_sie_es": "legt",
+      "wir": "legen",
+      "ihr": "legt",
+      "sie_Sie": "legen"
+    }
   },
   {
     "de": "setzen",
     "it": "mettere a sedere / porre / collocare seduto",
-    "perf": "hat gesetzt"
+    "perf": "hat gesetzt",
+    "pres_conj": {
+      "ich": "setze",
+      "du": "setzt",
+      "er_sie_es": "setzt",
+      "wir": "setzen",
+      "ihr": "setzt",
+      "sie_Sie": "setzen"
+    }
   },
   {
     "de": "zeigen",
     "it": "mostrare / indicare / far vedere",
-    "perf": "hat gezeigt"
+    "perf": "hat gezeigt",
+    "pres_conj": {
+      "ich": "zeige",
+      "du": "zeigst",
+      "er_sie_es": "zeigt",
+      "wir": "zeigen",
+      "ihr": "zeigt",
+      "sie_Sie": "zeigen"
+    }
   },
   {
     "de": "helfen",
     "it": "aiutare / dare una mano / soccorrere",
-    "perf": "hat geholfen"
+    "perf": "hat geholfen",
+    "pres_conj": {
+      "ich": "helfe",
+      "du": "hilfst",
+      "er_sie_es": "hilft",
+      "wir": "helfen",
+      "ihr": "helft",
+      "sie_Sie": "helfen"
+    }
   },
   {
     "de": "brauchen",
     "it": "avere bisogno / occorrere / necessitare",
-    "perf": "hat gebraucht"
+    "perf": "hat gebraucht",
+    "pres_conj": {
+      "ich": "brauche",
+      "du": "brauchst",
+      "er_sie_es": "braucht",
+      "wir": "brauchen",
+      "ihr": "braucht",
+      "sie_Sie": "brauchen"
+    }
   },
   {
     "de": "arbeiten",
     "it": "lavorare / svolgere un'attività / operare",
-    "perf": "hat gearbeitet"
+    "perf": "hat gearbeitet",
+    "pres_conj": {
+      "ich": "arbeite",
+      "du": "arbeitest",
+      "er_sie_es": "arbeitet",
+      "wir": "arbeiten",
+      "ihr": "arbeitet",
+      "sie_Sie": "arbeiten"
+    }
   },
   {
     "de": "leben",
     "it": "vivere / essere in vita / condurre la propria esistenza",
-    "perf": "hat gelebt"
+    "perf": "hat gelebt",
+    "pres_conj": {
+      "ich": "lebe",
+      "du": "lebst",
+      "er_sie_es": "lebt",
+      "wir": "leben",
+      "ihr": "lebt",
+      "sie_Sie": "leben"
+    }
   },
   {
     "de": "wohnen",
     "it": "abitare / risiedere / avere casa",
-    "perf": "hat gewohnt"
+    "perf": "hat gewohnt",
+    "pres_conj": {
+      "ich": "wohne",
+      "du": "wohnst",
+      "er_sie_es": "wohnt",
+      "wir": "wohnen",
+      "ihr": "wohnt",
+      "sie_Sie": "wohnen"
+    }
   },
   {
     "de": "spielen",
     "it": "giocare / suonare uno strumento / recitare",
-    "perf": "hat gespielt"
+    "perf": "hat gespielt",
+    "pres_conj": {
+      "ich": "spiele",
+      "du": "spielst",
+      "er_sie_es": "spielt",
+      "wir": "spielen",
+      "ihr": "spielt",
+      "sie_Sie": "spielen"
+    }
   },
   {
     "de": "lernen",
     "it": "imparare / studiare / apprendere",
-    "perf": "hat gelernt"
+    "perf": "hat gelernt",
+    "pres_conj": {
+      "ich": "lerne",
+      "du": "lernst",
+      "er_sie_es": "lernt",
+      "wir": "lernen",
+      "ihr": "lernt",
+      "sie_Sie": "lernen"
+    }
   },
   {
     "de": "verstehen",
     "it": "capire / comprendere / afferrare il senso",
-    "perf": "hat verstanden"
+    "perf": "hat verstanden",
+    "pres_conj": {
+      "ich": "verstehe",
+      "du": "verstehst",
+      "er_sie_es": "versteht",
+      "wir": "verstehen",
+      "ihr": "versteht",
+      "sie_Sie": "verstehen"
+    }
   },
   {
     "de": "beginnen",
     "it": "iniziare / avere inizio / dare avvio",
-    "perf": "hat begonnen"
+    "perf": "hat begonnen",
+    "pres_conj": {
+      "ich": "beginne",
+      "du": "beginnst",
+      "er_sie_es": "beginnt",
+      "wir": "beginnen",
+      "ihr": "beginnt",
+      "sie_Sie": "beginnen"
+    }
   },
   {
     "de": "anfangen",
     "it": "cominciare / mettersi a fare / intraprendere",
-    "perf": "hat angefangen"
+    "perf": "hat angefangen",
+    "pres_conj": {
+      "ich": "fange an",
+      "du": "fängst an",
+      "er_sie_es": "fängt an",
+      "wir": "fangen an",
+      "ihr": "fangt an",
+      "sie_Sie": "fangen an"
+    }
   },
   {
     "de": "aufhören",
     "it": "smettere / cessare / interrompere un'attività",
-    "perf": "hat aufgehört"
+    "perf": "hat aufgehört",
+    "pres_conj": {
+      "ich": "höre auf",
+      "du": "hörst auf",
+      "er_sie_es": "hört auf",
+      "wir": "hören auf",
+      "ihr": "hört auf",
+      "sie_Sie": "hören auf"
+    }
   },
   {
     "de": "versuchen",
     "it": "provare / tentare / fare un tentativo",
-    "perf": "hat versucht"
+    "perf": "hat versucht",
+    "pres_conj": {
+      "ich": "versuche",
+      "du": "versuchst",
+      "er_sie_es": "versucht",
+      "wir": "versuchen",
+      "ihr": "versucht",
+      "sie_Sie": "versuchen"
+    }
   },
   {
     "de": "erzählen",
     "it": "raccontare / narrare / riferire una storia",
-    "perf": "hat erzählt"
+    "perf": "hat erzählt",
+    "pres_conj": {
+      "ich": "erzähle",
+      "du": "erzählst",
+      "er_sie_es": "erzählt",
+      "wir": "erzählen",
+      "ihr": "erzählt",
+      "sie_Sie": "erzählen"
+    }
   },
   {
     "de": "schreiben",
     "it": "scrivere / redigere / annotare",
-    "perf": "hat geschrieben"
+    "perf": "hat geschrieben",
+    "pres_conj": {
+      "ich": "schreibe",
+      "du": "schreibst",
+      "er_sie_es": "schreibt",
+      "wir": "schreiben",
+      "ihr": "schreibt",
+      "sie_Sie": "schreiben"
+    }
   },
   {
     "de": "lesen",
     "it": "leggere / decifrare un testo / scorrere con gli occhi",
-    "perf": "hat gelesen"
+    "perf": "hat gelesen",
+    "pres_conj": {
+      "ich": "lese",
+      "du": "liest",
+      "er_sie_es": "liest",
+      "wir": "lesen",
+      "ihr": "lest",
+      "sie_Sie": "lesen"
+    }
   },
   {
     "de": "laufen",
     "it": "correre a piedi / camminare di buon passo / andare",
-    "perf": "ist gelaufen"
+    "perf": "ist gelaufen",
+    "pres_conj": {
+      "ich": "laufe",
+      "du": "läufst",
+      "er_sie_es": "läuft",
+      "wir": "laufen",
+      "ihr": "lauft",
+      "sie_Sie": "laufen"
+    }
   },
   {
     "de": "rennen",
     "it": "correre veloce / sfrecciare / correre di corsa",
-    "perf": "ist gerannt"
+    "perf": "ist gerannt",
+    "pres_conj": {
+      "ich": "renne",
+      "du": "rennst",
+      "er_sie_es": "rennt",
+      "wir": "rennen",
+      "ihr": "rennt",
+      "sie_Sie": "rennen"
+    }
   },
   {
     "de": "fliegen",
     "it": "volare / andare in aereo / librarsi in aria",
-    "perf": "ist geflogen"
+    "perf": "ist geflogen",
+    "pres_conj": {
+      "ich": "fliege",
+      "du": "fliegst",
+      "er_sie_es": "fliegt",
+      "wir": "fliegen",
+      "ihr": "fliegt",
+      "sie_Sie": "fliegen"
+    }
   },
   {
     "de": "fallen",
     "it": "cadere / precipitare / calare",
-    "perf": "ist gefallen"
+    "perf": "ist gefallen",
+    "pres_conj": {
+      "ich": "falle",
+      "du": "fällst",
+      "er_sie_es": "fällt",
+      "wir": "fallen",
+      "ihr": "fallt",
+      "sie_Sie": "fallen"
+    }
   },
   {
     "de": "steigen",
     "it": "salire / aumentare / crescere di livello",
-    "perf": "ist gestiegen"
+    "perf": "ist gestiegen",
+    "pres_conj": {
+      "ich": "steige",
+      "du": "steigst",
+      "er_sie_es": "steigt",
+      "wir": "steigen",
+      "ihr": "steigt",
+      "sie_Sie": "steigen"
+    }
   },
   {
     "de": "ziehen",
     "it": "tirare / trascinare / trasferirsi di casa",
-    "perf": "hat gezogen"
+    "perf": "hat gezogen",
+    "pres_conj": {
+      "ich": "ziehe",
+      "du": "ziehst",
+      "er_sie_es": "zieht",
+      "wir": "ziehen",
+      "ihr": "zieht",
+      "sie_Sie": "ziehen"
+    }
   },
   {
     "de": "tragen",
     "it": "portare addosso / indossare / reggere un peso",
-    "perf": "hat getragen"
+    "perf": "hat getragen",
+    "pres_conj": {
+      "ich": "trage",
+      "du": "trägst",
+      "er_sie_es": "trägt",
+      "wir": "tragen",
+      "ihr": "tragt",
+      "sie_Sie": "tragen"
+    }
   },
   {
     "de": "treffen",
     "it": "incontrare / imbattersi in / colpire il bersaglio",
-    "perf": "hat getroffen"
+    "perf": "hat getroffen",
+    "pres_conj": {
+      "ich": "treffe",
+      "du": "triffst",
+      "er_sie_es": "trifft",
+      "wir": "treffen",
+      "ihr": "trefft",
+      "sie_Sie": "treffen"
+    }
   },
   {
     "de": "suchen",
     "it": "cercare / andare alla ricerca / frugare",
-    "perf": "hat gesucht"
+    "perf": "hat gesucht",
+    "pres_conj": {
+      "ich": "suche",
+      "du": "suchst",
+      "er_sie_es": "sucht",
+      "wir": "suchen",
+      "ihr": "sucht",
+      "sie_Sie": "suchen"
+    }
   },
   {
     "de": "warten",
     "it": "aspettare / attendere / stare in attesa",
-    "perf": "hat gewartet"
+    "perf": "hat gewartet",
+    "pres_conj": {
+      "ich": "warte",
+      "du": "wartest",
+      "er_sie_es": "wartet",
+      "wir": "warten",
+      "ihr": "wartet",
+      "sie_Sie": "warten"
+    }
   },
   {
     "de": "erwarten",
     "it": "aspettarsi / prevedere / attendersi qualcosa",
-    "perf": "hat erwartet"
+    "perf": "hat erwartet",
+    "pres_conj": {
+      "ich": "erwarte",
+      "du": "erwartest",
+      "er_sie_es": "erwartet",
+      "wir": "erwarten",
+      "ihr": "erwartet",
+      "sie_Sie": "erwarten"
+    }
   },
   {
     "de": "erklären",
     "it": "spiegare / chiarire / illustrare il funzionamento",
-    "perf": "hat erklärt"
+    "perf": "hat erklärt",
+    "pres_conj": {
+      "ich": "erkläre",
+      "du": "erklärst",
+      "er_sie_es": "erklärt",
+      "wir": "erklären",
+      "ihr": "erklärt",
+      "sie_Sie": "erklären"
+    }
   },
   {
     "de": "scheinen",
     "it": "sembrare / apparire / splendere",
-    "perf": "hat geschienen"
+    "perf": "hat geschienen",
+    "pres_conj": {
+      "ich": "scheine",
+      "du": "scheinst",
+      "er_sie_es": "scheint",
+      "wir": "scheinen",
+      "ihr": "scheint",
+      "sie_Sie": "scheinen"
+    }
   },
   {
     "de": "aussehen",
     "it": "avere un aspetto / fare una certa figura / sembrare all'esterno",
-    "perf": "hat ausgesehen"
+    "perf": "hat ausgesehen",
+    "pres_conj": {
+      "ich": "sehe aus",
+      "du": "siehst aus",
+      "er_sie_es": "sieht aus",
+      "wir": "sehen aus",
+      "ihr": "seht aus",
+      "sie_Sie": "sehen aus"
+    }
   },
   {
     "de": "gehören",
     "it": "appartenere / essere di proprietà / far parte di",
-    "perf": "hat gehört"
+    "perf": "hat gehört",
+    "pres_conj": {
+      "ich": "gehöre",
+      "du": "gehörst",
+      "er_sie_es": "gehört",
+      "wir": "gehören",
+      "ihr": "gehört",
+      "sie_Sie": "gehören"
+    }
   },
   {
     "de": "erhalten",
     "it": "ricevere / conservare / mantenere in buono stato",
-    "perf": "hat erhalten"
+    "perf": "hat erhalten",
+    "pres_conj": {
+      "ich": "erhalte",
+      "du": "erhältst",
+      "er_sie_es": "erhält",
+      "wir": "erhalten",
+      "ihr": "erhaltet",
+      "sie_Sie": "erhalten"
+    }
   },
   {
     "de": "verlieren",
     "it": "perdere / smarrire / lasciarsi sfuggire",
-    "perf": "hat verloren"
+    "perf": "hat verloren",
+    "pres_conj": {
+      "ich": "verliere",
+      "du": "verlierst",
+      "er_sie_es": "verliert",
+      "wir": "verlieren",
+      "ihr": "verliert",
+      "sie_Sie": "verlieren"
+    }
   },
   {
     "de": "gewinnen",
     "it": "vincere / guadagnare / aggiudicarsi",
-    "perf": "hat gewonnen"
+    "perf": "hat gewonnen",
+    "pres_conj": {
+      "ich": "gewinne",
+      "du": "gewinnst",
+      "er_sie_es": "gewinnt",
+      "wir": "gewinnen",
+      "ihr": "gewinnt",
+      "sie_Sie": "gewinnen"
+    }
   },
   {
     "de": "schließen",
     "it": "chiudere / serrare / concludere",
-    "perf": "hat geschlossen"
+    "perf": "hat geschlossen",
+    "pres_conj": {
+      "ich": "schließe",
+      "du": "schließt",
+      "er_sie_es": "schließt",
+      "wir": "schließen",
+      "ihr": "schließt",
+      "sie_Sie": "schließen"
+    }
   },
   {
     "de": "aufmachen",
     "it": "aprire / schiudere / spalancare",
-    "perf": "hat aufgemacht"
+    "perf": "hat aufgemacht",
+    "pres_conj": {
+      "ich": "mache auf",
+      "du": "machst auf",
+      "er_sie_es": "macht auf",
+      "wir": "machen auf",
+      "ihr": "macht auf",
+      "sie_Sie": "machen auf"
+    }
   },
   {
     "de": "zumachen",
     "it": "chiudere a battente / fare chiusura / accostare",
-    "perf": "hat zugemacht"
+    "perf": "hat zugemacht",
+    "pres_conj": {
+      "ich": "mache zu",
+      "du": "machst zu",
+      "er_sie_es": "macht zu",
+      "wir": "machen zu",
+      "ihr": "macht zu",
+      "sie_Sie": "machen zu"
+    }
   },
   {
     "de": "fühlen",
     "it": "sentire / percepire / avvertire",
-    "perf": "hat gefühlt"
+    "perf": "hat gefühlt",
+    "pres_conj": {
+      "ich": "fühle",
+      "du": "fühlst",
+      "er_sie_es": "fühlt",
+      "wir": "fühlen",
+      "ihr": "fühlt",
+      "sie_Sie": "fühlen"
+    }
   },
   {
     "de": "erinnern",
     "it": "ricordare / rammentare / richiamare alla mente",
-    "perf": "hat erinnert"
+    "perf": "hat erinnert",
+    "pres_conj": {
+      "ich": "erinnere",
+      "du": "erinnerst",
+      "er_sie_es": "erinnert",
+      "wir": "erinnern",
+      "ihr": "erinnert",
+      "sie_Sie": "erinnern"
+    }
   },
   {
     "de": "vergessen",
     "it": "dimenticare / scordarsi / omettere per distrazione",
-    "perf": "hat vergessen"
+    "perf": "hat vergessen",
+    "pres_conj": {
+      "ich": "vergesse",
+      "du": "vergisst",
+      "er_sie_es": "vergisst",
+      "wir": "vergessen",
+      "ihr": "vergesst",
+      "sie_Sie": "vergessen"
+    }
   },
   {
     "de": "reden",
     "it": "discorrere / chiacchierare / parlare tra sé o con altri",
-    "perf": "hat geredet"
+    "perf": "hat geredet",
+    "pres_conj": {
+      "ich": "rede",
+      "du": "redest",
+      "er_sie_es": "redet",
+      "wir": "reden",
+      "ihr": "redet",
+      "sie_Sie": "reden"
+    }
   },
   {
     "de": "rufen",
     "it": "chiamare a voce / gridare / invocare",
-    "perf": "hat gerufen"
+    "perf": "hat gerufen",
+    "pres_conj": {
+      "ich": "rufe",
+      "du": "rufst",
+      "er_sie_es": "ruft",
+      "wir": "rufen",
+      "ihr": "ruft",
+      "sie_Sie": "rufen"
+    }
   },
   {
     "de": "anrufen",
     "it": "telefonare / chiamare al telefono / fare una telefonata",
-    "perf": "hat angerufen"
+    "perf": "hat angerufen",
+    "pres_conj": {
+      "ich": "rufe an",
+      "du": "rufst an",
+      "er_sie_es": "ruft an",
+      "wir": "rufen an",
+      "ihr": "ruft an",
+      "sie_Sie": "rufen an"
+    }
   },
   {
     "de": "schicken",
     "it": "mandare / inviare / far recapitare",
-    "perf": "hat geschickt"
+    "perf": "hat geschickt",
+    "pres_conj": {
+      "ich": "schicke",
+      "du": "schickst",
+      "er_sie_es": "schickt",
+      "wir": "schicken",
+      "ihr": "schickt",
+      "sie_Sie": "schicken"
+    }
   },
   {
     "de": "senden",
     "it": "spedire / trasmettere / diffondere un segnale",
-    "perf": "hat gesendet"
+    "perf": "hat gesendet",
+    "pres_conj": {
+      "ich": "sende",
+      "du": "sendest",
+      "er_sie_es": "sendet",
+      "wir": "senden",
+      "ihr": "sendet",
+      "sie_Sie": "senden"
+    }
   },
   {
     "de": "kaufen",
     "it": "comprare / acquistare / fare acquisti",
-    "perf": "hat gekauft"
+    "perf": "hat gekauft",
+    "pres_conj": {
+      "ich": "kaufe",
+      "du": "kaufst",
+      "er_sie_es": "kauft",
+      "wir": "kaufen",
+      "ihr": "kauft",
+      "sie_Sie": "kaufen"
+    }
   },
   {
     "de": "verkaufen",
     "it": "vendere / smerciare / cedere a pagamento",
-    "perf": "hat verkauft"
+    "perf": "hat verkauft",
+    "pres_conj": {
+      "ich": "verkaufe",
+      "du": "verkaufst",
+      "er_sie_es": "verkauft",
+      "wir": "verkaufen",
+      "ihr": "verkauft",
+      "sie_Sie": "verkaufen"
+    }
   },
   {
     "de": "bezahlen",
     "it": "pagare / saldare un conto / versare il dovuto",
-    "perf": "hat bezahlt"
+    "perf": "hat bezahlt",
+    "pres_conj": {
+      "ich": "bezahle",
+      "du": "bezahlst",
+      "er_sie_es": "bezahlt",
+      "wir": "bezahlen",
+      "ihr": "bezahlt",
+      "sie_Sie": "bezahlen"
+    }
   },
   {
     "de": "kosten",
     "it": "costare / avere un prezzo / assaggiare",
-    "perf": "hat gekostet"
+    "perf": "hat gekostet",
+    "pres_conj": {
+      "ich": "koste",
+      "du": "kostest",
+      "er_sie_es": "kostet",
+      "wir": "kosten",
+      "ihr": "kostet",
+      "sie_Sie": "kosten"
+    }
   },
   {
     "de": "essen",
     "it": "mangiare / consumare un pasto / cibarsi",
-    "perf": "hat gegessen"
+    "perf": "hat gegessen",
+    "pres_conj": {
+      "ich": "esse",
+      "du": "isst",
+      "er_sie_es": "isst",
+      "wir": "essen",
+      "ihr": "esst",
+      "sie_Sie": "essen"
+    }
   },
   {
     "de": "trinken",
     "it": "bere / sorseggiare / dissetarsi",
-    "perf": "hat getrunken"
+    "perf": "hat getrunken",
+    "pres_conj": {
+      "ich": "trinke",
+      "du": "trinkst",
+      "er_sie_es": "trinkt",
+      "wir": "trinken",
+      "ihr": "trinkt",
+      "sie_Sie": "trinken"
+    }
   },
   {
     "de": "kochen",
     "it": "cucinare / preparare da mangiare / bollire",
-    "perf": "hat gekocht"
+    "perf": "hat gekocht",
+    "pres_conj": {
+      "ich": "koche",
+      "du": "kochst",
+      "er_sie_es": "kocht",
+      "wir": "kochen",
+      "ihr": "kocht",
+      "sie_Sie": "kochen"
+    }
   },
   {
     "de": "schlafen",
     "it": "dormire / riposare / essere addormentato",
-    "perf": "hat geschlafen"
+    "perf": "hat geschlafen",
+    "pres_conj": {
+      "ich": "schlafe",
+      "du": "schläfst",
+      "er_sie_es": "schläft",
+      "wir": "schlafen",
+      "ihr": "schlaft",
+      "sie_Sie": "schlafen"
+    }
   },
   {
     "de": "aufwachen",
     "it": "svegliarsi / destarsi dal sonno / aprire gli occhi",
-    "perf": "ist aufgewacht"
+    "perf": "ist aufgewacht",
+    "pres_conj": {
+      "ich": "wache auf",
+      "du": "wachst auf",
+      "er_sie_es": "wacht auf",
+      "wir": "wachen auf",
+      "ihr": "wacht auf",
+      "sie_Sie": "wachen auf"
+    }
   },
   {
     "de": "aufstehen",
     "it": "alzarsi dal letto / levarsi / mettersi in piedi",
-    "perf": "ist aufgestanden"
+    "perf": "ist aufgestanden",
+    "pres_conj": {
+      "ich": "stehe auf",
+      "du": "stehst auf",
+      "er_sie_es": "steht auf",
+      "wir": "stehen auf",
+      "ihr": "steht auf",
+      "sie_Sie": "stehen auf"
+    }
   },
   {
     "de": "ausgehen",
     "it": "uscire di casa / esaurirsi / andare fuori",
-    "perf": "ist ausgegangen"
+    "perf": "ist ausgegangen",
+    "pres_conj": {
+      "ich": "gehe aus",
+      "du": "gehst aus",
+      "er_sie_es": "geht aus",
+      "wir": "gehen aus",
+      "ihr": "geht aus",
+      "sie_Sie": "gehen aus"
+    }
   },
   {
     "de": "ankommen",
     "it": "arrivare a destinazione / giungere / pervenire",
-    "perf": "ist angekommen"
+    "perf": "ist angekommen",
+    "pres_conj": {
+      "ich": "komme an",
+      "du": "kommst an",
+      "er_sie_es": "kommt an",
+      "wir": "kommen an",
+      "ihr": "kommt an",
+      "sie_Sie": "kommen an"
+    }
   },
   {
     "de": "abfahren",
     "it": "partire con un mezzo / muoversi / lasciare la stazione",
-    "perf": "ist abgefahren"
+    "perf": "ist abgefahren",
+    "pres_conj": {
+      "ich": "fahre ab",
+      "du": "fährst ab",
+      "er_sie_es": "fährt ab",
+      "wir": "fahren ab",
+      "ihr": "fahrt ab",
+      "sie_Sie": "fahren ab"
+    }
   },
   {
     "de": "zurückkommen",
     "it": "tornare indietro / ritornare / rientrare",
-    "perf": "ist zurückgekommen"
+    "perf": "ist zurückgekommen",
+    "pres_conj": {
+      "ich": "komme zurück",
+      "du": "kommst zurück",
+      "er_sie_es": "kommt zurück",
+      "wir": "kommen zurück",
+      "ihr": "kommt zurück",
+      "sie_Sie": "kommen zurück"
+    }
   },
   {
     "de": "mitkommen",
     "it": "venire con / accompagnare / aggregarsi",
-    "perf": "ist mitgekommen"
+    "perf": "ist mitgekommen",
+    "pres_conj": {
+      "ich": "komme mit",
+      "du": "kommst mit",
+      "er_sie_es": "kommt mit",
+      "wir": "kommen mit",
+      "ihr": "kommt mit",
+      "sie_Sie": "kommen mit"
+    }
   },
   {
     "de": "mitnehmen",
     "it": "portare con sé / prendere con sé / caricare",
-    "perf": "hat mitgenommen"
+    "perf": "hat mitgenommen",
+    "pres_conj": {
+      "ich": "nehme mit",
+      "du": "nimmst mit",
+      "er_sie_es": "nimmt mit",
+      "wir": "nehmen mit",
+      "ihr": "nehmt mit",
+      "sie_Sie": "nehmen mit"
+    }
   },
   {
     "de": "besuchen",
     "it": "visitare / andare a trovare / frequentare",
-    "perf": "hat besucht"
+    "perf": "hat besucht",
+    "pres_conj": {
+      "ich": "besuche",
+      "du": "besuchst",
+      "er_sie_es": "besucht",
+      "wir": "besuchen",
+      "ihr": "besucht",
+      "sie_Sie": "besuchen"
+    }
   },
   {
     "de": "einladen",
     "it": "invitare / ospitare / chiamare a partecipare",
-    "perf": "hat eingeladen"
+    "perf": "hat eingeladen",
+    "pres_conj": {
+      "ich": "lade ein",
+      "du": "lädst ein",
+      "er_sie_es": "lädt ein",
+      "wir": "laden ein",
+      "ihr": "ladet ein",
+      "sie_Sie": "laden ein"
+    }
   },
   {
     "de": "danken",
     "it": "ringraziare / esprimere gratitudine / essere riconoscente",
-    "perf": "hat gedankt"
+    "perf": "hat gedankt",
+    "pres_conj": {
+      "ich": "danke",
+      "du": "dankst",
+      "er_sie_es": "dankt",
+      "wir": "danken",
+      "ihr": "dankt",
+      "sie_Sie": "danken"
+    }
   },
   {
     "de": "bitten",
     "it": "pregare / chiedere con cortesia / rivolgere una supplica",
-    "perf": "hat gebeten"
+    "perf": "hat gebeten",
+    "pres_conj": {
+      "ich": "bitte",
+      "du": "bittest",
+      "er_sie_es": "bittet",
+      "wir": "bitten",
+      "ihr": "bittet",
+      "sie_Sie": "bitten"
+    }
   },
   {
     "de": "entschuldigen",
     "it": "scusare / perdonare / giustificare",
-    "perf": "hat entschuldigt"
+    "perf": "hat entschuldigt",
+    "pres_conj": {
+      "ich": "entschuldige",
+      "du": "entschuldigst",
+      "er_sie_es": "entschuldigt",
+      "wir": "entschuldigen",
+      "ihr": "entschuldigt",
+      "sie_Sie": "entschuldigen"
+    }
   },
   {
     "de": "aufpassen",
     "it": "fare attenzione / badare / stare attento",
-    "perf": "hat aufgepasst"
+    "perf": "hat aufgepasst",
+    "pres_conj": {
+      "ich": "passe auf",
+      "du": "passt auf",
+      "er_sie_es": "passt auf",
+      "wir": "passen auf",
+      "ihr": "passt auf",
+      "sie_Sie": "passen auf"
+    }
   },
   {
     "de": "merken",
     "it": "notare / accorgersi / imprimere nella memoria",
-    "perf": "hat gemerkt"
+    "perf": "hat gemerkt",
+    "pres_conj": {
+      "ich": "merke",
+      "du": "merkst",
+      "er_sie_es": "merkt",
+      "wir": "merken",
+      "ihr": "merkt",
+      "sie_Sie": "merken"
+    }
   },
   {
     "de": "ändern",
     "it": "cambiare / modificare / variare",
-    "perf": "hat geändert"
+    "perf": "hat geändert",
+    "pres_conj": {
+      "ich": "ändere",
+      "du": "änderst",
+      "er_sie_es": "ändert",
+      "wir": "ändern",
+      "ihr": "ändert",
+      "sie_Sie": "ändern"
+    }
   },
   {
     "de": "wechseln",
     "it": "sostituire / cambiare moneta o mezzo / alternare",
-    "perf": "hat gewechselt"
+    "perf": "hat gewechselt",
+    "pres_conj": {
+      "ich": "wechsle",
+      "du": "wechselst",
+      "er_sie_es": "wechselt",
+      "wir": "wechseln",
+      "ihr": "wechselt",
+      "sie_Sie": "wechseln"
+    }
   },
   {
     "de": "probieren",
     "it": "provare / assaggiare / collaudare",
-    "perf": "hat probiert"
+    "perf": "hat probiert",
+    "pres_conj": {
+      "ich": "probiere",
+      "du": "probierst",
+      "er_sie_es": "probiert",
+      "wir": "probieren",
+      "ihr": "probiert",
+      "sie_Sie": "probieren"
+    }
   },
   {
     "de": "funktionieren",
     "it": "funzionare / andare bene / essere operativo",
-    "perf": "hat funktioniert"
+    "perf": "hat funktioniert",
+    "pres_conj": {
+      "ich": "funktioniere",
+      "du": "funktionierst",
+      "er_sie_es": "funktioniert",
+      "wir": "funktionieren",
+      "ihr": "funktioniert",
+      "sie_Sie": "funktionieren"
+    }
   },
   {
     "de": "passen",
     "it": "calzare / andare bene di misura / adattarsi",
-    "perf": "hat gepasst"
+    "perf": "hat gepasst",
+    "pres_conj": {
+      "ich": "passe",
+      "du": "passt",
+      "er_sie_es": "passt",
+      "wir": "passen",
+      "ihr": "passt",
+      "sie_Sie": "passen"
+    }
   },
   {
     "de": "gefallen",
     "it": "piacere esteticamente / andare a genio / incontrare il gusto",
-    "perf": "hat gefallen"
+    "perf": "hat gefallen",
+    "pres_conj": {
+      "ich": "gefalle",
+      "du": "gefällst",
+      "er_sie_es": "gefällt",
+      "wir": "gefallen",
+      "ihr": "gefallt",
+      "sie_Sie": "gefallen"
+    }
   },
   {
     "de": "fehlen",
     "it": "mancare / essere assente / non esserci",
-    "perf": "hat gefehlt"
+    "perf": "hat gefehlt",
+    "pres_conj": {
+      "ich": "fehle",
+      "du": "fehlst",
+      "er_sie_es": "fehlt",
+      "wir": "fehlen",
+      "ihr": "fehlt",
+      "sie_Sie": "fehlen"
+    }
   },
   {
     "de": "schauen",
     "it": "guardare / buttare l'occhio / dare uno sguardo",
-    "perf": "hat geschaut"
+    "perf": "hat geschaut",
+    "pres_conj": {
+      "ich": "schaue",
+      "du": "schaust",
+      "er_sie_es": "schaut",
+      "wir": "schauen",
+      "ihr": "schaut",
+      "sie_Sie": "schauen"
+    }
   },
   {
     "de": "ansehen",
     "it": "osservare / esaminare con lo sguardo / guardare bene",
-    "perf": "hat angesehen"
+    "perf": "hat angesehen",
+    "pres_conj": {
+      "ich": "sehe an",
+      "du": "siehst an",
+      "er_sie_es": "sieht an",
+      "wir": "sehen an",
+      "ihr": "seht an",
+      "sie_Sie": "sehen an"
+    }
   },
   {
     "de": "anschauen",
     "it": "guardare con interesse / fissare lo sguardo / contemplare",
-    "perf": "hat angeschaut"
+    "perf": "hat angeschaut",
+    "pres_conj": {
+      "ich": "schaue an",
+      "du": "schaust an",
+      "er_sie_es": "schaut an",
+      "wir": "schauen an",
+      "ihr": "schaut an",
+      "sie_Sie": "schauen an"
+    }
   },
   {
     "de": "hören",
     "it": "sentire con le orecchie / udire / venire a sapere",
-    "perf": "hat gehört"
+    "perf": "hat gehört",
+    "pres_conj": {
+      "ich": "höre",
+      "du": "hörst",
+      "er_sie_es": "hört",
+      "wir": "hören",
+      "ihr": "hört",
+      "sie_Sie": "hören"
+    }
   },
   {
     "de": "zuhören",
     "it": "ascoltare / prestare ascolto / stare a sentire",
-    "perf": "hat zugehört"
+    "perf": "hat zugehört",
+    "pres_conj": {
+      "ich": "höre zu",
+      "du": "hörst zu",
+      "er_sie_es": "hört zu",
+      "wir": "hören zu",
+      "ihr": "hört zu",
+      "sie_Sie": "hören zu"
+    }
   },
   {
     "de": "übersetzen",
     "it": "tradurre / volgere in altra lingua / traghettare",
-    "perf": "hat übersetzt"
+    "perf": "hat übersetzt",
+    "pres_conj": {
+      "ich": "übersetze",
+      "du": "übersetzt",
+      "er_sie_es": "übersetzt",
+      "wir": "übersetzen",
+      "ihr": "übersetzt",
+      "sie_Sie": "übersetzen"
+    }
   },
   {
     "de": "buchstabieren",
     "it": "fare lo spelling / sillabare / compitare",
-    "perf": "hat buchstabiert"
+    "perf": "hat buchstabiert",
+    "pres_conj": {
+      "ich": "buchstabiere",
+      "du": "buchstabierst",
+      "er_sie_es": "buchstabiert",
+      "wir": "buchstabieren",
+      "ihr": "buchstabiert",
+      "sie_Sie": "buchstabieren"
+    }
   },
   {
     "de": "wiederholen",
     "it": "ripetere / ripassare / ridire",
-    "perf": "hat wiederholt"
+    "perf": "hat wiederholt",
+    "pres_conj": {
+      "ich": "wiederhole",
+      "du": "wiederholst",
+      "er_sie_es": "wiederholt",
+      "wir": "wiederholen",
+      "ihr": "wiederholt",
+      "sie_Sie": "wiederholen"
+    }
   },
   {
     "de": "üben",
     "it": "esercitarsi / allenarsi / fare pratica",
-    "perf": "hat geübt"
+    "perf": "hat geübt",
+    "pres_conj": {
+      "ich": "übe",
+      "du": "übst",
+      "er_sie_es": "übt",
+      "wir": "üben",
+      "ihr": "übt",
+      "sie_Sie": "üben"
+    }
   },
   {
     "de": "studieren",
     "it": "studiare all'università / approfondire / esaminare",
-    "perf": "hat studiert"
+    "perf": "hat studiert",
+    "pres_conj": {
+      "ich": "studiere",
+      "du": "studierst",
+      "er_sie_es": "studiert",
+      "wir": "studieren",
+      "ihr": "studiert",
+      "sie_Sie": "studieren"
+    }
   },
   {
     "de": "bestehen",
     "it": "superare un esame / sussistere / persistere",
-    "perf": "hat bestanden"
+    "perf": "hat bestanden",
+    "pres_conj": {
+      "ich": "bestehe",
+      "du": "bestehst",
+      "er_sie_es": "besteht",
+      "wir": "bestehen",
+      "ihr": "besteht",
+      "sie_Sie": "bestehen"
+    }
   },
   {
     "de": "schaffen",
     "it": "riuscire nell'intento / farcela / creare",
-    "perf": "hat geschaffen"
+    "perf": "hat geschaffen",
+    "pres_conj": {
+      "ich": "schaffe",
+      "du": "schaffst",
+      "er_sie_es": "schafft",
+      "wir": "schaffen",
+      "ihr": "schafft",
+      "sie_Sie": "schaffen"
+    }
   },
   {
     "de": "erreichen",
     "it": "raggiungere / conseguire / mettersi in contatto",
-    "perf": "hat erreicht"
+    "perf": "hat erreicht",
+    "pres_conj": {
+      "ich": "erreiche",
+      "du": "erreichst",
+      "er_sie_es": "erreicht",
+      "wir": "erreichen",
+      "ihr": "erreicht",
+      "sie_Sie": "erreichen"
+    }
   },
   {
     "de": "folgen",
     "it": "seguire / venire dopo / succedere",
-    "perf": "ist gefolgt"
+    "perf": "ist gefolgt",
+    "pres_conj": {
+      "ich": "folge",
+      "du": "folgst",
+      "er_sie_es": "folgt",
+      "wir": "folgen",
+      "ihr": "folgt",
+      "sie_Sie": "folgen"
+    }
   },
   {
     "de": "führen",
     "it": "condurre / guidare / dirigere",
-    "perf": "hat geführt"
+    "perf": "hat geführt",
+    "pres_conj": {
+      "ich": "führe",
+      "du": "führst",
+      "er_sie_es": "führt",
+      "wir": "führen",
+      "ihr": "führt",
+      "sie_Sie": "führen"
+    }
   },
   {
     "de": "leiten",
     "it": "guidare un gruppo / gestire / coordinare",
-    "perf": "hat geleitet"
+    "perf": "hat geleitet",
+    "pres_conj": {
+      "ich": "leite",
+      "du": "leitest",
+      "er_sie_es": "leitet",
+      "wir": "leiten",
+      "ihr": "leitet",
+      "sie_Sie": "leiten"
+    }
   },
   {
     "de": "entscheiden",
     "it": "decidere / deliberare / prendere una decisione",
-    "perf": "hat entschieden"
+    "perf": "hat entschieden",
+    "pres_conj": {
+      "ich": "entscheide",
+      "du": "entscheidest",
+      "er_sie_es": "entscheidet",
+      "wir": "entscheiden",
+      "ihr": "entscheidet",
+      "sie_Sie": "entscheiden"
+    }
   },
   {
     "de": "wählen",
     "it": "scegliere / votare / eleggere",
-    "perf": "hat gewählt"
+    "perf": "hat gewählt",
+    "pres_conj": {
+      "ich": "wähle",
+      "du": "wählst",
+      "er_sie_es": "wählt",
+      "wir": "wählen",
+      "ihr": "wählt",
+      "sie_Sie": "wählen"
+    }
   },
   {
     "de": "auswählen",
     "it": "selezionare / cernere / fare una scelta",
-    "perf": "hat ausgewählt"
+    "perf": "hat ausgewählt",
+    "pres_conj": {
+      "ich": "wähle aus",
+      "du": "wählst aus",
+      "er_sie_es": "wählt aus",
+      "wir": "wählen aus",
+      "ihr": "wählt aus",
+      "sie_Sie": "wählen aus"
+    }
   },
   {
     "de": "planen",
     "it": "pianificare / programmare / progettare",
-    "perf": "hat geplant"
+    "perf": "hat geplant",
+    "pres_conj": {
+      "ich": "plane",
+      "du": "planst",
+      "er_sie_es": "plant",
+      "wir": "planen",
+      "ihr": "plant",
+      "sie_Sie": "planen"
+    }
   },
   {
     "de": "vorbereiten",
     "it": "preparare / predisporre / allestire",
-    "perf": "hat vorbereitet"
+    "perf": "hat vorbereitet",
+    "pres_conj": {
+      "ich": "bereite vor",
+      "du": "bereitest vor",
+      "er_sie_es": "bereitet vor",
+      "wir": "bereiten vor",
+      "ihr": "bereitet vor",
+      "sie_Sie": "bereiten vor"
+    }
   },
   {
     "de": "organisieren",
     "it": "organizzare / strutturare / mettere in piedi",
-    "perf": "hat organisiert"
+    "perf": "hat organisiert",
+    "pres_conj": {
+      "ich": "organisiere",
+      "du": "organisierst",
+      "er_sie_es": "organisiert",
+      "wir": "organisieren",
+      "ihr": "organisiert",
+      "sie_Sie": "organisieren"
+    }
   },
   {
     "de": "teilnehmen",
     "it": "partecipare / prendere parte / intervenire",
-    "perf": "hat teilgenommen"
+    "perf": "hat teilgenommen",
+    "pres_conj": {
+      "ich": "nehme teil",
+      "du": "nimmst teil",
+      "er_sie_es": "nimmt teil",
+      "wir": "nehmen teil",
+      "ihr": "nehmt teil",
+      "sie_Sie": "nehmen teil"
+    }
   },
   {
     "de": "mitmachen",
     "it": "unirsi / aderire / prendere parte attivamente",
-    "perf": "hat mitgemacht"
+    "perf": "hat mitgemacht",
+    "pres_conj": {
+      "ich": "mache mit",
+      "du": "machst mit",
+      "er_sie_es": "macht mit",
+      "wir": "machen mit",
+      "ihr": "macht mit",
+      "sie_Sie": "machen mit"
+    }
   },
   {
     "de": "diskutieren",
     "it": "discutere / dibattere / confrontarsi su un tema",
-    "perf": "hat diskutiert"
+    "perf": "hat diskutiert",
+    "pres_conj": {
+      "ich": "diskutiere",
+      "du": "diskutierst",
+      "er_sie_es": "diskutiert",
+      "wir": "diskutieren",
+      "ihr": "diskutiert",
+      "sie_Sie": "diskutieren"
+    }
   },
   {
     "de": "streiten",
     "it": "litigare / bisticciare / avere un contrasto",
-    "perf": "hat gestritten"
+    "perf": "hat gestritten",
+    "pres_conj": {
+      "ich": "streite",
+      "du": "streitest",
+      "er_sie_es": "streitet",
+      "wir": "streiten",
+      "ihr": "streitet",
+      "sie_Sie": "streiten"
+    }
   },
   {
     "de": "einigen",
     "it": "accordarsi / mettersi d'accordo / trovare un'intesa",
-    "perf": "hat geeinigt"
+    "perf": "hat geeinigt",
+    "pres_conj": {
+      "ich": "einige",
+      "du": "einigst",
+      "er_sie_es": "einigt",
+      "wir": "einigen",
+      "ihr": "einigt",
+      "sie_Sie": "einigen"
+    }
   },
   {
     "de": "versprechen",
     "it": "promettere / dare parola / impegnarsi a",
-    "perf": "hat versprochen"
+    "perf": "hat versprochen",
+    "pres_conj": {
+      "ich": "verspreche",
+      "du": "versprichst",
+      "er_sie_es": "verspricht",
+      "wir": "versprechen",
+      "ihr": "versprecht",
+      "sie_Sie": "versprechen"
+    }
   },
   {
     "de": "warnen",
     "it": "avvertire / mettere in guardia / allertare",
-    "perf": "hat gewarnt"
+    "perf": "hat gewarnt",
+    "pres_conj": {
+      "ich": "warne",
+      "du": "warnst",
+      "er_sie_es": "warnt",
+      "wir": "warnen",
+      "ihr": "warnt",
+      "sie_Sie": "warnen"
+    }
   },
   {
     "de": "empfehlen",
     "it": "raccomandare / consigliare / segnalare positivamente",
-    "perf": "hat empfohlen"
+    "perf": "hat empfohlen",
+    "pres_conj": {
+      "ich": "empfehle",
+      "du": "empfiehlst",
+      "er_sie_es": "empfiehlt",
+      "wir": "empfehlen",
+      "ihr": "empfehlt",
+      "sie_Sie": "empfehlen"
+    }
   },
   {
     "de": "vorschlagen",
     "it": "proporre / suggerire / avanzare un'idea",
-    "perf": "hat vorgeschlagen"
+    "perf": "hat vorgeschlagen",
+    "pres_conj": {
+      "ich": "schlage vor",
+      "du": "schlägst vor",
+      "er_sie_es": "schlägt vor",
+      "wir": "schlagen vor",
+      "ihr": "schlagt vor",
+      "sie_Sie": "schlagen vor"
+    }
   },
   {
     "de": "erlauben",
     "it": "permettere / consentire / dare il via libera",
-    "perf": "hat erlaubt"
+    "perf": "hat erlaubt",
+    "pres_conj": {
+      "ich": "erlaube",
+      "du": "erlaubst",
+      "er_sie_es": "erlaubt",
+      "wir": "erlauben",
+      "ihr": "erlaubt",
+      "sie_Sie": "erlauben"
+    }
   },
   {
     "de": "verbieten",
     "it": "vietare / proibire / porre il divieto",
-    "perf": "hat verboten"
+    "perf": "hat verboten",
+    "pres_conj": {
+      "ich": "verbiete",
+      "du": "verbietest",
+      "er_sie_es": "verbietet",
+      "wir": "verbieten",
+      "ihr": "verbietet",
+      "sie_Sie": "verbieten"
+    }
   },
   {
     "de": "akzeptieren",
     "it": "accettare / ammettere / prendere atto",
-    "perf": "hat akzeptiert"
+    "perf": "hat akzeptiert",
+    "pres_conj": {
+      "ich": "akzeptiere",
+      "du": "akzeptierst",
+      "er_sie_es": "akzeptiert",
+      "wir": "akzeptieren",
+      "ihr": "akzeptiert",
+      "sie_Sie": "akzeptieren"
+    }
   },
   {
     "de": "annehmen",
     "it": "accogliere / supporre / dare per buono",
-    "perf": "hat angenommen"
+    "perf": "hat angenommen",
+    "pres_conj": {
+      "ich": "nehme an",
+      "du": "nimmst an",
+      "er_sie_es": "nimmt an",
+      "wir": "nehmen an",
+      "ihr": "nehmt an",
+      "sie_Sie": "nehmen an"
+    }
   },
   {
     "de": "ablehnen",
     "it": "rifiutare / respingere / dire di no",
-    "perf": "hat abgelehnt"
+    "perf": "hat abgelehnt",
+    "pres_conj": {
+      "ich": "lehne ab",
+      "du": "lehnst ab",
+      "er_sie_es": "lehnt ab",
+      "wir": "lehnen ab",
+      "ihr": "lehnt ab",
+      "sie_Sie": "lehnen ab"
+    }
   },
   {
     "de": "anmelden",
     "it": "iscrivere / registrare / dichiarare l'arrivo",
-    "perf": "hat angemeldet"
+    "perf": "hat angemeldet",
+    "pres_conj": {
+      "ich": "melde an",
+      "du": "meldest an",
+      "er_sie_es": "meldet an",
+      "wir": "melden an",
+      "ihr": "meldet an",
+      "sie_Sie": "melden an"
+    }
   },
   {
     "de": "abmelden",
     "it": "cancellare l'iscrizione / disdire / comunicare l'uscita",
-    "perf": "hat abgemeldet"
+    "perf": "hat abgemeldet",
+    "pres_conj": {
+      "ich": "melde ab",
+      "du": "meldest ab",
+      "er_sie_es": "meldet ab",
+      "wir": "melden ab",
+      "ihr": "meldet ab",
+      "sie_Sie": "melden ab"
+    }
   },
   {
     "de": "reservieren",
     "it": "prenotare / riservare un posto / bloccare",
-    "perf": "hat reserviert"
+    "perf": "hat reserviert",
+    "pres_conj": {
+      "ich": "reserviere",
+      "du": "reservierst",
+      "er_sie_es": "reserviert",
+      "wir": "reservieren",
+      "ihr": "reserviert",
+      "sie_Sie": "reservieren"
+    }
   },
   {
     "de": "buchen",
     "it": "prenotare un viaggio o biglietto / registrare / contabilizzare",
-    "perf": "hat gebucht"
+    "perf": "hat gebucht",
+    "pres_conj": {
+      "ich": "buche",
+      "du": "buchst",
+      "er_sie_es": "bucht",
+      "wir": "buchen",
+      "ihr": "bucht",
+      "sie_Sie": "buchen"
+    }
   },
   {
     "de": "stornieren",
     "it": "annullare una prenotazione / disdire / revocare",
-    "perf": "hat storniert"
+    "perf": "hat storniert",
+    "pres_conj": {
+      "ich": "storniere",
+      "du": "stornierst",
+      "er_sie_es": "storniert",
+      "wir": "stornieren",
+      "ihr": "storniert",
+      "sie_Sie": "stornieren"
+    }
   },
   {
     "de": "öffnen",
     "it": "aprire formalmente / dischiudere / inaugurare",
-    "perf": "hat geöffnet"
+    "perf": "hat geöffnet",
+    "pres_conj": {
+      "ich": "öffne",
+      "du": "öffnest",
+      "er_sie_es": "öffnet",
+      "wir": "öffnen",
+      "ihr": "öffnet",
+      "sie_Sie": "öffnen"
+    }
   },
   {
     "de": "aufräumen",
     "it": "riordinare / mettere in ordine / sistemare",
-    "perf": "hat aufgeräumt"
+    "perf": "hat aufgeräumt",
+    "pres_conj": {
+      "ich": "räume auf",
+      "du": "räumst auf",
+      "er_sie_es": "räumt auf",
+      "wir": "räumen auf",
+      "ihr": "räumt auf",
+      "sie_Sie": "räumen auf"
+    }
   },
   {
     "de": "putzen",
     "it": "pulire a fondo / lavare superfici / lustrare",
-    "perf": "hat geputzt"
+    "perf": "hat geputzt",
+    "pres_conj": {
+      "ich": "putze",
+      "du": "putzt",
+      "er_sie_es": "putzt",
+      "wir": "putzen",
+      "ihr": "putzt",
+      "sie_Sie": "putzen"
+    }
   },
   {
     "de": "waschen",
     "it": "lavare con acqua / fare il bucato / sciacquare",
-    "perf": "hat gewaschen"
+    "perf": "hat gewaschen",
+    "pres_conj": {
+      "ich": "wasche",
+      "du": "wäschst",
+      "er_sie_es": "wäscht",
+      "wir": "waschen",
+      "ihr": "wascht",
+      "sie_Sie": "waschen"
+    }
   },
   {
     "de": "anziehen",
     "it": "vestirsi / indossare un capo / attirare",
-    "perf": "hat angezogen"
+    "perf": "hat angezogen",
+    "pres_conj": {
+      "ich": "ziehe an",
+      "du": "ziehst an",
+      "er_sie_es": "zieht an",
+      "wir": "ziehen an",
+      "ihr": "zieht an",
+      "sie_Sie": "ziehen an"
+    }
   },
   {
     "de": "ausziehen",
     "it": "spogliarsi / togliersi i vestiti / lasciare casa",
-    "perf": "hat ausgezogen"
+    "perf": "hat ausgezogen",
+    "pres_conj": {
+      "ich": "ziehe aus",
+      "du": "ziehst aus",
+      "er_sie_es": "zieht aus",
+      "wir": "ziehen aus",
+      "ihr": "zieht aus",
+      "sie_Sie": "ziehen aus"
+    }
   },
   {
     "de": "aufsetzen",
     "it": "mettersi in testa o sul viso / indossare / avviare",
-    "perf": "hat aufgesetzt"
+    "perf": "hat aufgesetzt",
+    "pres_conj": {
+      "ich": "setze auf",
+      "du": "setzt auf",
+      "er_sie_es": "setzt auf",
+      "wir": "setzen auf",
+      "ihr": "setzt auf",
+      "sie_Sie": "setzen auf"
+    }
   },
   {
     "de": "abnehmen",
     "it": "dimagrire / perdere peso / togliere da sopra",
-    "perf": "hat abgenommen"
+    "perf": "hat abgenommen",
+    "pres_conj": {
+      "ich": "nehme ab",
+      "du": "nimmst ab",
+      "er_sie_es": "nimmt ab",
+      "wir": "nehmen ab",
+      "ihr": "nehmt ab",
+      "sie_Sie": "nehmen ab"
+    }
   },
   {
     "de": "zunehmen",
     "it": "ingrassare / mettere su peso / accrescersi",
-    "perf": "hat zugenommen"
+    "perf": "hat zugenommen",
+    "pres_conj": {
+      "ich": "nehme zu",
+      "du": "nimmst zu",
+      "er_sie_es": "nimmt zu",
+      "wir": "nehmen zu",
+      "ihr": "nehmt zu",
+      "sie_Sie": "nehmen zu"
+    }
   },
   {
     "de": "trainieren",
     "it": "allenarsi / addestrare / preparare fisicamente",
-    "perf": "hat trainiert"
+    "perf": "hat trainiert",
+    "pres_conj": {
+      "ich": "trainiere",
+      "du": "trainierst",
+      "er_sie_es": "trainiert",
+      "wir": "trainieren",
+      "ihr": "trainiert",
+      "sie_Sie": "trainieren"
+    }
   },
   {
     "de": "wandern",
     "it": "fare escursioni a piedi / camminare in montagna / fare trekking",
-    "perf": "ist gewandert"
+    "perf": "ist gewandert",
+    "pres_conj": {
+      "ich": "wandere",
+      "du": "wanderst",
+      "er_sie_es": "wandert",
+      "wir": "wandern",
+      "ihr": "wandert",
+      "sie_Sie": "wandern"
+    }
   },
   {
     "de": "schwimmen",
     "it": "nuotare / galleggiare / muoversi nell'acqua",
-    "perf": "ist geschwommen"
+    "perf": "ist geschwommen",
+    "pres_conj": {
+      "ich": "schwimme",
+      "du": "schwimmst",
+      "er_sie_es": "schwimmt",
+      "wir": "schwimmen",
+      "ihr": "schwimmt",
+      "sie_Sie": "schwimmen"
+    }
   },
   {
     "de": "reisen",
     "it": "viaggiare / spostarsi lontano / mettersi in viaggio",
-    "perf": "ist gereist"
+    "perf": "ist gereist",
+    "pres_conj": {
+      "ich": "reise",
+      "du": "reist",
+      "er_sie_es": "reist",
+      "wir": "reisen",
+      "ihr": "reist",
+      "sie_Sie": "reisen"
+    }
   },
   {
     "de": "umziehen",
     "it": "traslocare / cambiarsi d'abito / cambiare casa",
-    "perf": "ist umgezogen"
+    "perf": "ist umgezogen",
+    "pres_conj": {
+      "ich": "ziehe um",
+      "du": "ziehst um",
+      "er_sie_es": "zieht um",
+      "wir": "ziehen um",
+      "ihr": "zieht um",
+      "sie_Sie": "ziehen um"
+    }
   },
   {
     "de": "einziehen",
     "it": "entrare in casa nuova / trasferirsi dentro / ritirare",
-    "perf": "ist eingezogen"
+    "perf": "ist eingezogen",
+    "pres_conj": {
+      "ich": "ziehe ein",
+      "du": "ziehst ein",
+      "er_sie_es": "zieht ein",
+      "wir": "ziehen ein",
+      "ihr": "zieht ein",
+      "sie_Sie": "ziehen ein"
+    }
   },
   {
     "de": "mieten",
     "it": "affittare / prendere in affitto / noleggiare",
-    "perf": "hat gemietet"
+    "perf": "hat gemietet",
+    "pres_conj": {
+      "ich": "miete",
+      "du": "mietest",
+      "er_sie_es": "mietet",
+      "wir": "mieten",
+      "ihr": "mietet",
+      "sie_Sie": "mieten"
+    }
   },
   {
     "de": "vermieten",
     "it": "dare in affitto / locare / concedere in locazione",
-    "perf": "hat vermietet"
+    "perf": "hat vermietet",
+    "pres_conj": {
+      "ich": "vermiete",
+      "du": "vermietest",
+      "er_sie_es": "vermietet",
+      "wir": "vermieten",
+      "ihr": "vermietet",
+      "sie_Sie": "vermieten"
+    }
   },
   {
     "de": "leihen",
     "it": "prestare / prendere a prestito / dare in prestito",
-    "perf": "hat geliehen"
+    "perf": "hat geliehen",
+    "pres_conj": {
+      "ich": "leihe",
+      "du": "leihst",
+      "er_sie_es": "leiht",
+      "wir": "leihen",
+      "ihr": "leiht",
+      "sie_Sie": "leihen"
+    }
   },
   {
     "de": "schenken",
     "it": "regalare / donare / fare un dono",
-    "perf": "hat geschenkt"
+    "perf": "hat geschenkt",
+    "pres_conj": {
+      "ich": "schenke",
+      "du": "schenkst",
+      "er_sie_es": "schenkt",
+      "wir": "schenken",
+      "ihr": "schenkt",
+      "sie_Sie": "schenken"
+    }
   },
   {
     "de": "tauschen",
     "it": "scambiare / permutare / barattare",
-    "perf": "hat getauscht"
+    "perf": "hat getauscht",
+    "pres_conj": {
+      "ich": "tausche",
+      "du": "tauschst",
+      "er_sie_es": "tauscht",
+      "wir": "tauschen",
+      "ihr": "tauscht",
+      "sie_Sie": "tauschen"
+    }
   },
   {
     "de": "sparen",
     "it": "risparmiare / mettere da parte denaro / economizzare",
-    "perf": "hat gespart"
+    "perf": "hat gespart",
+    "pres_conj": {
+      "ich": "spare",
+      "du": "sparst",
+      "er_sie_es": "spart",
+      "wir": "sparen",
+      "ihr": "spart",
+      "sie_Sie": "sparen"
+    }
   },
   {
     "de": "ausgeben",
     "it": "spendere soldi / erogare / distribuire",
-    "perf": "hat ausgegeben"
+    "perf": "hat ausgegeben",
+    "pres_conj": {
+      "ich": "gebe aus",
+      "du": "gibst aus",
+      "er_sie_es": "gibt aus",
+      "wir": "geben aus",
+      "ihr": "gebt aus",
+      "sie_Sie": "geben aus"
+    }
   },
   {
     "de": "verdienen",
     "it": "guadagnare / meritare / percepire uno stipendio",
-    "perf": "hat verdient"
+    "perf": "hat verdient",
+    "pres_conj": {
+      "ich": "verdiene",
+      "du": "verdienst",
+      "er_sie_es": "verdient",
+      "wir": "verdienen",
+      "ihr": "verdient",
+      "sie_Sie": "verdienen"
+    }
   },
   {
     "de": "benutzen",
     "it": "usare / utilizzare / avvalersi di",
-    "perf": "hat benutzt"
+    "perf": "hat benutzt",
+    "pres_conj": {
+      "ich": "benutze",
+      "du": "benutzt",
+      "er_sie_es": "benutzt",
+      "wir": "benutzen",
+      "ihr": "benutzt",
+      "sie_Sie": "benutzen"
+    }
   },
   {
     "de": "verwenden",
     "it": "impiegare / adoperare / destinare a un uso",
-    "perf": "hat verwendet"
+    "perf": "hat verwendet",
+    "pres_conj": {
+      "ich": "verwende",
+      "du": "verwendest",
+      "er_sie_es": "verwendet",
+      "wir": "verwenden",
+      "ihr": "verwendet",
+      "sie_Sie": "verwenden"
+    }
   },
   {
     "de": "bedienen",
     "it": "servire al tavolo o allo sportello / azionare / manovrare",
-    "perf": "hat bedient"
+    "perf": "hat bedient",
+    "pres_conj": {
+      "ich": "bediene",
+      "du": "bedienst",
+      "er_sie_es": "bedient",
+      "wir": "bedienen",
+      "ihr": "bedient",
+      "sie_Sie": "bedienen"
+    }
   },
   {
     "de": "reparieren",
     "it": "riparare / aggiustare / rimettere a posto",
-    "perf": "hat repariert"
+    "perf": "hat repariert",
+    "pres_conj": {
+      "ich": "repariere",
+      "du": "reparierst",
+      "er_sie_es": "repariert",
+      "wir": "reparieren",
+      "ihr": "repariert",
+      "sie_Sie": "repariert"
+    }
   },
   {
     "de": "kaputtmachen",
     "it": "rompere / guastare / mandare in pezzi",
-    "perf": "hat kaputtgemacht"
+    "perf": "hat kaputtgemacht",
+    "pres_conj": {
+      "ich": "mache kaputt",
+      "du": "machst kaputt",
+      "er_sie_es": "macht kaputt",
+      "wir": "machen kaputt",
+      "ihr": "macht kaputt",
+      "sie_Sie": "machen kaputt"
+    }
   },
   {
     "de": "brechen",
     "it": "spezzare / infrangere / rompere in due",
-    "perf": "hat gebrochen"
+    "perf": "hat gebrochen",
+    "pres_conj": {
+      "ich": "breche",
+      "du": "brichst",
+      "er_sie_es": "bricht",
+      "wir": "brechen",
+      "ihr": "brecht",
+      "sie_Sie": "brechen"
+    }
   },
   {
     "de": "drücken",
     "it": "premere / spingere / stringere",
-    "perf": "hat gedrückt"
+    "perf": "hat gedrückt",
+    "pres_conj": {
+      "ich": "drücke",
+      "du": "drückst",
+      "er_sie_es": "drückt",
+      "wir": "drücken",
+      "ihr": "drückt",
+      "sie_Sie": "drücken"
+    }
   },
   {
     "de": "werfen",
     "it": "gettare / lanciare / scagliare",
-    "perf": "hat geworfen"
+    "perf": "hat geworfen",
+    "pres_conj": {
+      "ich": "werfe",
+      "du": "wirfst",
+      "er_sie_es": "wirft",
+      "wir": "werfen",
+      "ihr": "werft",
+      "sie_Sie": "werfen"
+    }
   },
   {
     "de": "fangen",
     "it": "prendere al volo / catturare / acchiappare",
-    "perf": "hat gefangen"
+    "perf": "hat gefangen",
+    "pres_conj": {
+      "ich": "fange",
+      "du": "fängst",
+      "er_sie_es": "fängt",
+      "wir": "fangen",
+      "ihr": "fangt",
+      "sie_Sie": "fangen"
+    }
   },
   {
     "de": "parken",
     "it": "parcheggiare / sostare con l'auto / mettere in sosta",
-    "perf": "hat geparkt"
+    "perf": "hat geparkt",
+    "pres_conj": {
+      "ich": "parke",
+      "du": "parkst",
+      "er_sie_es": "parkt",
+      "wir": "parken",
+      "ihr": "parkt",
+      "sie_Sie": "parken"
+    }
   },
   {
     "de": "tanken",
     "it": "fare rifornimento / fare benzina / fare il pieno",
-    "perf": "hat getankt"
+    "perf": "hat getankt",
+    "pres_conj": {
+      "ich": "tanke",
+      "du": "tankst",
+      "er_sie_es": "tankt",
+      "wir": "tanken",
+      "ihr": "tankt",
+      "sie_Sie": "tanken"
+    }
   },
   {
     "de": "abbiegen",
     "it": "svoltare / deviare / girare a destra o sinistra",
-    "perf": "ist abgebogen"
+    "perf": "ist abgebogen",
+    "pres_conj": {
+      "ich": "biege ab",
+      "du": "biegst ab",
+      "er_sie_es": "biegt ab",
+      "wir": "biegen ab",
+      "ihr": "biegt ab",
+      "sie_Sie": "biegen ab"
+    }
   },
   {
     "de": "überholen",
     "it": "sorpassare / superare un veicolo / superare in velocità",
-    "perf": "hat überholt"
+    "perf": "hat überholt",
+    "pres_conj": {
+      "ich": "überhole",
+      "du": "überholst",
+      "er_sie_es": "überholt",
+      "wir": "überholen",
+      "ihr": "überholt",
+      "sie_Sie": "überholen"
+    }
   },
   {
     "de": "einsteigen",
     "it": "salire su un mezzo / imbarcarsi / entrare in auto o treno",
-    "perf": "ist eingestiegen"
+    "perf": "ist eingestiegen",
+    "pres_conj": {
+      "ich": "steige ein",
+      "du": "steigst ein",
+      "er_sie_es": "steigt ein",
+      "wir": "steigen ein",
+      "ihr": "steigt ein",
+      "sie_Sie": "steigen ein"
+    }
   },
   {
     "de": "aussteigen",
     "it": "scendere da un mezzo / sbarcare / uscire dall'auto",
-    "perf": "ist ausgestiegen"
+    "perf": "ist ausgestiegen",
+    "pres_conj": {
+      "ich": "steige aus",
+      "du": "steigst aus",
+      "er_sie_es": "steigt aus",
+      "wir": "steigen aus",
+      "ihr": "steigt aus",
+      "sie_Sie": "steigen aus"
+    }
   },
   {
     "de": "umsteigen",
     "it": "cambiare mezzo / fare coincidenza / passare a un altro treno",
-    "perf": "ist umgestiegen"
+    "perf": "ist umgestiegen",
+    "pres_conj": {
+      "ich": "steige um",
+      "du": "steigst um",
+      "er_sie_es": "steigt um",
+      "wir": "steigen um",
+      "ihr": "steigt um",
+      "sie_Sie": "steigen um"
+    }
   },
   {
     "de": "verpassen",
     "it": "perdere un treno o un'occasione / mancare / non fare in tempo",
-    "perf": "hat verpasst"
+    "perf": "hat verpasst",
+    "pres_conj": {
+      "ich": "verpasse",
+      "du": "verpasst",
+      "er_sie_es": "verpasst",
+      "wir": "verpassen",
+      "ihr": "verpasst",
+      "sie_Sie": "verpassen"
+    }
   },
   {
     "de": "kennenlernen",
     "it": "fare la conoscenza / conoscere per la prima volta / scoprire",
-    "perf": "hat kennengelernt"
+    "perf": "hat kennengelernt",
+    "pres_conj": {
+      "ich": "lerne kennen",
+      "du": "lernst kennen",
+      "er_sie_es": "lernt kennen",
+      "wir": "lernen kennen",
+      "ihr": "lernt kennen",
+      "sie_Sie": "lernen kennen"
+    }
   },
   {
     "de": "verabschieden",
     "it": "salutare alla partenza / congedare / accomiatarsi",
-    "perf": "hat verabschiedet"
+    "perf": "hat verabschiedet",
+    "pres_conj": {
+      "ich": "verabschiede",
+      "du": "verabschiedest",
+      "er_sie_es": "verabschiedet",
+      "wir": "verabschieden",
+      "ihr": "verabschiedet",
+      "sie_Sie": "verabschieden"
+    }
   },
   {
     "de": "begrüßen",
     "it": "salutare all'arrivo / accogliere / dare il benvenuto",
-    "perf": "hat begrüßt"
+    "perf": "hat begrüßt",
+    "pres_conj": {
+      "ich": "begrüße",
+      "du": "begrüßt",
+      "er_sie_es": "begrüßt",
+      "wir": "begrüßen",
+      "ihr": "begrüßt",
+      "sie_Sie": "begrüßen"
+    }
   },
   {
     "de": "lächeln",
     "it": "sorridere / fare un sorriso / accennare un sorriso",
-    "perf": "hat gelächelt"
+    "perf": "hat gelächelt",
+    "pres_conj": {
+      "ich": "lächle",
+      "du": "lächelst",
+      "er_sie_es": "lächelt",
+      "wir": "lächeln",
+      "ihr": "lächelt",
+      "sie_Sie": "lächeln"
+    }
   },
   {
     "de": "lachen",
     "it": "ridere / mettersi a ridere / scoppiare a ridere",
-    "perf": "hat gelacht"
+    "perf": "hat gelacht",
+    "pres_conj": {
+      "ich": "lache",
+      "du": "lachst",
+      "er_sie_es": "lacht",
+      "wir": "lachen",
+      "ihr": "lacht",
+      "sie_Sie": "lachen"
+    }
   },
   {
     "de": "weinen",
     "it": "piangere / versare lacrime / mettersi a piangere",
-    "perf": "hat geweint"
+    "perf": "hat geweint",
+    "pres_conj": {
+      "ich": "weine",
+      "du": "weinst",
+      "er_sie_es": "weint",
+      "wir": "weinen",
+      "ihr": "weint",
+      "sie_Sie": "weinen"
+    }
   },
   {
     "de": "schreien",
     "it": "urlare / gridare / strillare",
-    "perf": "hat geschrien"
+    "perf": "hat geschrien",
+    "pres_conj": {
+      "ich": "schreie",
+      "du": "schreist",
+      "er_sie_es": "schreit",
+      "wir": "schreien",
+      "ihr": "schreit",
+      "sie_Sie": "schreien"
+    }
   },
   {
     "de": "flüstern",
     "it": "sussurrare / bisbigliare / parlare sottovoce",
-    "perf": "hat geflüstert"
+    "perf": "hat geflüstert",
+    "pres_conj": {
+      "ich": "flüstere",
+      "du": "flüsterst",
+      "er_sie_es": "flüstert",
+      "wir": "flüstern",
+      "ihr": "flüstert",
+      "sie_Sie": "flüstern"
+    }
   },
   {
     "de": "berichten",
     "it": "riferire / riportare / fare un resoconto",
-    "perf": "hat berichtet"
+    "perf": "hat berichtet",
+    "pres_conj": {
+      "ich": "berichte",
+      "du": "berichtest",
+      "er_sie_es": "berichtet",
+      "wir": "berichten",
+      "ihr": "berichtet",
+      "sie_Sie": "berichten"
+    }
   },
   {
     "de": "informieren",
     "it": "informare / ragguagliare / mettere al corrente",
-    "perf": "hat informiert"
+    "perf": "hat informiert",
+    "pres_conj": {
+      "ich": "informiere",
+      "du": "informierst",
+      "er_sie_es": "informiert",
+      "wir": "informieren",
+      "ihr": "informiert",
+      "sie_Sie": "informieren"
+    }
   },
   {
     "de": "melden",
     "it": "segnalare / comunicare / denunciare",
-    "perf": "hat gemeldet"
+    "perf": "hat gemeldet",
+    "pres_conj": {
+      "ich": "melde",
+      "du": "meldest",
+      "er_sie_es": "meldet",
+      "wir": "melden",
+      "ihr": "meldet",
+      "sie_Sie": "melden"
+    }
   },
   {
     "de": "beantworten",
     "it": "rispondere a una domanda / dare risposta / replicare a",
-    "perf": "hat beantwortet"
+    "perf": "hat beantwortet",
+    "pres_conj": {
+      "ich": "beantworte",
+      "du": "beantwortest",
+      "er_sie_es": "beantwortet",
+      "wir": "beantworten",
+      "ihr": "beantwortet",
+      "sie_Sie": "beantworten"
+    }
   },
   {
     "de": "bestätigen",
     "it": "confermare / avvalorare / dare conferma",
-    "perf": "hat bestätigt"
+    "perf": "hat bestätigt",
+    "pres_conj": {
+      "ich": "bestätige",
+      "du": "bestätigst",
+      "er_sie_es": "bestätigt",
+      "wir": "bestätigen",
+      "ihr": "bestätigt",
+      "sie_Sie": "bestätigen"
+    }
   },
   {
     "de": "prüfen",
     "it": "controllare accuratamente / verificare / esaminare",
-    "perf": "hat geprüft"
+    "perf": "hat geprüft",
+    "pres_conj": {
+      "ich": "prüfe",
+      "du": "prüfst",
+      "er_sie_es": "prüft",
+      "wir": "prüfen",
+      "ihr": "prüft",
+      "sie_Sie": "prüfen"
+    }
   },
   {
     "de": "kontrollieren",
     "it": "controllare / ispezionare / tenere sotto controllo",
-    "perf": "hat kontrolliert"
+    "perf": "hat kontrolliert",
+    "pres_conj": {
+      "ich": "kontrolliere",
+      "du": "kontrollierst",
+      "er_sie_es": "kontrolliert",
+      "wir": "kontrollieren",
+      "ihr": "kontrolliert",
+      "sie_Sie": "kontrollieren"
+    }
   },
   {
     "de": "vergleichen",
     "it": "confrontare / paragonare / mettere a confronto",
-    "perf": "hat verglichen"
+    "perf": "hat verglichen",
+    "pres_conj": {
+      "ich": "vergleiche",
+      "du": "vergleichst",
+      "er_sie_es": "vergleicht",
+      "wir": "vergleichen",
+      "ihr": "vergleicht",
+      "sie_Sie": "vergleichen"
+    }
   },
   {
     "de": "beschreiben",
     "it": "descrivere / illustrare a parole / delineare",
-    "perf": "hat beschrieben"
+    "perf": "hat beschrieben",
+    "pres_conj": {
+      "ich": "beschreibe",
+      "du": "beschreibst",
+      "er_sie_es": "beschreibt",
+      "wir": "beschreiben",
+      "ihr": "beschreibt",
+      "sie_Sie": "beschreiben"
+    }
   },
   {
     "de": "begründen",
     "it": "motivare / giustificare / addurre ragioni",
-    "perf": "hat begründet"
+    "perf": "hat begründet",
+    "pres_conj": {
+      "ich": "begründe",
+      "du": "begründest",
+      "er_sie_es": "begründet",
+      "wir": "begründen",
+      "ihr": "begründet",
+      "sie_Sie": "begründen"
+    }
   },
   {
     "de": "beweisen",
     "it": "dimostrare / provare / fornire la prova",
-    "perf": "hat bewiesen"
+    "perf": "hat bewiesen",
+    "pres_conj": {
+      "ich": "beweise",
+      "du": "beweist",
+      "er_sie_es": "beweist",
+      "wir": "beweisen",
+      "ihr": "beweist",
+      "sie_Sie": "beweisen"
+    }
   },
   {
     "de": "entdecken",
     "it": "scoprire / individuare / scorgere per caso",
-    "perf": "hat entdeckt"
+    "perf": "hat entdeckt",
+    "pres_conj": {
+      "ich": "entdecke",
+      "du": "entdeckst",
+      "er_sie_es": "entdeckt",
+      "wir": "entdecken",
+      "ihr": "entdeckt",
+      "sie_Sie": "entdecken"
+    }
   },
   {
     "de": "bemerken",
     "it": "accorgersi di / avvertire / rilevare",
-    "perf": "hat bemerkt"
+    "perf": "hat bemerkt",
+    "pres_conj": {
+      "ich": "bemerke",
+      "du": "bemerkst",
+      "er_sie_es": "bemerkt",
+      "wir": "bemerken",
+      "ihr": "bemerkt",
+      "sie_Sie": "bemerken"
+    }
   },
   {
     "de": "erkennen",
     "it": "riconoscere / individuare / ravvisare",
-    "perf": "hat erkannt"
+    "perf": "hat erkannt",
+    "pres_conj": {
+      "ich": "erkenne",
+      "du": "erkennst",
+      "er_sie_es": "erkennt",
+      "wir": "erkennen",
+      "ihr": "erkennt",
+      "sie_Sie": "erkennen"
+    }
   },
   {
     "de": "vorstellen",
     "it": "presentare qualcuno / immaginare / figurarsi",
-    "perf": "hat vorgestellt"
+    "perf": "hat vorgestellt",
+    "pres_conj": {
+      "ich": "stelle vor",
+      "du": "stellst vor",
+      "er_sie_es": "stellt vor",
+      "wir": "stellen vor",
+      "ihr": "stellt vor",
+      "sie_Sie": "stellen vor"
+    }
   },
   {
     "de": "einbilden",
     "it": "immaginarsi / illudersi / mettersi in testa",
-    "perf": "hat eingebildet"
+    "perf": "hat eingebildet",
+    "pres_conj": {
+      "ich": "bilde ein",
+      "du": "bildest ein",
+      "er_sie_es": "bildet ein",
+      "wir": "bilden ein",
+      "ihr": "bildet ein",
+      "sie_Sie": "bilden ein"
+    }
   },
   {
     "de": "überlegen",
     "it": "riflettere con calma / valutare / soppesare",
-    "perf": "hat überlegt"
+    "perf": "hat überlegt",
+    "pres_conj": {
+      "ich": "überlege",
+      "du": "überlegst",
+      "er_sie_es": "überlegt",
+      "wir": "überlegen",
+      "ihr": "überlegt",
+      "sie_Sie": "überlegen"
+    }
   },
   {
     "de": "nachdenken",
     "it": "pensare a fondo / meditare / rimuginare",
-    "perf": "hat nachgedacht"
+    "perf": "hat nachgedacht",
+    "pres_conj": {
+      "ich": "denke nach",
+      "du": "denkst nach",
+      "er_sie_es": "denkt nach",
+      "wir": "denken nach",
+      "ihr": "denkt nach",
+      "sie_Sie": "denken nach"
+    }
   },
   {
     "de": "zweifeln",
     "it": "dubitare / esitare / nutrire dubbi",
-    "perf": "hat gezweifelt"
+    "perf": "hat gezweifelt",
+    "pres_conj": {
+      "ich": "zweifle",
+      "du": "zweifelst",
+      "er_sie_es": "zweifelt",
+      "wir": "zweifeln",
+      "ihr": "zweifelt",
+      "sie_Sie": "zweifeln"
+    }
   },
   {
     "de": "hoffen",
     "it": "sperare / confidare / riporre speranza",
-    "perf": "hat gehofft"
+    "perf": "hat gehofft",
+    "pres_conj": {
+      "ich": "hoffe",
+      "du": "hoffst",
+      "er_sie_es": "hofft",
+      "wir": "hoffen",
+      "ihr": "hofft",
+      "sie_Sie": "hoffen"
+    }
   },
   {
     "de": "fürchten",
     "it": "temere / avere paura / paventare",
-    "perf": "hat gefürchtet"
+    "perf": "hat gefürchtet",
+    "pres_conj": {
+      "ich": "fürchte",
+      "du": "fürchtest",
+      "er_sie_es": "fürchtet",
+      "wir": "fürchten",
+      "ihr": "fürchtet",
+      "sie_Sie": "fürchten"
+    }
   },
   {
     "de": "ärgern",
     "it": "arrabbiarsi / infastidirsi / irritarsi",
-    "perf": "hat geärgert"
+    "perf": "hat geärgert",
+    "pres_conj": {
+      "ich": "ärgere",
+      "du": "ärgerst",
+      "er_sie_es": "ärgert",
+      "wir": "ärgern",
+      "ihr": "ärgert",
+      "sie_Sie": "ärgern"
+    }
   },
   {
     "de": "freuen",
     "it": "rallegrarsi / essere contento / far piacere",
-    "perf": "hat gefreut"
+    "perf": "hat gefreut",
+    "pres_conj": {
+      "ich": "freue",
+      "du": "freust",
+      "er_sie_es": "freut",
+      "wir": "freuen",
+      "ihr": "freut",
+      "sie_Sie": "freuen"
+    }
   },
   {
     "de": "überraschen",
     "it": "sorprendere / stupire / cogliere di sorpresa",
-    "perf": "hat überrascht"
+    "perf": "hat überrascht",
+    "pres_conj": {
+      "ich": "überrasche",
+      "du": "überraschst",
+      "er_sie_es": "überrascht",
+      "wir": "überraschen",
+      "ihr": "überrascht",
+      "sie_Sie": "überraschen"
+    }
   },
   {
     "de": "stören",
     "it": "disturbare / intralciare / infastidire durante un lavoro",
-    "perf": "hat gestört"
+    "perf": "hat gestört",
+    "pres_conj": {
+      "ich": "störe",
+      "du": "störst",
+      "er_sie_es": "stört",
+      "wir": "stören",
+      "ihr": "stört",
+      "sie_Sie": "stören"
+    }
   },
   {
     "de": "beruhigen",
     "it": "calmare / tranquillizzare / rassicurare",
-    "perf": "hat beruhigt"
+    "perf": "hat beruhigt",
+    "pres_conj": {
+      "ich": "beruhige",
+      "du": "beruhigst",
+      "er_sie_es": "beruhigt",
+      "wir": "beruhigen",
+      "ihr": "beruhigt",
+      "sie_Sie": "beruhigen"
+    }
   },
   {
     "de": "trösten",
     "it": "consolare / confortare / portare sollievo",
-    "perf": "hat getröstet"
+    "perf": "hat getröstet",
+    "pres_conj": {
+      "ich": "tröste",
+      "du": "tröstest",
+      "er_sie_es": "tröstet",
+      "wir": "trösten",
+      "ihr": "tröstet",
+      "sie_Sie": "trösten"
+    }
   },
   {
     "de": "unterstützen",
     "it": "sostenere / appoggiare / affiancare",
-    "perf": "hat unterstützt"
+    "perf": "hat unterstützt",
+    "pres_conj": {
+      "ich": "unterstütze",
+      "du": "unterstützt",
+      "er_sie_es": "unterstützt",
+      "wir": "unterstützen",
+      "ihr": "unterstützt",
+      "sie_Sie": "unterstützen"
+    }
   },
   {
     "de": "beitragen",
     "it": "contribuire / concorrere / apportare un contributo",
-    "perf": "hat beigetragen"
+    "perf": "hat beigetragen",
+    "pres_conj": {
+      "ich": "trage bei",
+      "du": "trägst bei",
+      "er_sie_es": "trägt bei",
+      "wir": "tragen bei",
+      "ihr": "tragt bei",
+      "sie_Sie": "tragen bei"
+    }
   },
   {
     "de": "teilhaben",
     "it": "partecipare a / condividere / essere partecipe",
-    "perf": "hat teilgehabt"
+    "perf": "hat teilgehabt",
+    "pres_conj": {
+      "ich": "habe teil",
+      "du": "hast teil",
+      "er_sie_es": "hat teil",
+      "wir": "haben teil",
+      "ihr": "habt teil",
+      "sie_Sie": "haben teil"
+    }
   },
   {
     "de": "behalten",
     "it": "tenere per sé / conservare / non restituire",
-    "perf": "hat behalten"
+    "perf": "hat behalten",
+    "pres_conj": {
+      "ich": "behalte",
+      "du": "behältst",
+      "er_sie_es": "behält",
+      "wir": "behalten",
+      "ihr": "behaltet",
+      "sie_Sie": "behalten"
+    }
   },
   {
     "de": "aufbewahren",
     "it": "custodire / serbare / tenere al sicuro",
-    "perf": "hat aufbewahrt"
+    "perf": "hat aufbewahrt",
+    "pres_conj": {
+      "ich": "bewahre auf",
+      "du": "bewahrst auf",
+      "er_sie_es": "bewahrt auf",
+      "wir": "bewahren auf",
+      "ihr": "bewahrt auf",
+      "sie_Sie": "bewahren auf"
+    }
   },
   {
     "de": "entfernen",
     "it": "rimuovere / allontanare / eliminare",
-    "perf": "hat entfernt"
+    "perf": "hat entfernt",
+    "pres_conj": {
+      "ich": "entferne",
+      "du": "entfernst",
+      "er_sie_es": "entfernt",
+      "wir": "entfernen",
+      "ihr": "entfernt",
+      "sie_Sie": "entfernen"
+    }
   },
   {
     "de": "löschen",
     "it": "cancellare un file o testo / spegnere / eliminare",
-    "perf": "hat gelöscht"
+    "perf": "hat gelöscht",
+    "pres_conj": {
+      "ich": "lösche",
+      "du": "löschst",
+      "er_sie_es": "löscht",
+      "wir": "löschen",
+      "ihr": "löscht",
+      "sie_Sie": "löschen"
+    }
   },
   {
     "de": "speichern",
     "it": "salvare dati / memorizzare / registrare in memoria",
-    "perf": "hat gespeichert"
+    "perf": "hat gespeichert",
+    "pres_conj": {
+      "ich": "speichere",
+      "du": "speicherst",
+      "er_sie_es": "speichert",
+      "wir": "speichern",
+      "ihr": "speichert",
+      "sie_Sie": "speichern"
+    }
   },
   {
     "de": "herunterladen",
     "it": "scaricare / fare il download / prelevare dalla rete",
-    "perf": "hat heruntergeladen"
+    "perf": "hat heruntergeladen",
+    "pres_conj": {
+      "ich": "lade herunter",
+      "du": "lädst herunter",
+      "er_sie_es": "lädt herunter",
+      "wir": "laden herunter",
+      "ihr": "ladet herunter",
+      "sie_Sie": "laden herunter"
+    }
   },
   {
     "de": "hochladen",
     "it": "caricare / fare l'upload / inviare in rete",
-    "perf": "hat hochgeladen"
+    "perf": "hat hochgeladen",
+    "pres_conj": {
+      "ich": "lade hoch",
+      "du": "lädst hoch",
+      "er_sie_es": "lädt hoch",
+      "wir": "laden hoch",
+      "ihr": "ladet hoch",
+      "sie_Sie": "laden hoch"
+    }
   },
   {
     "de": "drucken",
     "it": "stampare / imprimere su carta / tirare copie",
-    "perf": "hat gedruckt"
+    "perf": "hat gedruckt",
+    "pres_conj": {
+      "ich": "drucke",
+      "du": "druckst",
+      "er_sie_es": "druckt",
+      "wir": "drucken",
+      "ihr": "druckt",
+      "sie_Sie": "drucken"
+    }
   },
   {
     "de": "kopieren",
     "it": "copiare / duplicare / fare una copia",
-    "perf": "hat kopiert"
+    "perf": "hat kopiert",
+    "pres_conj": {
+      "ich": "kopiere",
+      "du": "kopierst",
+      "er_sie_es": "kopiert",
+      "wir": "kopieren",
+      "ihr": "kopiert",
+      "sie_Sie": "kopieren"
+    }
   },
   {
     "de": "einfügen",
     "it": "incollare / inserire / aggiungere nel mezzo",
-    "perf": "hat eingefügt"
+    "perf": "hat eingefügt",
+    "pres_conj": {
+      "ich": "füge ein",
+      "du": "fügst ein",
+      "er_sie_es": "fügt ein",
+      "wir": "fügen ein",
+      "ihr": "fügt ein",
+      "sie_Sie": "fügen ein"
+    }
   },
   {
     "de": "ausfüllen",
     "it": "compilare / riempire un modulo / colmare",
-    "perf": "hat ausgefüllt"
+    "perf": "hat ausgefüllt",
+    "pres_conj": {
+      "ich": "fülle aus",
+      "du": "füllst aus",
+      "er_sie_es": "füllt aus",
+      "wir": "füllen aus",
+      "ihr": "füllt aus",
+      "sie_Sie": "füllen aus"
+    }
   },
   {
     "de": "unterschreiben",
     "it": "firmare / sottoscrivere / apporre la firma",
-    "perf": "hat unterschrieben"
+    "perf": "hat unterschrieben",
+    "pres_conj": {
+      "ich": "unterschreibe",
+      "du": "unterschreibst",
+      "er_sie_es": "unterschreibt",
+      "wir": "unterschreiben",
+      "ihr": "unterschreibt",
+      "sie_Sie": "unterschreiben"
+    }
   },
   {
     "de": "abgeben",
     "it": "consegnare un elaborato / depositare / rilasciare",
-    "perf": "hat abgegeben"
+    "perf": "hat abgegeben",
+    "pres_conj": {
+      "ich": "gebe ab",
+      "du": "gibst ab",
+      "er_sie_es": "gibt ab",
+      "wir": "geben ab",
+      "ihr": "gebt ab",
+      "sie_Sie": "geben ab"
+    }
   },
   {
     "de": "aufnehmen",
     "it": "accogliere / registrare audio o video / includere",
-    "perf": "hat aufgenommen"
+    "perf": "hat aufgenommen",
+    "pres_conj": {
+      "ich": "nehme auf",
+      "du": "nimmst auf",
+      "er_sie_es": "nimmt auf",
+      "wir": "nehmen auf",
+      "ihr": "nehmt auf",
+      "sie_Sie": "nehmen auf"
+    }
   },
   {
     "de": "übernehmen",
     "it": "assumere un incarico / rilevare / farsi carico di",
-    "perf": "hat übernommen"
+    "perf": "hat übernommen",
+    "pres_conj": {
+      "ich": "übernehme",
+      "du": "übernimmst",
+      "er_sie_es": "übernimmt",
+      "wir": "übernehmen",
+      "ihr": "übernehmt",
+      "sie_Sie": "übernehmen"
+    }
   },
   {
     "de": "ersetzen",
     "it": "sostituire / rimborsare / subentrare al posto di",
-    "perf": "hat ersetzt"
+    "perf": "hat ersetzt",
+    "pres_conj": {
+      "ich": "ersetze",
+      "du": "ersetzt",
+      "er_sie_es": "ersetzt",
+      "wir": "ersetzen",
+      "ihr": "ersetzt",
+      "sie_Sie": "ersetzen"
+    }
   },
   {
     "de": "verbinden",
     "it": "collegare / unire / mettere in comunicazione",
-    "perf": "hat verbunden"
+    "perf": "hat verbunden",
+    "pres_conj": {
+      "ich": "verbinde",
+      "du": "verbindest",
+      "er_sie_es": "verbindet",
+      "wir": "verbinden",
+      "ihr": "verbindet",
+      "sie_Sie": "verbinden"
+    }
   },
   {
     "de": "trennen",
     "it": "separare / dividere / staccare",
-    "perf": "hat getrennt"
+    "perf": "hat getrennt",
+    "pres_conj": {
+      "ich": "trenne",
+      "du": "trennst",
+      "er_sie_es": "trennt",
+      "wir": "trennen",
+      "ihr": "trennt",
+      "sie_Sie": "trennen"
+    }
   },
   {
     "de": "bauen",
     "it": "costruire / edificare / tirare su",
-    "perf": "hat gebaut"
+    "perf": "hat gebaut",
+    "pres_conj": {
+      "ich": "baue",
+      "du": "baust",
+      "er_sie_es": "baut",
+      "wir": "bauen",
+      "ihr": "baut",
+      "sie_Sie": "bauen"
+    }
   },
   {
     "de": "aufbauen",
     "it": "allestire / montare / costruire dalle fondamenta",
-    "perf": "hat aufgebaut"
+    "perf": "hat aufgebaut",
+    "pres_conj": {
+      "ich": "baue auf",
+      "du": "baust auf",
+      "er_sie_es": "baut auf",
+      "wir": "bauen auf",
+      "ihr": "baut auf",
+      "sie_Sie": "bauen auf"
+    }
   },
   {
     "de": "abbauen",
     "it": "smontare / ridurre / dismettere",
-    "perf": "hat abgebaut"
+    "perf": "hat abgebaut",
+    "pres_conj": {
+      "ich": "baue ab",
+      "du": "baust ab",
+      "er_sie_es": "baut ab",
+      "wir": "bauen ab",
+      "ihr": "baut ab",
+      "sie_Sie": "bauen ab"
+    }
   },
   {
     "de": "entwickeln",
     "it": "sviluppare / evolvere / elaborare",
-    "perf": "hat entwickelt"
+    "perf": "hat entwickelt",
+    "pres_conj": {
+      "ich": "entwickle",
+      "du": "entwickelst",
+      "er_sie_es": "entwickelt",
+      "wir": "entwickeln",
+      "ihr": "entwickelt",
+      "sie_Sie": "entwickeln"
+    }
   },
   {
     "de": "verbessern",
     "it": "migliorare / perfezionare / correggere in meglio",
-    "perf": "hat verbessert"
+    "perf": "hat verbessert",
+    "pres_conj": {
+      "ich": "verbessere",
+      "du": "verbesserst",
+      "er_sie_es": "verbessert",
+      "wir": "verbessern",
+      "ihr": "verbessert",
+      "sie_Sie": "verbessern"
+    }
   },
   {
     "de": "verschlechtern",
     "it": "peggiorare / deteriorare / far calare di qualità",
-    "perf": "hat verschlechtert"
+    "perf": "hat verschlechtert",
+    "pres_conj": {
+      "ich": "verschlechtere",
+      "du": "verschlechterst",
+      "er_sie_es": "verschlechtert",
+      "wir": "verschlechtern",
+      "ihr": "verschlechtert",
+      "sie_Sie": "verschlechtern"
+    }
   },
   {
     "de": "erhöhen",
     "it": "aumentare un valore / elevare / innalzare",
-    "perf": "hat erhöht"
+    "perf": "hat erhöht",
+    "pres_conj": {
+      "ich": "erhöhe",
+      "du": "erhöhst",
+      "er_sie_es": "erhöht",
+      "wir": "erhöhen",
+      "ihr": "erhöht",
+      "sie_Sie": "erhöhen"
+    }
   },
   {
     "de": "senken",
     "it": "abbassare / ridurre / far scendere",
-    "perf": "hat gesenkt"
+    "perf": "hat gesenkt",
+    "pres_conj": {
+      "ich": "senke",
+      "du": "senkst",
+      "er_sie_es": "senkt",
+      "wir": "senken",
+      "ihr": "senkt",
+      "sie_Sie": "senken"
+    }
   },
   {
     "de": "wachsen",
     "it": "crescere / aumentare di dimensioni / svilupparsi",
-    "perf": "ist gewachsen"
+    "perf": "ist gewachsen",
+    "pres_conj": {
+      "ich": "wachse",
+      "du": "wächst",
+      "er_sie_es": "wächst",
+      "wir": "wachsen",
+      "ihr": "wachst",
+      "sie_Sie": "wachsen"
+    }
   },
   {
     "de": "sinken",
     "it": "calare di livello / diminuire / affondare",
-    "perf": "ist gesunken"
+    "perf": "ist gesunken",
+    "pres_conj": {
+      "ich": "sinke",
+      "du": "sinkst",
+      "er_sie_es": "sinkt",
+      "wir": "sinken",
+      "ihr": "sinkt",
+      "sie_Sie": "sinken"
+    }
   },
   {
     "de": "dauern",
     "it": "durare / richiedere tempo / protrarsi",
-    "perf": "hat gedauert"
+    "perf": "hat gedauert",
+    "pres_conj": {
+      "ich": "dauere",
+      "du": "dauerst",
+      "er_sie_es": "dauert",
+      "wir": "dauern",
+      "ihr": "dauert",
+      "sie_Sie": "dauern"
+    }
   },
   {
     "de": "vergehen",
     "it": "passare il tempo / trascorrere / dileguarsi",
-    "perf": "ist vergangen"
+    "perf": "ist vergangen",
+    "pres_conj": {
+      "ich": "vergehe",
+      "du": "vergehst",
+      "er_sie_es": "vergeht",
+      "wir": "vergehen",
+      "ihr": "vergeht",
+      "sie_Sie": "vergehen"
+    }
   },
   {
     "de": "passieren",
     "it": "accadere / succedere / capitare",
-    "perf": "ist passiert"
+    "perf": "ist passiert",
+    "pres_conj": {
+      "ich": "passiere",
+      "du": "passierst",
+      "er_sie_es": "passiert",
+      "wir": "passieren",
+      "ihr": "passiert",
+      "sie_Sie": "passieren"
+    }
   },
   {
     "de": "geschehen",
     "it": "avvenire / compiersi / verificarsi",
-    "perf": "ist geschehen"
+    "perf": "ist geschehen",
+    "pres_conj": {
+      "ich": "geschehe",
+      "du": "geschiehst",
+      "er_sie_es": "geschieht",
+      "wir": "geschehen",
+      "ihr": "gescheht",
+      "sie_Sie": "geschehen"
+    }
   },
   {
     "de": "entstehen",
     "it": "nascere / formarsi / originarsi",
-    "perf": "ist entstanden"
+    "perf": "ist entstanden",
+    "pres_conj": {
+      "ich": "entstehe",
+      "du": "entstehst",
+      "er_sie_es": "entsteht",
+      "wir": "entstehen",
+      "ihr": "entsteht",
+      "sie_Sie": "entstehen"
+    }
   },
   {
     "de": "ergeben",
     "it": "risultare / produrre un esito / dare come somma",
-    "perf": "hat ergeben"
+    "perf": "hat ergeben",
+    "pres_conj": {
+      "ich": "ergebe",
+      "du": "ergibst",
+      "er_sie_es": "ergibt",
+      "wir": "ergeben",
+      "ihr": "ergebt",
+      "sie_Sie": "ergeben"
+    }
   },
   {
     "de": "bedeuten",
     "it": "significare / voler dire / avere importanza",
-    "perf": "hat bedeutet"
+    "perf": "hat bedeutet",
+    "pres_conj": {
+      "ich": "bedeute",
+      "du": "bedeutest",
+      "er_sie_es": "bedeutet",
+      "wir": "bedeuten",
+      "ihr": "bedeutet",
+      "sie_Sie": "bedeuten"
+    }
   },
   {
     "de": "gelten",
     "it": "valere / essere in vigore / applicarsi a",
-    "perf": "hat gegolten"
+    "perf": "hat gegolten",
+    "pres_conj": {
+      "ich": "gelte",
+      "du": "giltst",
+      "er_sie_es": "gilt",
+      "wir": "gelten",
+      "ihr": "geltet",
+      "sie_Sie": "gelten"
+    }
   },
   {
     "de": "entsprechen",
     "it": "corrispondere / conformarsi / essere all'altezza",
-    "perf": "hat entsprochen"
+    "perf": "hat entsprochen",
+    "pres_conj": {
+      "ich": "entspreche",
+      "du": "entsprichst",
+      "er_sie_es": "entspricht",
+      "wir": "entsprechen",
+      "ihr": "entsprecht",
+      "sie_Sie": "entsprechen"
+    }
   },
   {
     "de": "betreffen",
     "it": "riguardare / concernere / toccare direttamente",
-    "perf": "hat betroffen"
+    "perf": "hat betroffen",
+    "pres_conj": {
+      "ich": "betreffe",
+      "du": "betriffst",
+      "er_sie_es": "betrifft",
+      "wir": "betreffen",
+      "ihr": "betrefft",
+      "sie_Sie": "betreffen"
+    }
   },
   {
     "de": "umfassen",
     "it": "comprendere / abbracciare / racchiudere",
-    "perf": "hat umfasst"
+    "perf": "hat umfasst",
+    "pres_conj": {
+      "ich": "umfasse",
+      "du": "umfasst",
+      "er_sie_es": "umfasst",
+      "wir": "umfassen",
+      "ihr": "umfasst",
+      "sie_Sie": "umfassen"
+    }
   },
   {
     "de": "enthalten",
     "it": "contenere / includere al suo interno / presentare",
-    "perf": "hat enthalten"
+    "perf": "hat enthalten",
+    "pres_conj": {
+      "ich": "enthalte",
+      "du": "enthältst",
+      "er_sie_es": "enthält",
+      "wir": "enthalten",
+      "ihr": "enthalt",
+      "sie_Sie": "enthalten"
+    }
   },
   {
     "de": "ausschließen",
     "it": "escludere / precludere / scartare a priori",
-    "perf": "hat ausgeschlossen"
+    "perf": "hat ausgeschlossen",
+    "pres_conj": {
+      "ich": "schließe aus",
+      "du": "schließt aus",
+      "er_sie_es": "schließt aus",
+      "wir": "schließen aus",
+      "ihr": "schließt aus",
+      "sie_Sie": "schließen aus"
+    }
   },
   {
     "de": "bestimmen",
     "it": "determinare / stabilire / fissare",
-    "perf": "hat bestimmt"
+    "perf": "hat bestimmt",
+    "pres_conj": {
+      "ich": "bestimme",
+      "du": "bestimmst",
+      "er_sie_es": "bestimmt",
+      "wir": "bestimmen",
+      "ihr": "bestimmt",
+      "sie_Sie": "bestimmen"
+    }
   },
   {
     "de": "festlegen",
     "it": "fissare con precisione / stabilire / definire",
-    "perf": "hat festgelegt"
+    "perf": "hat festgelegt",
+    "pres_conj": {
+      "ich": "lege fest",
+      "du": "legst fest",
+      "er_sie_es": "legt fest",
+      "wir": "legen fest",
+      "ihr": "legt fest",
+      "sie_Sie": "legen fest"
+    }
   },
   {
     "de": "erfüllen",
     "it": "adempiere / realizzare un desiderio / soddisfare",
-    "perf": "hat erfüllt"
+    "perf": "hat erfüllt",
+    "pres_conj": {
+      "ich": "erfülle",
+      "du": "erfüllst",
+      "er_sie_es": "erfüllt",
+      "wir": "erfüllen",
+      "ihr": "erfüllt",
+      "sie_Sie": "erfüllen"
+    }
   },
   {
     "de": "vermeiden",
     "it": "evitare / scansare / tenersi alla larga da",
-    "perf": "hat vermieden"
+    "perf": "hat vermieden",
+    "pres_conj": {
+      "ich": "vermeide",
+      "du": "vermeidest",
+      "er_sie_es": "vermeidet",
+      "wir": "vermeiden",
+      "ihr": "vermeidet",
+      "sie_Sie": "vermeiden"
+    }
   },
   {
     "de": "riskieren",
     "it": "rischiare / azzardare / correre un rischio",
-    "perf": "hat riskiert"
+    "perf": "hat riskiert",
+    "pres_conj": {
+      "ich": "riskiere",
+      "du": "riskierst",
+      "er_sie_es": "riskiert",
+      "wir": "riskieren",
+      "ihr": "riskiert",
+      "sie_Sie": "riskieren"
+    }
   },
   {
     "de": "wagen",
     "it": "osare / arrischiarsi / avere il coraggio di",
-    "perf": "hat gewagt"
+    "perf": "hat gewagt",
+    "pres_conj": {
+      "ich": "wage",
+      "du": "wagst",
+      "er_sie_es": "wagt",
+      "wir": "wagen",
+      "ihr": "wagt",
+      "sie_Sie": "wagen"
+    }
   },
   {
     "de": "handeln",
     "it": "agire / trattare di / commerciare",
-    "perf": "hat gehandelt"
+    "perf": "hat gehandelt",
+    "pres_conj": {
+      "ich": "handle",
+      "du": "handelst",
+      "er_sie_es": "handelt",
+      "wir": "handeln",
+      "ihr": "handelt",
+      "sie_Sie": "handeln"
+    }
   },
   {
     "de": "reagieren",
     "it": "reagire / rispondere a uno stimolo / reagire a",
-    "perf": "hat reagiert"
+    "perf": "hat reagiert",
+    "pres_conj": {
+      "ich": "reagiere",
+      "du": "reagierst",
+      "er_sie_es": "reagiert",
+      "wir": "reagieren",
+      "ihr": "reagiert",
+      "sie_Sie": "reagieren"
+    }
   },
   {
     "de": "verhalten",
     "it": "comportarsi / contenersi / tenersi fermo",
-    "perf": "hat verhalten"
+    "perf": "hat verhalten",
+    "pres_conj": {
+      "ich": "verhalte",
+      "du": "verhältst",
+      "er_sie_es": "verhält",
+      "wir": "verhalten",
+      "ihr": "verhaltet",
+      "sie_Sie": "verhalten"
+    }
   },
   {
     "de": "bewegen",
     "it": "muovere / smuovere / commuovere",
-    "perf": "hat bewegt"
+    "perf": "hat bewegt",
+    "pres_conj": {
+      "ich": "bewege",
+      "du": "bewegst",
+      "er_sie_es": "bewegt",
+      "wir": "bewegen",
+      "ihr": "bewegt",
+      "sie_Sie": "bewegen"
+    }
   },
   {
     "de": "drehen",
     "it": "girare / ruotare / far compiere un giro",
-    "perf": "hat gedreht"
+    "perf": "hat gedreht",
+    "pres_conj": {
+      "ich": "drehe",
+      "du": "drehst",
+      "er_sie_es": "dreht",
+      "wir": "drehen",
+      "ihr": "dreht",
+      "sie_Sie": "drehen"
+    }
   },
   {
     "de": "wenden",
     "it": "voltare / girare / dirigere",
-    "perf": "hat gewendet"
+    "perf": "hat gewendet",
+    "pres_conj": {
+      "ich": "wende",
+      "du": "wendest",
+      "er_sie_es": "wendet",
+      "wir": "wenden",
+      "ihr": "wendet",
+      "sie_Sie": "wenden"
+    }
   },
   {
     "de": "heben",
     "it": "sollevare / alzare / tirar su",
-    "perf": "hat gehoben"
+    "perf": "hat gehoben",
+    "pres_conj": {
+      "ich": "hebe",
+      "du": "hebst",
+      "er_sie_es": "hebt",
+      "wir": "heben",
+      "ihr": "hebt",
+      "sie_Sie": "heben"
+    }
   },
   {
     "de": "hängen",
     "it": "appendere / pendere / essere appeso",
-    "perf": "hat gehängt"
+    "perf": "hat gehängt",
+    "pres_conj": {
+      "ich": "hänge",
+      "du": "hängst",
+      "er_sie_es": "hängt",
+      "wir": "hängen",
+      "ihr": "hängt",
+      "sie_Sie": "hängen"
+    }
   },
   {
     "de": "kleben",
     "it": "incollare / attaccarsi / restare appiccicato",
-    "perf": "hat geklebt"
+    "perf": "hat geklebt",
+    "pres_conj": {
+      "ich": "klebe",
+      "du": "klebst",
+      "er_sie_es": "klebt",
+      "wir": "kleben",
+      "ihr": "klebt",
+      "sie_Sie": "kleben"
+    }
   },
   {
     "de": "binden",
     "it": "legare / vincolare / annodare",
-    "perf": "hat gebunden"
+    "perf": "hat gebunden",
+    "pres_conj": {
+      "ich": "binde",
+      "du": "bindest",
+      "er_sie_es": "bindet",
+      "wir": "binden",
+      "ihr": "bindet",
+      "sie_Sie": "binden"
+    }
   },
   {
     "de": "lösen",
     "it": "sciogliere / risolvere un problema / staccare",
-    "perf": "hat gelöst"
+    "perf": "hat gelöst",
+    "pres_conj": {
+      "ich": "löse",
+      "du": "löst",
+      "er_sie_es": "löst",
+      "wir": "lösen",
+      "ihr": "löst",
+      "sie_Sie": "lösen"
+    }
   },
   {
     "de": "schneiden",
     "it": "tagliare / incidere / affettare",
-    "perf": "hat geschnitten"
+    "perf": "hat geschnitten",
+    "pres_conj": {
+      "ich": "schneide",
+      "du": "schneidest",
+      "er_sie_es": "schneidet",
+      "wir": "schneiden",
+      "ihr": "schneidet",
+      "sie_Sie": "schneiden"
+    }
   },
   {
     "de": "reißen",
     "it": "strappare / strapparsi / lacerare",
-    "perf": "hat gerissen"
+    "perf": "hat gerissen",
+    "pres_conj": {
+      "ich": "reiße",
+      "du": "reißt",
+      "er_sie_es": "reißt",
+      "wir": "reißen",
+      "ihr": "reißt",
+      "sie_Sie": "reißen"
+    }
   },
   {
     "de": "brennen",
     "it": "bruciare / ardere / essere in fiamme",
-    "perf": "hat gebrannt"
+    "perf": "hat gebrannt",
+    "pres_conj": {
+      "ich": "brenne",
+      "du": "brennst",
+      "er_sie_es": "brennt",
+      "wir": "brennen",
+      "ihr": "brennt",
+      "sie_Sie": "brennen"
+    }
   },
   {
     "de": "wärmen",
     "it": "scaldare / riscaldare / intiepidire",
-    "perf": "hat gewärmt"
+    "perf": "hat gewärmt",
+    "pres_conj": {
+      "ich": "wärme",
+      "du": "wärmst",
+      "er_sie_es": "wärmt",
+      "wir": "wärmen",
+      "ihr": "wärmt",
+      "sie_Sie": "wärmen"
+    }
   },
   {
     "de": "kühlen",
     "it": "raffreddare / rinfrescare / far scendere la temperatura",
-    "perf": "hat gekühlt"
+    "perf": "hat gekühlt",
+    "pres_conj": {
+      "ich": "kühle",
+      "du": "kühlst",
+      "er_sie_es": "kühlt",
+      "wir": "kühlen",
+      "ihr": "kühlt",
+      "sie_Sie": "kühlen"
+    }
   },
   {
     "de": "frieren",
     "it": "avere freddo / gelare / ghiacciare",
-    "perf": "hat gefroren"
+    "perf": "hat gefroren",
+    "pres_conj": {
+      "ich": "friere",
+      "du": "frierst",
+      "er_sie_es": "friert",
+      "wir": "frieren",
+      "ihr": "friert",
+      "sie_Sie": "frieren"
+    }
   },
   {
     "de": "schwitzen",
     "it": "sudare / traspirare / grondare sudore",
-    "perf": "hat geschwitzt"
+    "perf": "hat geschwitzt",
+    "pres_conj": {
+      "ich": "schwitze",
+      "du": "schwitzt",
+      "er_sie_es": "schwitzt",
+      "wir": "schwitzen",
+      "ihr": "schwitzt",
+      "sie_Sie": "schwitzen"
+    }
   },
   {
     "de": "atmen",
     "it": "respirare / inspirare ed espirare / tirare il fiato",
-    "perf": "hat geatmet"
+    "perf": "hat geatmet",
+    "pres_conj": {
+      "ich": "atme",
+      "du": "atmest",
+      "er_sie_es": "atmet",
+      "wir": "atmen",
+      "ihr": "atmet",
+      "sie_Sie": "atmen"
+    }
   }
 ]
