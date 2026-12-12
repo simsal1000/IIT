@@ -3,883 +3,475 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Allenamento Verbi Tedeschi</title>
+  <title>Allenatore Verbi Tedeschi</title>
   <style>
     :root {
       --bg: #f4f6f9;
       --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
       --success: #16a34a;
       --success-bg: #dcfce7;
-      --warning: #a16207;
-      --warning-bg: #fef9c3;
-      --warning-border: #fde047;
       --error: #dc2626;
       --error-bg: #fee2e2;
-      --border: #e2e8f0;
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      margin: 0;
-      padding: 16px;
       background-color: var(--bg);
       color: var(--text);
+      min-height: 100vh;
       display: flex;
       justify-content: center;
-      align-items: flex-start;
+      align-items: center;
+      padding: 20px;
     }
 
-    .container {
+    .app-container {
+      background: var(--card);
       width: 100%;
       max-width: 560px;
-      background: var(--card);
       border-radius: 16px;
-      padding: 28px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
-      border: 1px solid var(--border);
+      padding: 28px;
     }
 
-    h1 {
-      margin: 0 0 6px 0;
-      font-size: 1.5rem;
-      text-align: center;
-    }
-
-    .subtitle {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 24px;
-    }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    .range-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .range-hint {
-      margin-top: 6px;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    label {
-      display: block;
-      font-weight: 600;
-      font-size: 0.9rem;
-      margin-bottom: 6px;
-    }
-
-    select, input[type="number"], input[type="text"] {
-      width: 100%;
-      padding: 12px 14px;
-      font-size: 1rem;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    select:focus, input:focus {
-      border-color: var(--primary);
-    }
-
-    button {
-      width: 100%;
-      padding: 13px;
-      font-size: 1rem;
-      font-weight: 600;
-      color: #fff;
-      background: var(--primary);
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background 0.2s;
-      margin-top: 8px;
-    }
-
-    button:hover:not(:disabled) {
-      background: var(--primary-hover);
-    }
-
-    button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    button.secondary {
-      background: #e2e8f0;
-      color: var(--text);
-    }
-
-    button.secondary:hover:not(:disabled) {
-      background: #cbd5e1;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* Quiz Header & Progress */
-    .quiz-header {
+    header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .stats {
       font-size: 0.9rem;
       color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .progress-bar {
-      width: 100%;
-      height: 8px;
-      background: var(--border);
-      border-radius: 99px;
-      overflow: hidden;
-      margin-bottom: 22px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--primary);
-      width: 0%;
-      transition: width 0.3s ease;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 99px;
-      font-size: 0.8rem;
       font-weight: 600;
-      background: #eff6ff;
-      color: var(--primary);
-      margin-bottom: 10px;
     }
 
-    .verb-display {
-      font-size: 1.75rem;
-      font-weight: 700;
-      margin: 4px 0 18px 0;
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .control-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      min-width: 65px;
+    }
+
+    .toggle-group {
+      display: flex;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .toggle-btn {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .toggle-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .card-box {
       text-align: center;
-      padding: 18px;
+      padding: 26px 18px;
       background: #f8fafc;
       border-radius: 12px;
-      border: 1px solid var(--border);
-      line-height: 1.25;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 18px;
     }
 
-    .verb-translation {
-      margin-top: 8px;
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--muted);
-    }
-
-    .aux-selector {
+    .badges {
       display: flex;
-      gap: 10px;
+      justify-content: center;
+      gap: 8px;
       margin-bottom: 12px;
     }
 
-    .aux-btn {
-      flex: 1;
-      margin: 0;
-      padding: 10px;
-      background: #f1f5f9;
-      color: var(--text);
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 1rem;
+    .badge {
+      font-size: 0.75rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: #1e40af;
     }
 
-    .aux-btn:hover:not(:disabled) {
-      background: #e2e8f0;
+    .badge.tense {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
     }
 
-    .aux-btn.selected {
-      background: #eff6ff;
-      color: var(--primary);
+    .prompt-word {
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text);
+      margin-top: 6px;
+    }
+
+    .input-area {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 15px;
+      font-size: 1.05rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input[type="text"]:focus {
       border-color: var(--primary);
     }
 
     .umlaut-bar {
       display: flex;
-      gap: 8px;
-      margin: 10px 0 14px 0;
+      gap: 6px;
+      justify-content: flex-end;
     }
 
     .umlaut-btn {
-      flex: 1;
-      padding: 8px;
-      margin: 0;
-      background: #f1f5f9;
-      color: var(--text);
-      border: 1px solid var(--border);
+      padding: 4px 10px;
+      font-size: 0.95rem;
       font-weight: 600;
-      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 6px;
+      cursor: pointer;
     }
 
     .umlaut-btn:hover {
-      background: #e2e8f0;
+      background: #f1f5f9;
+    }
+
+    .action-btn {
+      width: 100%;
+      padding: 13px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--primary);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s;
+      margin-top: 4px;
+    }
+
+    .action-btn:hover {
+      background: var(--primary-hover);
     }
 
     .feedback {
-      margin-top: 14px;
-      padding: 12px 14px;
+      margin-top: 16px;
+      padding: 14px;
       border-radius: 10px;
-      font-weight: 500;
       font-size: 0.95rem;
       line-height: 1.45;
+      display: none;
     }
 
     .feedback.correct {
+      display: block;
       background: var(--success-bg);
       color: var(--success);
-    }
-
-    .feedback.retry {
-      background: var(--warning-bg);
-      color: var(--warning);
-      border: 1px solid var(--warning-border);
+      border: 1px solid #86efac;
     }
 
     .feedback.wrong {
+      display: block;
       background: var(--error-bg);
       color: var(--error);
+      border: 1px solid #fca5a5;
     }
 
-    /* Risultati */
-    .score-box {
+    .hint-text {
+      margin-top: 12px;
       text-align: center;
-      padding: 20px;
-      background: #f8fafc;
-      border-radius: 12px;
-      margin-bottom: 18px;
-    }
-
-    .score-number {
-      font-size: 2.2rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .error-list {
-      list-style: none;
-      padding: 0;
-      margin: 12px 0 20px 0;
-      max-height: 240px;
-      overflow-y: auto;
-    }
-
-    .error-list li {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.92rem;
-    }
-
-    .error-list li:last-child {
-      border-bottom: none;
+      font-size: 0.8rem;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
 
-<div class="container">
-  <div id="header-block">
+<div class="app-container">
+  <header>
     <h1>Verbi Tedeschi</h1>
-    <div class="subtitle" id="subtitle-info">Caricamento lista verbi in corso...</div>
-  </div>
+    <div class="stats" id="stats">Corrette: 0 / 0</div>
+  </header>
 
-  <!-- SCHERMATA INIZIALE -->
-  <div id="setup-screen">
-    <div class="form-group">
-      <label>Intervallo di indici verbi</label>
-      <div class="range-row">
-        <div>
-          <label for="start-index-input" style="font-weight: 500; font-size: 0.82rem; color: var(--muted);">Da indice</label>
-          <input type="number" id="start-index-input" min="1" value="1" />
-        </div>
-        <div>
-          <label for="end-index-input" style="font-weight: 500; font-size: 0.82rem; color: var(--muted);">A indice</label>
-          <input type="number" id="end-index-input" min="1" value="200" />
-        </div>
+  <div class="controls">
+    <div class="control-row">
+      <span class="control-label">Lingua</span>
+      <div class="toggle-group">
+        <button id="btn-it-de" class="toggle-btn active" onclick="toggleDir('it-de')">IT → DE</button>
+        <button id="btn-de-it" class="toggle-btn" onclick="toggleDir('de-it')">DE → IT</button>
       </div>
-      <div class="range-hint" id="range-hint">Verbi selezionati: 1 – 200 (200 verbi)</div>
     </div>
 
-    <div class="form-group">
-      <label for="mode-select">Modalità di allenamento</label>
-      <select id="mode-select">
-        <option value="mixed">Mista (DE → IT, IT → DE, Perfekt)</option>
-        <option value="trad_de_it">Traduzione Tedesco → Italiano</option>
-        <option value="trad_it_de">Traduzione Italiano → Tedesco</option>
-        <option value="perf">Solo Perfekt (es. ist gewesen / hat gemacht)</option>
-      </select>
+    <div class="control-row">
+      <span class="control-label">Tempo</span>
+      <div class="toggle-group">
+        <button id="btn-pres" class="toggle-btn active" onclick="toggleTense('pres')">Presente</button>
+        <button id="btn-past" class="toggle-btn" onclick="toggleTense('past')">Passato (Perfekt)</button>
+      </div>
     </div>
-
-    <div class="form-group">
-      <label for="count-input">Numero di domande</label>
-      <input type="number" id="count-input" min="1" max="200" value="15" />
-    </div>
-
-    <button id="start-btn" disabled>Caricamento...</button>
   </div>
 
-  <!-- SCHERMATA QUIZ -->
-  <div id="quiz-screen" class="hidden">
-    <div class="quiz-header">
-      <span id="progress-text">Domanda 1 di 15</span>
-      <span id="score-live">Punti: 0</span>
+  <div class="card-box">
+    <div class="badges">
+      <span id="badge-dir" class="badge">IT → DE</span>
+      <span id="badge-tense" class="badge tense">Presente / Infinito</span>
     </div>
-    <div class="progress-bar">
-      <div class="progress-fill" id="progress-fill"></div>
-    </div>
+    <div id="prompt-word" class="prompt-word">Caricamento...</div>
+  </div>
 
-    <div style="text-align: center;">
-      <span class="badge" id="question-type">Traduci in italiano</span>
-    </div>
-    <div class="verb-display" id="verb-display">
-      <div id="verb-main">sein</div>
-      <div class="verb-translation hidden" id="verb-translation"></div>
-    </div>
-
-    <div class="aux-selector hidden" id="aux-selector">
-      <button type="button" class="aux-btn selected" data-aux="ist">ist</button>
-      <button type="button" class="aux-btn" data-aux="hat">hat</button>
-    </div>
-
-    <input type="text" id="answer-input" placeholder="Scrivi la tua risposta..." autocomplete="off" />
+  <div class="input-area">
+    <input
+      type="text"
+      id="answer-input"
+      placeholder="Scrivi qui la traduzione..."
+      autocomplete="off"
+      autocapitalize="none"
+      spellcheck="false"
+    />
 
     <div class="umlaut-bar">
-      <button type="button" class="umlaut-btn" data-char="ä">ä</button>
-      <button type="button" class="umlaut-btn" data-char="ö">ö</button>
-      <button type="button" class="umlaut-btn" data-char="ü">ü</button>
-      <button type="button" class="umlaut-btn" data-char="ß">ß</button>
+      <button type="button" class="umlaut-btn" onclick="inserisciCarattere('ä')">ä</button>
+      <button type="button" class="umlaut-btn" onclick="inserisciCarattere('ö')">ö</button>
+      <button type="button" class="umlaut-btn" onclick="inserisciCarattere('ü')">ü</button>
+      <button type="button" class="umlaut-btn" onclick="inserisciCarattere('ß')">ß</button>
     </div>
 
-    <button id="submit-btn">Verifica</button>
-    <button id="next-btn" class="hidden">Prossima domanda →</button>
-
-    <div id="feedback-box" class="feedback hidden"></div>
+    <button id="main-btn" class="action-btn" onclick="gestisciInvio()">Verifica</button>
   </div>
 
-  <!-- SCHERMATA RISULTATI -->
-  <div id="result-screen" class="hidden">
-    <div class="score-box">
-      <div>Punteggio finale</div>
-      <div class="score-number" id="final-score">0 / 15</div>
-    </div>
-
-    <div id="errors-container" class="hidden">
-      <label>Verbi da ripassare:</label>
-      <ul class="error-list" id="error-list"></ul>
-      <button id="retry-errors-btn">Ripeti solo gli errori</button>
-    </div>
-
-    <button id="restart-btn" class="secondary">Nuova sessione</button>
-  </div>
+  <div id="feedback" class="feedback"></div>
+  <div class="hint-text">Premi Invio per verificare e di nuovo Invio per passare al verbo successivo</div>
 </div>
 
 <script>
-  const DATA_URL = "./verbi.json";
-
   let verbi = [];
-  let deck = [];
-  let currentIndex = 0;
-  let score = 0;
-  let errors = [];
-  let answered = false;
-  let retryUsedOnQuestion = false;
-  let selectedAux = "ist";
+  let domandaCorrente = null;
+  let inAttesaProssima = false;
+  let totale = 0;
+  let corrette = 0;
 
-  const headerBlock = document.getElementById("header-block");
-  const setupScreen = document.getElementById("setup-screen");
-  const quizScreen = document.getElementById("quiz-screen");
-  const resultScreen = document.getElementById("result-screen");
-  const startIndexInput = document.getElementById("start-index-input");
-  const endIndexInput = document.getElementById("end-index-input");
-  const rangeHint = document.getElementById("range-hint");
-  const countInput = document.getElementById("count-input");
-  const startBtn = document.getElementById("start-btn");
-  const subtitleInfo = document.getElementById("subtitle-info");
+  const state = {
+    dirs: new Set(['it-de']),   // 'it-de', 'de-it' (almeno 1 attivo)
+    tenses: new Set(['pres'])   // 'pres', 'past' (almeno 1 attivo)
+  };
 
-  const verbMain = document.getElementById("verb-main");
-  const verbTranslation = document.getElementById("verb-translation");
-  const auxSelector = document.getElementById("aux-selector");
-  const auxButtons = document.querySelectorAll(".aux-btn");
-  const answerInput = document.getElementById("answer-input");
-  const feedbackBox = document.getElementById("feedback-box");
-  const submitBtn = document.getElementById("submit-btn");
-  const nextBtn = document.getElementById("next-btn");
-
-  function normalizza(str) {
-    return str
-      .trim()
-      .toLowerCase()
-      .replace(/\s+/g, " ")
-      .replace(/ß/g, "ss")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "");
-  }
-
-  function isOneLetterOff(userNorm, expectedNorm) {
-    if (!userNorm || !expectedNorm || userNorm === expectedNorm) {
-      return false;
-    }
-
-    const lenDiff = Math.abs(userNorm.length - expectedNorm.length);
-    if (lenDiff > 1) return false;
-
-    if (userNorm.length === expectedNorm.length) {
-      let diffs = 0;
-      for (let i = 0; i < userNorm.length; i++) {
-        if (userNorm[i] !== expectedNorm[i]) {
-          diffs++;
-          if (diffs > 1) return false;
-        }
-      }
-      return diffs === 1;
-    }
-
-    const longer = userNorm.length > expectedNorm.length ? userNorm : expectedNorm;
-    const shorter = userNorm.length > expectedNorm.length ? expectedNorm : userNorm;
-
-    let i = 0;
-    let j = 0;
-    let diffs = 0;
-
-    while (i < longer.length && j < shorter.length) {
-      if (longer[i] === shorter[j]) {
-        i++;
-        j++;
-      } else {
-        diffs++;
-        if (diffs > 1) return false;
-        i++;
-      }
-    }
-
-    return true;
-  }
-
-  function shuffle(array) {
-    const arr = [...array];
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [arr[i], arr[j]] = [arr[j], arr[i]];
-    }
-    return arr;
-  }
-
-  function splitItalianMeanings(itField) {
-    return String(itField)
-      .split("/")
-      .map(s => s.trim())
-      .filter(Boolean);
-  }
-
-  function setAuxiliary(aux) {
-    selectedAux = aux;
-    auxButtons.forEach(btn => {
-      btn.classList.toggle("selected", btn.getAttribute("data-aux") === aux);
-    });
-  }
-
-  function syncAuxVisibility(isPerf) {
-    auxSelector.classList.toggle("hidden", !isPerf);
-    auxButtons.forEach(btn => {
-      btn.disabled = !isPerf;
-    });
-  }
-
-  function buildPerfektUserAnswer(rawInput) {
-    const trimmed = rawInput.trim();
-    const norm = normalizza(trimmed);
-    if (norm.startsWith("ist ") || norm.startsWith("hat ")) {
-      return trimmed;
-    }
-    return `${selectedAux} ${trimmed}`;
-  }
-
-  function getNormalizedIndexBounds() {
-    const total = verbi.length;
-    if (!total) return { start: 1, end: 1, poolSize: 0 };
-
-    let start = parseInt(startIndexInput.value, 10);
-    let end = parseInt(endIndexInput.value, 10);
-
-    if (Number.isNaN(start)) start = 1;
-    if (Number.isNaN(end)) end = total;
-
-    start = Math.min(Math.max(1, start), total);
-    end = Math.min(Math.max(1, end), total);
-
-    if (start > end) {
-      [start, end] = [end, start];
-    }
-
-    return { start, end, poolSize: end - start + 1 };
-  }
-
-  function updateRangeUI({ clampInputs = false } = {}) {
-    const total = verbi.length;
-    if (!total) return;
-
-    const { start, end, poolSize } = getNormalizedIndexBounds();
-
-    if (clampInputs) {
-      startIndexInput.value = start;
-      endIndexInput.value = end;
-    }
-
-    countInput.max = poolSize;
-    const currentCount = parseInt(countInput.value, 10);
-    if (Number.isNaN(currentCount) || currentCount < 1) {
-      countInput.value = Math.min(15, poolSize);
-    } else if (currentCount > poolSize) {
-      countInput.value = poolSize;
-    }
-
-    const verboLabel = poolSize === 1 ? "verbo" : "verbi";
-    rangeHint.textContent = `Verbi selezionati: ${start} – ${end} (${poolSize} ${verboLabel} su ${total})`;
-  }
-
-  function configureRangeInputs(total) {
-    startIndexInput.min = 1;
-    startIndexInput.max = total;
-    startIndexInput.value = 1;
-
-    endIndexInput.min = 1;
-    endIndexInput.max = total;
-    endIndexInput.value = total;
-
-    countInput.max = total;
-    countInput.value = Math.min(15, total);
-    updateRangeUI();
-  }
-
-  async function loadVerbi() {
+  async function init() {
     try {
-      const res = await fetch(`${DATA_URL}?v=${Date.now()}`, { cache: "no-store" });
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status} su verbi.json`);
-      }
-
-      const rawText = await res.text();
-      let data;
-      try {
-        data = JSON.parse(rawText);
-      } catch (parseErr) {
-        throw new Error(`JSON non valido (${parseErr.message})`);
-      }
-
-      if (!Array.isArray(data) || data.length === 0) {
-        throw new Error("Il file verbi.json non contiene un elenco di verbi.");
-      }
-
-      verbi = data;
-      configureRangeInputs(verbi.length);
-      subtitleInfo.textContent = `${verbi.length} verbi caricati da verbi.json`;
-      startBtn.disabled = false;
-      startBtn.textContent = "Inizia Allenamento";
-      startBtn.onclick = () => startSession();
+      const response = await fetch('verbi.json');
+      if (!response.ok) throw new Error('Errore nel caricamento di verbi.json');
+      verbi = await response.json();
+      prossimaDomanda();
     } catch (err) {
-      subtitleInfo.textContent = `Errore nel caricamento di verbi.json: ${err.message}`;
-      startBtn.textContent = "Riprova caricamento";
-      startBtn.disabled = false;
-      startBtn.onclick = loadVerbi;
+      document.getElementById('prompt-word').textContent =
+        'Impossibile caricare verbi.json. Avvia tramite server locale (es. Live Server).';
       console.error(err);
     }
   }
 
-  function getSelectedPool() {
-    const { start, end } = getNormalizedIndexBounds();
-    return verbi.slice(start - 1, end);
+  function toggleDir(dir) {
+    if (state.dirs.has(dir) && state.dirs.size === 1) return;
+    if (state.dirs.has(dir)) {
+      state.dirs.delete(dir);
+    } else {
+      state.dirs.add(dir);
+    }
+    document.getElementById(`btn-${dir}`).classList.toggle('active');
+    prossimaDomanda();
   }
 
-  function getQuestionConfig(current) {
-    const meanings = splitItalianMeanings(current.it);
-    const fullItalian = current.it;
-    const isPerfMode = current.qType === "perf";
-
-    if (current.qType === "trad_de_it") {
-      return {
-        badge: "Traduci in italiano",
-        prompt: current.de,
-        subPrompt: "",
-        showAux: false,
-        acceptedAnswers: [fullItalian, ...meanings],
-        displayExpected: fullItalian,
-        correctHtml: `Corretto! "${fullItalian}"`,
-        wrongHtml: `Sbagliato! Risposta corretta: "${fullItalian}"`,
-        placeholder: "Es. essere, andare...",
-        label: "DE → IT",
-        sourceLabel: current.de
-      };
+  function toggleTense(tense) {
+    if (state.tenses.has(tense) && state.tenses.size === 1) return;
+    if (state.tenses.has(tense)) {
+      state.tenses.delete(tense);
+    } else {
+      state.tenses.add(tense);
     }
-    if (current.qType === "trad_it_de") {
-      const perfLine = current.perf ? `<br>Perfetto = "${current.perf}"` : "";
-      return {
-        badge: "Traduci in tedesco",
-        prompt: fullItalian,
-        subPrompt: "",
-        showAux: false,
-        acceptedAnswers: [current.de],
-        displayExpected: `${current.de}${current.perf ? ` (Perfetto = "${current.perf}")` : ""}`,
-        correctHtml: `Corretto! "${current.de}"${perfLine}`,
-        wrongHtml: `Sbagliato! Risposta corretta: "${current.de}"${perfLine}`,
-        placeholder: "Es. sein, gehen...",
-        label: "IT → DE",
-        sourceLabel: fullItalian
-      };
-    }
-    return {
-      badge: "Scrivi il Perfekt (3ª pers. sing.)",
-      prompt: current.de,
-      subPrompt: fullItalian,
-      showAux: isPerfMode,
-      acceptedAnswers: [current.perf],
-      displayExpected: current.perf,
-      correctHtml: `Corretto! "${current.perf}"`,
-      wrongHtml: `Sbagliato! Risposta corretta: "${current.perf}"`,
-      placeholder: "Es. gewesen, gemacht...",
-      label: "Perfekt",
-      sourceLabel: `${current.de} (${fullItalian})`
-    };
+    document.getElementById(`btn-${tense}`).classList.toggle('active');
+    prossimaDomanda();
   }
 
-  function startSession(customDeck = null) {
+  function inserisciCarattere(char) {
+    const input = document.getElementById('answer-input');
+    const start = input.selectionStart;
+    const end = input.selectionEnd;
+    const val = input.value;
+    input.value = val.slice(0, start) + char + val.slice(end);
+    input.focus();
+    input.setSelectionRange(start + 1, start + 1);
+  }
+
+  function normalizza(testo) {
+    return testo
+      .toLowerCase()
+      .trim()
+      .replace(/\s+/g, ' ');
+  }
+
+  function prossimaDomanda() {
     if (!verbi.length) return;
 
-    if (customDeck) {
-      deck = shuffle(customDeck);
+    const verbo = verbi[Math.floor(Math.random() * verbi.length)];
+    const dirsArray = [...state.dirs];
+    const tensesArray = [...state.tenses];
+
+    const dir = dirsArray[Math.floor(Math.random() * dirsArray.length)];
+    const tense = tensesArray[Math.floor(Math.random() * tensesArray.length)];
+
+    const formaTedesca = tense === 'pres' ? verbo.de : verbo.perf;
+    const labelDir = dir === 'it-de' ? 'IT → DE' : 'DE → IT';
+    const labelTense = tense === 'pres' ? 'Presente / Infinito' : 'Passato (Perfekt)';
+
+    let prompt = '';
+    let risposteAccettate = [];
+    let rispostaCompleta = '';
+
+    if (dir === 'it-de') {
+      prompt = verbo.it;
+      risposteAccettate = [normalizza(formaTedesca)];
+      rispostaCompleta = formaTedesca;
     } else {
-      updateRangeUI({ clampInputs: true });
-      const mode = document.getElementById("mode-select").value;
-      const pool = getSelectedPool();
-      let count = parseInt(countInput.value, 10) || 15;
-
-      count = Math.min(Math.max(1, count), pool.length);
-      const selected = shuffle(pool).slice(0, count);
-      const mixedTypes = ["trad_de_it", "trad_it_de", "perf"];
-
-      deck = selected.map(item => {
-        const qType =
-          mode === "mixed"
-            ? mixedTypes[Math.floor(Math.random() * mixedTypes.length)]
-            : mode;
-        return { ...item, qType };
-      });
+      prompt = formaTedesca;
+      // Accetta sia l'intera stringa italiana sia una delle singole traduzioni separate da "/"
+      const parti = verbo.it.split('/').map(s => normalizza(s)).filter(Boolean);
+      risposteAccettate = [normalizza(verbo.it), ...parti];
+      rispostaCompleta = verbo.it;
     }
 
-    currentIndex = 0;
-    score = 0;
-    errors = [];
+    domandaCorrente = {
+      verbo,
+      dir,
+      tense,
+      prompt,
+      risposteAccettate,
+      rispostaCompleta
+    };
 
-    headerBlock.classList.add("hidden");
-    setupScreen.classList.add("hidden");
-    resultScreen.classList.add("hidden");
-    quizScreen.classList.remove("hidden");
+    document.getElementById('badge-dir').textContent = labelDir;
+    document.getElementById('badge-tense').textContent = labelTense;
+    document.getElementById('prompt-word').textContent = prompt;
 
-    renderQuestion();
+    const input = document.getElementById('answer-input');
+    input.value = '';
+    input.disabled = false;
+    input.focus();
+
+    const feedback = document.getElementById('feedback');
+    feedback.className = 'feedback';
+    feedback.innerHTML = '';
+
+    document.getElementById('main-btn').textContent = 'Verifica';
+    inAttesaProssima = false;
   }
 
-  function renderQuestion() {
-    answered = false;
-    retryUsedOnQuestion = false;
-    setAuxiliary("ist");
+  function verificaRisposta() {
+    const input = document.getElementById('answer-input');
+    const utente = normalizza(input.value);
+    if (!utente) return;
 
-    const current = deck[currentIndex];
-    const cfg = getQuestionConfig(current);
-    const isPerf = current.qType === "perf" && cfg.showAux;
+    totale++;
+    const isCorretta = domandaCorrente.risposteAccettate.includes(utente);
+    if (isCorretta) corrette++;
 
-    document.getElementById("progress-text").textContent = `Domanda ${currentIndex + 1} di ${deck.length}`;
-    document.getElementById("score-live").textContent = `Punti: ${score}`;
-    document.getElementById("progress-fill").style.width = `${(currentIndex / deck.length) * 100}%`;
+    document.getElementById('stats').textContent = `Corrette: ${corrette} / ${totale}`;
 
-    document.getElementById("question-type").textContent = cfg.badge;
-    verbMain.textContent = cfg.prompt;
+    const feedback = document.getElementById('feedback');
+    const v = domandaCorrente.verbo;
 
-    if (cfg.subPrompt) {
-      verbTranslation.textContent = cfg.subPrompt;
-      verbTranslation.classList.remove("hidden");
+    if (isCorretta) {
+      feedback.className = 'feedback correct';
+      feedback.innerHTML = `<strong>Corretto!</strong><br>${v.de} — <em>${v.perf}</em><br>${v.it}`;
     } else {
-      verbTranslation.textContent = "";
-      verbTranslation.classList.add("hidden");
+      feedback.className = 'feedback wrong';
+      feedback.innerHTML = `<strong>Non esatto.</strong> Risposta attesa: <strong>${domandaCorrente.rispostaCompleta}</strong><br><small>${v.de} — ${v.perf} (${v.it})</small>`;
     }
 
-    syncAuxVisibility(isPerf);
-
-    answerInput.placeholder = cfg.placeholder;
-    answerInput.value = "";
-    answerInput.disabled = false;
-    answerInput.focus();
-
-    feedbackBox.classList.add("hidden");
-    submitBtn.classList.remove("hidden");
-    nextBtn.classList.add("hidden");
+    input.disabled = true;
+    document.getElementById('main-btn').textContent = 'Prossimo verbo';
+    inAttesaProssima = true;
   }
 
-  function checkAnswer() {
-    if (answered) return;
-    const rawVal = answerInput.value;
-    if (!rawVal.trim()) return;
-
-    const current = deck[currentIndex];
-    const cfg = getQuestionConfig(current);
-    const useAux = current.qType === "perf" && cfg.showAux;
-    const effectiveAnswer = useAux ? buildPerfektUserAnswer(rawVal) : rawVal.trim();
-    const normUser = normalizza(effectiveAnswer);
-    const normAccepted = cfg.acceptedAnswers.map(normalizza);
-    const isCorrect = normAccepted.includes(normUser);
-
-    feedbackBox.classList.remove("hidden", "correct", "retry", "wrong");
-
-    if (isCorrect) {
-      answered = true;
-      answerInput.disabled = true;
-      auxButtons.forEach(btn => { btn.disabled = true; });
-      score++;
-      document.getElementById("score-live").textContent = `Punti: ${score}`;
-      feedbackBox.classList.add("correct");
-      feedbackBox.innerHTML = cfg.correctHtml;
-      submitBtn.classList.add("hidden");
-      nextBtn.classList.remove("hidden");
-      nextBtn.textContent = currentIndex === deck.length - 1 ? "Vedi risultati" : "Prossima domanda →";
-      return;
-    }
-
-    const closeMatch = !retryUsedOnQuestion && normAccepted.some(ans => isOneLetterOff(normUser, ans));
-
-    if (closeMatch) {
-      retryUsedOnQuestion = true;
-      feedbackBox.classList.add("retry");
-      feedbackBox.innerHTML = "Riprova!";
-      answerInput.disabled = false;
-      answerInput.focus();
-      answerInput.select();
-      return;
-    }
-
-    answered = true;
-    answerInput.disabled = true;
-    auxButtons.forEach(btn => { btn.disabled = true; });
-    feedbackBox.classList.add("wrong");
-    feedbackBox.innerHTML = cfg.wrongHtml;
-    errors.push({ ...current, userAnswer: effectiveAnswer });
-
-    submitBtn.classList.add("hidden");
-    nextBtn.classList.remove("hidden");
-    nextBtn.textContent = currentIndex === deck.length - 1 ? "Vedi risultati" : "Prossima domanda →";
-  }
-
-  function nextQuestion() {
-    currentIndex++;
-    if (currentIndex < deck.length) {
-      renderQuestion();
+  function gestisciInvio() {
+    if (inAttesaProssima) {
+      prossimaDomanda();
     } else {
-      showResults();
+      verificaRisposta();
     }
   }
 
-  function showResults() {
-    quizScreen.classList.add("hidden");
-    headerBlock.classList.remove("hidden");
-    resultScreen.classList.remove("hidden");
-
-    document.getElementById("final-score").textContent = `${score} / ${deck.length}`;
-
-    const errorsContainer = document.getElementById("errors-container");
-    const errorList = document.getElementById("error-list");
-    errorList.innerHTML = "";
-
-    if (errors.length > 0) {
-      errorsContainer.classList.remove("hidden");
-      errors.forEach(err => {
-        const cfg = getQuestionConfig(err);
-        const li = document.createElement("li");
-        li.innerHTML = `<strong>${cfg.sourceLabel}</strong> (${cfg.label}): hai scritto <em>"${err.userAnswer}"</em> → corretto: <strong>${cfg.displayExpected}</strong>`;
-        errorList.appendChild(li);
-      });
-    } else {
-      errorsContainer.classList.add("hidden");
-    }
-  }
-
-  // Event Listeners
-  startIndexInput.addEventListener("input", () => updateRangeUI());
-  endIndexInput.addEventListener("input", () => updateRangeUI());
-  startIndexInput.addEventListener("change", () => updateRangeUI({ clampInputs: true }));
-  endIndexInput.addEventListener("change", () => updateRangeUI({ clampInputs: true }));
-
-  auxButtons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      if (answered || btn.disabled || deck[currentIndex]?.qType !== "perf") return;
-      setAuxiliary(btn.getAttribute("data-aux"));
-      answerInput.focus();
-    });
-  });
-
-  submitBtn.addEventListener("click", checkAnswer);
-  nextBtn.addEventListener("click", nextQuestion);
-
-  document.getElementById("restart-btn").addEventListener("click", () => {
-    resultScreen.classList.add("hidden");
-    headerBlock.classList.remove("hidden");
-    setupScreen.classList.remove("hidden");
-    updateRangeUI();
-  });
-
-  document.getElementById("retry-errors-btn").addEventListener("click", () => {
-    const retryDeck = errors.map(({ de, it, perf, qType }) => ({
-      de,
-      it,
-      perf,
-      qType
-    }));
-    startSession(retryDeck);
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && !quizScreen.classList.contains("hidden")) {
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
       e.preventDefault();
-      if (!answered) {
-        checkAnswer();
-      } else {
-        nextQuestion();
-      }
+      gestisciInvio();
     }
   });
 
-  document.querySelectorAll(".umlaut-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      if (answerInput.disabled) return;
-      const char = btn.getAttribute("data-char");
-      const start = answerInput.selectionStart;
-      const end = answerInput.selectionEnd;
-      const val = answerInput.value;
-      answerInput.value = val.substring(0, start) + char + val.substring(end);
-      answerInput.focus();
-      answerInput.setSelectionRange(start + 1, start + 1);
-    });
-  });
-
-  loadVerbi();
+  init();
 </script>
 
 </body>
