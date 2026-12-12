@@ -65,46 +65,62 @@
       font-weight: 600;
     }
 
+    .hidden {
+      display: none !important;
+    }
+
+    /* Schermata iniziale */
+    .setup-intro {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
     .controls {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 16px;
       margin-bottom: 24px;
       background: #f8fafc;
-      padding: 14px;
+      padding: 18px;
       border-radius: 12px;
       border: 1px solid #e2e8f0;
     }
 
-    .control-row {
+    .control-group {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .control-label {
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .control-sublabel {
+      font-size: 0.8rem;
       color: var(--muted);
-      min-width: 65px;
+      margin-top: -4px;
     }
 
     .toggle-group {
       display: flex;
-      gap: 8px;
-      flex: 1;
+      gap: 10px;
     }
 
     .toggle-btn {
       flex: 1;
-      padding: 8px 12px;
+      padding: 12px 14px;
       border: 1.5px solid var(--border);
       background: #fff;
       color: var(--muted);
-      border-radius: 8px;
-      font-size: 0.88rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -119,6 +135,37 @@
       background: var(--primary);
       border-color: var(--primary);
       color: #fff;
+    }
+
+    /* Schermata allenamento */
+    .quiz-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .mode-summary {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .secondary-btn {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .secondary-btn:hover {
+      background: #dbeafe;
     }
 
     .card-box {
@@ -220,6 +267,11 @@
       background: var(--primary-hover);
     }
 
+    .action-btn:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
     .feedback {
       margin-top: 16px;
       padding: 14px;
@@ -249,6 +301,13 @@
       font-size: 0.8rem;
       color: var(--muted);
     }
+
+    .load-status {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -256,63 +315,86 @@
 <div class="app-container">
   <header>
     <h1>Verbi Tedeschi</h1>
-    <div class="stats" id="stats">Corrette: 0 / 0</div>
+    <div class="stats hidden" id="stats">Corrette: 0 / 0</div>
   </header>
 
-  <div class="controls">
-    <div class="control-row">
-      <span class="control-label">Lingua</span>
-      <div class="toggle-group">
-        <button id="btn-it-de" class="toggle-btn active" onclick="toggleDir('it-de')">IT → DE</button>
-        <button id="btn-de-it" class="toggle-btn" onclick="toggleDir('de-it')">DE → IT</button>
+  <!-- SCHERMATA INIZIALE: SELEZIONE MODALITÀ -->
+  <section id="setup-screen">
+    <p class="setup-intro">
+      Configura la sessione di allenamento. Puoi selezionare una sola opzione o attivarle entrambe in ciascuna categoria.
+    </p>
+
+    <div class="controls">
+      <div class="control-group">
+        <span class="control-label">Direzione lingua</span>
+        <span class="control-sublabel">Scegli se tradurre dall'italiano, dal tedesco o in modo misto</span>
+        <div class="toggle-group">
+          <button type="button" id="btn-it-de" class="toggle-btn active" onclick="toggleDir('it-de')">IT → DE</button>
+          <button type="button" id="btn-de-it" class="toggle-btn" onclick="toggleDir('de-it')">DE → IT</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Tempo verbale</span>
+        <span class="control-sublabel">Scegli presente/infinito, passato (Perfekt) o entrambi</span>
+        <div class="toggle-group">
+          <button type="button" id="btn-pres" class="toggle-btn active" onclick="toggleTense('pres')">Presente</button>
+          <button type="button" id="btn-past" class="toggle-btn" onclick="toggleTense('past')">Passato (Perfekt)</button>
+        </div>
       </div>
     </div>
 
-    <div class="control-row">
-      <span class="control-label">Tempo</span>
-      <div class="toggle-group">
-        <button id="btn-pres" class="toggle-btn active" onclick="toggleTense('pres')">Presente</button>
-        <button id="btn-past" class="toggle-btn" onclick="toggleTense('past')">Passato (Perfekt)</button>
+    <button id="start-btn" class="action-btn" onclick="avviaAllenamento()" disabled>
+      Caricamento verbi...
+    </button>
+    <div id="load-status" class="load-status"></div>
+  </section>
+
+  <!-- SCHERMATA ALLENAMENTO -->
+  <section id="quiz-screen" class="hidden">
+    <div class="quiz-topbar">
+      <span id="mode-summary" class="mode-summary"></span>
+      <button type="button" class="secondary-btn" onclick="tornaAllaHome()">← Cambia modalità</button>
+    </div>
+
+    <div class="card-box">
+      <div class="badges">
+        <span id="badge-dir" class="badge">IT → DE</span>
+        <span id="badge-tense" class="badge tense">Presente / Infinito</span>
       </div>
-    </div>
-  </div>
-
-  <div class="card-box">
-    <div class="badges">
-      <span id="badge-dir" class="badge">IT → DE</span>
-      <span id="badge-tense" class="badge tense">Presente / Infinito</span>
-    </div>
-    <div id="prompt-word" class="prompt-word">Caricamento...</div>
-  </div>
-
-  <div class="input-area">
-    <input
-      type="text"
-      id="answer-input"
-      placeholder="Scrivi qui la traduzione..."
-      autocomplete="off"
-      autocapitalize="none"
-      spellcheck="false"
-    />
-
-    <div class="umlaut-bar">
-      <button type="button" class="umlaut-btn" onclick="inserisciCarattere('ä')">ä</button>
-      <button type="button" class="umlaut-btn" onclick="inserisciCarattere('ö')">ö</button>
-      <button type="button" class="umlaut-btn" onclick="inserisciCarattere('ü')">ü</button>
-      <button type="button" class="umlaut-btn" onclick="inserisciCarattere('ß')">ß</button>
+      <div id="prompt-word" class="prompt-word"></div>
     </div>
 
-    <button id="main-btn" class="action-btn" onclick="gestisciInvio()">Verifica</button>
-  </div>
+    <div class="input-area">
+      <input
+        type="text"
+        id="answer-input"
+        placeholder="Scrivi qui la traduzione..."
+        autocomplete="off"
+        autocapitalize="none"
+        spellcheck="false"
+      />
 
-  <div id="feedback" class="feedback"></div>
-  <div class="hint-text">Premi Invio per verificare e di nuovo Invio per passare al verbo successivo</div>
+      <div class="umlaut-bar">
+        <button type="button" class="umlaut-btn" onclick="inserisciCarattere('ä')">ä</button>
+        <button type="button" class="umlaut-btn" onclick="inserisciCarattere('ö')">ö</button>
+        <button type="button" class="umlaut-btn" onclick="inserisciCarattere('ü')">ü</button>
+        <button type="button" class="umlaut-btn" onclick="inserisciCarattere('ß')">ß</button>
+      </div>
+
+      <button id="main-btn" class="action-btn" onclick="gestisciInvio()">Verifica</button>
+    </div>
+
+    <div id="feedback" class="feedback"></div>
+    <div class="hint-text">Premi Invio per verificare e di nuovo Invio per passare al verbo successivo</div>
+  </section>
 </div>
 
 <script>
   let verbi = [];
   let domandaCorrente = null;
   let inAttesaProssima = false;
+  let sessioneAttiva = false;
   let totale = 0;
   let corrette = 0;
 
@@ -322,13 +404,18 @@
   };
 
   async function init() {
+    const startBtn = document.getElementById('start-btn');
+    const loadStatus = document.getElementById('load-status');
     try {
       const response = await fetch('verbi.json');
       if (!response.ok) throw new Error('Errore nel caricamento di verbi.json');
       verbi = await response.json();
-      prossimaDomanda();
+      startBtn.disabled = false;
+      startBtn.textContent = 'Inizia allenamento';
+      loadStatus.textContent = `${verbi.length} verbi pronti`;
     } catch (err) {
-      document.getElementById('prompt-word').textContent =
+      startBtn.textContent = 'Errore caricamento';
+      loadStatus.textContent =
         'Impossibile caricare verbi.json. Avvia tramite server locale (es. Live Server).';
       console.error(err);
     }
@@ -342,7 +429,6 @@
       state.dirs.add(dir);
     }
     document.getElementById(`btn-${dir}`).classList.toggle('active');
-    prossimaDomanda();
   }
 
   function toggleTense(tense) {
@@ -353,7 +439,45 @@
       state.tenses.add(tense);
     }
     document.getElementById(`btn-${tense}`).classList.toggle('active');
+  }
+
+  function avviaAllenamento() {
+    if (!verbi.length) return;
+
+    totale = 0;
+    corrette = 0;
+    sessioneAttiva = true;
+
+    document.getElementById('stats').textContent = 'Corrette: 0 / 0';
+    document.getElementById('stats').classList.remove('hidden');
+
+    const dirText =
+      state.dirs.size === 2
+        ? 'IT ↔ DE'
+        : state.dirs.has('it-de')
+        ? 'IT → DE'
+        : 'DE → IT';
+
+    const tenseText =
+      state.tenses.size === 2
+        ? 'Presente + Passato'
+        : state.tenses.has('pres')
+        ? 'Presente'
+        : 'Passato';
+
+    document.getElementById('mode-summary').textContent = `${dirText} · ${tenseText}`;
+
+    document.getElementById('setup-screen').classList.add('hidden');
+    document.getElementById('quiz-screen').classList.remove('hidden');
+
     prossimaDomanda();
+  }
+
+  function tornaAllaHome() {
+    sessioneAttiva = false;
+    document.getElementById('quiz-screen').classList.add('hidden');
+    document.getElementById('stats').classList.add('hidden');
+    document.getElementById('setup-screen').classList.remove('hidden');
   }
 
   function inserisciCarattere(char) {
@@ -397,7 +521,6 @@
       rispostaCompleta = formaTedesca;
     } else {
       prompt = formaTedesca;
-      // Accetta sia l'intera stringa italiana sia una delle singole traduzioni separate da "/"
       const parti = verbo.it.split('/').map(s => normalizza(s)).filter(Boolean);
       risposteAccettate = [normalizza(verbo.it), ...parti];
       rispostaCompleta = verbo.it;
@@ -467,7 +590,13 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
-      gestisciInvio();
+      if (!sessioneAttiva) {
+        if (!document.getElementById('start-btn').disabled) {
+          avviaAllenamento();
+        }
+      } else {
+        gestisciInvio();
+      }
     }
   });
 
