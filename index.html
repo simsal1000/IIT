@@ -42,6 +42,10 @@
       padding: 12px;
     }
 
+    body.quiz-active {
+      align-items: flex-start;
+    }
+
     .app-container {
       background: var(--card);
       width: 100%;
@@ -594,6 +598,7 @@
     document.getElementById('mode-summary').textContent =
       `${dirText} · ${tenseText} · Indici ${start}–${end}`;
 
+    document.body.classList.add('quiz-active');
     document.getElementById('setup-screen').classList.add('hidden');
     document.getElementById('quiz-screen').classList.remove('hidden');
 
