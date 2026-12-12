@@ -69,6 +69,37 @@
       flex-shrink: 0;
     }
 
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .home-btn {
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: #111827;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .home-btn:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .home-btn svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+    }
+
     h1 {
       font-size: 1.15rem;
       font-weight: 700;
@@ -368,7 +399,23 @@
 
 <div class="app-container">
   <header>
-    <h1>Verbi Tedeschi</h1>
+    <div class="header-left">
+      <button
+        type="button"
+        id="home-btn"
+        class="home-btn hidden"
+        title="Schermata iniziale"
+        aria-label="Schermata iniziale"
+        onclick="tornaAllaHome()"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5" />
+          <path d="M5 9.5V20h14V9.5" />
+          <path d="M9.5 20v-6h5v6" />
+        </svg>
+      </button>
+      <h1>Verbi Tedeschi</h1>
+    </div>
     <div class="stats hidden" id="stats">Corrette: 0 / 0</div>
   </header>
 
@@ -580,6 +627,7 @@
 
     document.getElementById('stats').textContent = 'Corrette: 0 / 0';
     document.getElementById('stats').classList.remove('hidden');
+    document.getElementById('home-btn').classList.remove('hidden');
 
     const dirText =
       state.dirs.size === 2
@@ -603,6 +651,16 @@
     document.getElementById('quiz-screen').classList.remove('hidden');
 
     prossimaDomanda();
+  }
+
+  function tornaAllaHome() {
+    sessioneAttiva = false;
+    inAttesaProssima = false;
+    document.body.classList.remove('quiz-active');
+    document.getElementById('home-btn').classList.add('hidden');
+    document.getElementById('stats').classList.add('hidden');
+    document.getElementById('quiz-screen').classList.add('hidden');
+    document.getElementById('setup-screen').classList.remove('hidden');
   }
 
   function inserisciCarattere(char) {
