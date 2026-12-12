@@ -177,7 +177,7 @@
       color: #fff;
     }
 
-    /* Selezione gruppo / indici */
+    /* Selezione gruppo / indici e numero domande */
     .range-inputs {
       display: flex;
       align-items: center;
@@ -443,6 +443,16 @@
       </div>
 
       <div class="control-group">
+        <span class="control-label">Numero di domande</span>
+        <div class="range-inputs">
+          <div class="range-field">
+            <label for="num-questions">Domande per sessione</label>
+            <input type="number" id="num-questions" min="1" max="300" value="50" oninput="normalizzaNumDomande()" />
+          </div>
+        </div>
+      </div>
+
+      <div class="control-group">
         <span class="control-label">Gruppo di verbi (indici)</span>
         <div class="range-inputs">
           <div class="range-field">
@@ -510,16 +520,20 @@
 
 <script>
   let verbi = [];
-  let verbiAttivi = [];
+  let codaVerbi = [];
   let domandaCorrente = null;
   let inAttesaProssima = false;
+  let sessioneCompletata = false;
   let sessioneAttiva = false;
+  let maxDomande = 50;
+  let domandeProposte = 0;
   let totale = 0;
   let corrette = 0;
 
   const state = {
     dirs: new Set(['it-de']),
     tenses: new Set(['pres']),
+    numQuestions: 50,
     startIdx: 1,
     endIdx: 300
   };
@@ -535,12 +549,19 @@
       const maxIdx = verbi.length;
       const startInput = document.getElementById('idx-start');
       const endInput = document.getElementById('idx-end');
+      const numInput = document.getElementById('num-questions');
+
       startInput.max = maxIdx;
       endInput.max = maxIdx;
+      numInput.max = maxIdx;
+
       startInput.value = 1;
       endInput.value = maxIdx;
+      numInput.value = Math.min(50, maxIdx);
+
       state.startIdx = 1;
       state.endIdx = maxIdx;
+      state.numQuestions = parseInt(numInput.value, 10) || 50;
 
       startBtn.disabled = false;
       startBtn.textContent = 'Inizia allenamento';
@@ -551,6 +572,21 @@
         'Impossibile caricare verbi.json. Avvia tramite server locale (es. Live Server).';
       console.error(err);
     }
+  }
+
+  function normalizzaNumDomande() {
+    const maxIdx = verbi.length || 300;
+    const numInput = document.getElementById('num-questions');
+    let num = parseInt(numInput.value, 10);
+
+    if (Number.isNaN(num)) {
+      state.numQuestions = Math.min(50, maxIdx);
+      return state.numQuestions;
+    }
+
+    num = Math.max(1, Math.min(num, maxIdx));
+    state.numQuestions = num;
+    return num;
   }
 
   function impostaGruppo(inizio, fine) {
@@ -612,20 +648,36 @@
     document.getElementById(`btn-${tense}`).classList.toggle('active');
   }
 
+  function mescolaArray(lista) {
+    const copia = [...lista];
+    for (let i = copia.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copia[i], copia[j]] = [copia[j], copia[i]];
+    }
+    return copia;
+  }
+
   function avviaAllenamento() {
     if (!verbi.length) return;
 
     const { start, end } = normalizzaIntervallo();
+    const numDomande = normalizzaNumDomande();
+
     document.getElementById('idx-start').value = start;
     document.getElementById('idx-end').value = end;
+    document.getElementById('num-questions').value = numDomande;
 
-    verbiAttivi = verbi.slice(start - 1, end);
+    const verbiIntervallo = verbi.slice(start - 1, end);
+    codaVerbi = mescolaArray(verbiIntervallo);
+    maxDomande = Math.min(numDomande, codaVerbi.length);
 
+    domandeProposte = 0;
     totale = 0;
     corrette = 0;
     sessioneAttiva = true;
+    sessioneCompletata = false;
 
-    document.getElementById('stats').textContent = 'Corrette: 0 / 0';
+    document.getElementById('stats').textContent = `Corrette: 0 / ${maxDomande}`;
     document.getElementById('stats').classList.remove('hidden');
     document.getElementById('home-btn').classList.remove('hidden');
 
@@ -644,7 +696,7 @@
         : 'Passato';
 
     document.getElementById('mode-summary').textContent =
-      `${dirText} · ${tenseText} · Indici ${start}–${end}`;
+      `${dirText} · ${tenseText} · ${maxDomande} domande · Indici ${start}–${end}`;
 
     document.body.classList.add('quiz-active');
     document.getElementById('setup-screen').classList.add('hidden');
@@ -656,6 +708,8 @@
   function tornaAllaHome() {
     sessioneAttiva = false;
     inAttesaProssima = false;
+    sessioneCompletata = false;
+    codaVerbi = [];
     document.body.classList.remove('quiz-active');
     document.getElementById('home-btn').classList.add('hidden');
     document.getElementById('stats').classList.add('hidden');
@@ -681,9 +735,25 @@
   }
 
   function prossimaDomanda() {
-    if (!verbiAttivi.length) return;
+    const input = document.getElementById('answer-input');
+    const feedback = document.getElementById('feedback');
 
-    const verbo = verbiAttivi[Math.floor(Math.random() * verbiAttivi.length)];
+    if (domandeProposte >= maxDomande || !codaVerbi.length) {
+      sessioneCompletata = true;
+      inAttesaProssima = false;
+      domandaCorrente = null;
+      document.getElementById('prompt-word').textContent = 'Sessione completata';
+      input.value = '';
+      input.disabled = true;
+      feedback.className = 'feedback correct';
+      feedback.innerHTML = `Hai completato ${totale} verbi su ${maxDomande} senza ripetizioni.`;
+      document.getElementById('main-btn').textContent = 'Ricomincia sessione';
+      return;
+    }
+
+    const verbo = codaVerbi.pop();
+    domandeProposte++;
+
     const dirsArray = [...state.dirs];
     const tensesArray = [...state.tenses];
 
@@ -722,12 +792,10 @@
     document.getElementById('badge-tense').textContent = labelTense;
     document.getElementById('prompt-word').textContent = prompt;
 
-    const input = document.getElementById('answer-input');
     input.value = '';
     input.disabled = false;
     input.focus();
 
-    const feedback = document.getElementById('feedback');
     feedback.className = 'feedback';
     feedback.innerHTML = '';
 
@@ -736,6 +804,7 @@
   }
 
   function verificaRisposta() {
+    if (!domandaCorrente) return;
     const input = document.getElementById('answer-input');
     const utente = normalizza(input.value);
     if (!utente) return;
@@ -744,7 +813,7 @@
     const isCorretta = domandaCorrente.risposteAccettate.includes(utente);
     if (isCorretta) corrette++;
 
-    document.getElementById('stats').textContent = `Corrette: ${corrette} / ${totale}`;
+    document.getElementById('stats').textContent = `Corrette: ${corrette} / ${maxDomande}`;
 
     const feedback = document.getElementById('feedback');
     const v = domandaCorrente.verbo;
@@ -763,6 +832,10 @@
   }
 
   function gestisciInvio() {
+    if (sessioneCompletata) {
+      avviaAllenamento();
+      return;
+    }
     if (inAttesaProssima) {
       prossimaDomanda();
     } else {
