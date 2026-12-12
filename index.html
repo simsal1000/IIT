@@ -108,11 +108,6 @@
       letter-spacing: 0.03em;
     }
 
-    .control-sublabel {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
     .toggle-group {
       display: flex;
       gap: 8px;
@@ -218,33 +213,15 @@
     /* Schermata allenamento */
     .quiz-topbar {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-start;
       align-items: center;
       margin-bottom: 12px;
-      gap: 8px;
-      flex-wrap: wrap;
     }
 
     .mode-summary {
       font-size: 0.8rem;
       color: var(--muted);
       font-weight: 600;
-    }
-
-    .secondary-btn {
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--primary);
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .secondary-btn:hover {
-      background: #dbeafe;
     }
 
     .card-box {
@@ -379,13 +356,6 @@
       border: 1px solid #fca5a5;
     }
 
-    .hint-text {
-      margin-top: 10px;
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
     .load-status {
       margin-top: 8px;
       text-align: center;
@@ -411,7 +381,6 @@
     <div class="controls">
       <div class="control-group">
         <span class="control-label">Direzione lingua</span>
-        <span class="control-sublabel">Scegli se tradurre dall'italiano, dal tedesco o in modo misto</span>
         <div class="toggle-group">
           <button type="button" id="btn-it-de" class="toggle-btn active" onclick="toggleDir('it-de')">IT → DE</button>
           <button type="button" id="btn-de-it" class="toggle-btn" onclick="toggleDir('de-it')">DE → IT</button>
@@ -420,7 +389,6 @@
 
       <div class="control-group">
         <span class="control-label">Tempo verbale</span>
-        <span class="control-sublabel">Scegli presente/infinito, passato (Perfekt) o entrambi</span>
         <div class="toggle-group">
           <button type="button" id="btn-pres" class="toggle-btn active" onclick="toggleTense('pres')">Presente</button>
           <button type="button" id="btn-past" class="toggle-btn" onclick="toggleTense('past')">Passato (Perfekt)</button>
@@ -429,7 +397,6 @@
 
       <div class="control-group">
         <span class="control-label">Gruppo di verbi (indici)</span>
-        <span class="control-sublabel" id="range-sublabel">Seleziona l'intervallo di indice</span>
         <div class="range-inputs">
           <div class="range-field">
             <label for="idx-start">Indice iniziale</label>
@@ -442,11 +409,10 @@
           </div>
         </div>
         <div class="preset-chips" id="preset-chips">
-          <button type="button" class="chip-btn" onclick="impostaGruppo(1, 50)">1–50 (Essenziali)</button>
-          <button type="button" class="chip-btn" onclick="impostaGruppo(51, 120)">51–120</button>
-          <button type="button" class="chip-btn" onclick="impostaGruppo(121, 220)">121–220</button>
-          <button type="button" class="chip-btn" onclick="impostaGruppo(221, 300)">221–300</button>
-          <button type="button" class="chip-btn" onclick="impostaGruppo(1, 300)">Tutti</button>
+          <button type="button" class="chip-btn" onclick="impostaGruppo(1, 50)">1-50</button>
+          <button type="button" class="chip-btn" onclick="impostaGruppo(1, 100)">1-100</button>
+          <button type="button" class="chip-btn" onclick="impostaGruppo(1, 200)">1-200</button>
+          <button type="button" class="chip-btn" onclick="impostaGruppoTutti()">Tutti</button>
         </div>
         <div id="range-info" class="range-info">Verbi inclusi: 300</div>
       </div>
@@ -462,7 +428,6 @@
   <section id="quiz-screen" class="hidden">
     <div class="quiz-topbar">
       <span id="mode-summary" class="mode-summary"></span>
-      <button type="button" class="secondary-btn" onclick="tornaAllaHome()">← Cambia modalità</button>
     </div>
 
     <div class="card-box">
@@ -495,7 +460,6 @@
     </div>
 
     <div id="feedback" class="feedback"></div>
-    <div class="hint-text">Premi Invio per verificare e di nuovo Invio per passare al verbo successivo</div>
   </section>
 </div>
 
@@ -533,9 +497,6 @@
       state.startIdx = 1;
       state.endIdx = maxIdx;
 
-      document.getElementById('range-sublabel').textContent =
-        `Seleziona l'intervallo di indice (da 1 a ${maxIdx})`;
-
       aggiornaInfoGruppo();
 
       startBtn.disabled = false;
@@ -556,6 +517,11 @@
     startInput.value = Math.max(1, Math.min(inizio, maxIdx));
     endInput.value = Math.max(1, Math.min(fine, maxIdx));
     aggiornaInfoGruppo();
+  }
+
+  function impostaGruppoTutti() {
+    const maxIdx = verbi.length || 300;
+    impostaGruppo(1, maxIdx);
   }
 
   function normalizzaIntervallo() {
@@ -653,14 +619,6 @@
     document.getElementById('quiz-screen').classList.remove('hidden');
 
     prossimaDomanda();
-  }
-
-  function tornaAllaHome() {
-    sessioneAttiva = false;
-    aggiornaInfoGruppo();
-    document.getElementById('quiz-screen').classList.add('hidden');
-    document.getElementById('stats').classList.add('hidden');
-    document.getElementById('setup-screen').classList.remove('hidden');
   }
 
   function inserisciCarattere(char) {
