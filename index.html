@@ -17,6 +17,9 @@
       --success-bg: #dcfce7;
       --error: #dc2626;
       --error-bg: #fee2e2;
+      --warning: #a16207;
+      --warning-bg: #fef9c3;
+      --warning-border: #fde047;
     }
 
     * {
@@ -405,6 +408,13 @@
       border: 1px solid #fca5a5;
     }
 
+    .feedback.retry {
+      display: block;
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+    }
+
     .conj-box {
       margin-top: 8px;
       padding-top: 7px;
@@ -632,6 +642,7 @@
   let codaDomande = [];
   let risposteSbagliate = [];
   let domandaCorrente = null;
+  let tentativoCorrente = 1;
   let inAttesaProssima = false;
   let sessioneCompletata = false;
   let sessioneAttiva = false;
@@ -840,6 +851,33 @@
     ].join('<br>');
   }
 
+  function haUnaSolaLetteraSbagliata(utente, bersaglio) {
+    const lenA = utente.length;
+    const lenB = bersaglio.length;
+    if (Math.abs(lenA - lenB) > 1) return false;
+
+    const dp = Array.from({ length: lenA + 1 }, () => new Array(lenB + 1).fill(0));
+    for (let i = 0; i <= lenA; i++) dp[i][0] = i;
+    for (let j = 0; j <= lenB; j++) dp[0][j] = j;
+
+    for (let i = 1; i <= lenA; i++) {
+      for (let j = 1; j <= lenB; j++) {
+        const costo = utente[i - 1] === bersaglio[j - 1] ? 0 : 1;
+        dp[i][j] = Math.min(
+          dp[i - 1][j] + 1,
+          dp[i][j - 1] + 1,
+          dp[i - 1][j - 1] + costo
+        );
+      }
+    }
+
+    return dp[lenA][lenB] === 1;
+  }
+
+  function eErroreDiUnaLettera(utente, risposteAccettate) {
+    return risposteAccettate.some(accettata => haUnaSolaLetteraSbagliata(utente, accettata));
+  }
+
   function avviaAllenamento() {
     if (!verbi.length) return;
 
@@ -922,6 +960,7 @@
 
   function inserisciCarattere(char) {
     const input = document.getElementById('answer-input');
+    if (input.disabled) return;
     const start = input.selectionStart;
     const end = input.selectionEnd;
     const val = input.value;
@@ -983,6 +1022,7 @@
     }
 
     domandaCorrente = codaDomande.pop();
+    tentativoCorrente = 1;
 
     document.getElementById('badge-dir').textContent = domandaCorrente.labelDir;
     document.getElementById('badge-tense').textContent = domandaCorrente.labelTense;
@@ -1008,8 +1048,23 @@
     const utente = normalizza(grezza);
     if (!utente) return;
 
-    totale++;
     const isCorretta = domandaCorrente.risposteAccettate.includes(utente);
+    const feedback = document.getElementById('feedback');
+    const v = domandaCorrente.verbo;
+
+    if (!isCorretta && tentativoCorrente === 1 && eErroreDiUnaLettera(utente, domandaCorrente.risposteAccettate)) {
+      tentativoCorrente = 2;
+      feedback.className = 'feedback retry';
+      feedback.innerHTML = `<strong>Riprova!</strong> C'è solo una lettera sbagliata: hai un secondo tentativo.`;
+      input.disabled = false;
+      input.focus();
+      input.select();
+      document.getElementById('main-btn').textContent = 'Verifica';
+      inAttesaProssima = false;
+      return;
+    }
+
+    totale++;
     if (isCorretta) {
       corrette++;
     } else {
@@ -1025,8 +1080,6 @@
 
     document.getElementById('stats').textContent = `Corrette: ${corrette} / ${maxDomande}`;
 
-    const feedback = document.getElementById('feedback');
-    const v = domandaCorrente.verbo;
     const conjHtml = `<div class="conj-box">${formattaConiugazione(v)}</div>`;
 
     if (isCorretta) {
