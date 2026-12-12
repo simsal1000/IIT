@@ -365,6 +365,24 @@
       cursor: not-allowed;
     }
 
+    .secondary-btn {
+      width: 100%;
+      padding: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .secondary-btn:hover {
+      background: #dbeafe;
+      border-color: var(--primary);
+    }
+
     .feedback {
       padding: 10px 12px;
       border-radius: 10px;
@@ -385,6 +403,70 @@
       background: var(--error-bg);
       color: var(--error);
       border: 1px solid #fca5a5;
+    }
+
+    .summary-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .summary-empty {
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #86efac;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .mistakes-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 210px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .mistake-item {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--error-bg);
+      border: 1px solid #fca5a5;
+      color: var(--text);
+      font-size: 0.85rem;
+      line-height: 1.35;
+    }
+
+    .mistake-prompt {
+      font-weight: 700;
+      color: var(--error);
+    }
+
+    .mistake-given {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .mistake-forms {
+      font-size: 0.83rem;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .load-status {
@@ -486,47 +568,66 @@
       <span id="mode-summary" class="mode-summary"></span>
     </div>
 
-    <div class="card-box">
-      <div class="badges">
-        <span id="badge-dir" class="badge">IT → DE</span>
-        <span id="badge-tense" class="badge tense">Presente / Infinito</span>
-      </div>
-      <div id="prompt-word" class="prompt-word"></div>
-    </div>
-
-    <div class="input-area">
-      <input
-        type="text"
-        id="answer-input"
-        placeholder="Scrivi qui la traduzione..."
-        autocomplete="off"
-        autocapitalize="none"
-        spellcheck="false"
-      />
-
-      <div class="umlaut-bar">
-        <button type="button" class="umlaut-btn" onclick="inserisciCarattere('ä')">ä</button>
-        <button type="button" class="umlaut-btn" onclick="inserisciCarattere('ö')">ö</button>
-        <button type="button" class="umlaut-btn" onclick="inserisciCarattere('ü')">ü</button>
-        <button type="button" class="umlaut-btn" onclick="inserisciCarattere('ß')">ß</button>
+    <div id="active-question-area">
+      <div class="card-box">
+        <div class="badges">
+          <span id="badge-dir" class="badge">IT → DE</span>
+          <span id="badge-tense" class="badge tense">Presente / Infinito</span>
+        </div>
+        <div id="prompt-word" class="prompt-word"></div>
       </div>
 
-      <button id="main-btn" class="action-btn" onclick="gestisciInvio()">Verifica</button>
+      <div class="input-area">
+        <input
+          type="text"
+          id="answer-input"
+          placeholder="Scrivi qui la traduzione..."
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+        />
+
+        <div class="umlaut-bar">
+          <button type="button" class="umlaut-btn" onclick="inserisciCarattere('ä')">ä</button>
+          <button type="button" class="umlaut-btn" onclick="inserisciCarattere('ö')">ö</button>
+          <button type="button" class="umlaut-btn" onclick="inserisciCarattere('ü')">ü</button>
+          <button type="button" class="umlaut-btn" onclick="inserisciCarattere('ß')">ß</button>
+        </div>
+
+        <button id="main-btn" class="action-btn" onclick="gestisciInvio()">Verifica</button>
+      </div>
+
+      <div id="feedback" class="feedback"></div>
     </div>
 
-    <div id="feedback" class="feedback"></div>
+    <div id="summary-area" class="summary-box hidden">
+      <div id="summary-title" class="summary-title">Risposte sbagliate</div>
+      <div id="summary-empty" class="summary-empty hidden">
+        Nessuna risposta sbagliata! Ottimo lavoro.
+      </div>
+      <ul id="mistakes-list" class="mistakes-list hidden"></ul>
+      <div class="summary-actions">
+        <button type="button" id="retry-mistakes-btn" class="action-btn hidden" onclick="ripetiSbagliate()">
+          Ripeti risposte sbagliate
+        </button>
+        <button type="button" class="secondary-btn" onclick="avviaAllenamento()">
+          Ricomincia sessione
+        </button>
+      </div>
+    </div>
   </section>
 </div>
 
 <script>
   let verbi = [];
-  let codaVerbi = [];
+  let codaDomande = [];
+  let risposteSbagliate = [];
   let domandaCorrente = null;
   let inAttesaProssima = false;
   let sessioneCompletata = false;
   let sessioneAttiva = false;
+  let modalitaRipasso = false;
   let maxDomande = 50;
-  let domandeProposte = 0;
   let totale = 0;
   let corrette = 0;
 
@@ -657,30 +758,7 @@
     return copia;
   }
 
-  function avviaAllenamento() {
-    if (!verbi.length) return;
-
-    const { start, end } = normalizzaIntervallo();
-    const numDomande = normalizzaNumDomande();
-
-    document.getElementById('idx-start').value = start;
-    document.getElementById('idx-end').value = end;
-    document.getElementById('num-questions').value = numDomande;
-
-    const verbiIntervallo = verbi.slice(start - 1, end);
-    codaVerbi = mescolaArray(verbiIntervallo);
-    maxDomande = Math.min(numDomande, codaVerbi.length);
-
-    domandeProposte = 0;
-    totale = 0;
-    corrette = 0;
-    sessioneAttiva = true;
-    sessioneCompletata = false;
-
-    document.getElementById('stats').textContent = `Corrette: 0 / ${maxDomande}`;
-    document.getElementById('stats').classList.remove('hidden');
-    document.getElementById('home-btn').classList.remove('hidden');
-
+  function getEtichetteModalita() {
     const dirText =
       state.dirs.size === 2
         ? 'IT ↔ DE'
@@ -695,12 +773,113 @@
         ? 'Presente'
         : 'Passato';
 
+    return { dirText, tenseText };
+  }
+
+  function preparaDomandaDaVerbo(verbo) {
+    const dirsArray = [...state.dirs];
+    const tensesArray = [...state.tenses];
+
+    const dir = dirsArray[Math.floor(Math.random() * dirsArray.length)];
+    const tense = tensesArray[Math.floor(Math.random() * tensesArray.length)];
+
+    return costruisciDomanda(verbo, dir, tense);
+  }
+
+  function costruisciDomanda(verbo, dir, tense) {
+    const formaTedesca = tense === 'pres' ? verbo.de : verbo.perf;
+    const labelDir = dir === 'it-de' ? 'IT → DE' : 'DE → IT';
+    const labelTense = tense === 'pres' ? 'Presente / Infinito' : 'Passato (Perfekt)';
+
+    let prompt = '';
+    let risposteAccettate = [];
+    let rispostaCompleta = '';
+
+    if (dir === 'it-de') {
+      prompt = verbo.it;
+      risposteAccettate = [normalizza(formaTedesca)];
+      rispostaCompleta = formaTedesca;
+    } else {
+      prompt = formaTedesca;
+      const parti = verbo.it.split('/').map(s => normalizza(s)).filter(Boolean);
+      risposteAccettate = [normalizza(verbo.it), ...parti];
+      rispostaCompleta = verbo.it;
+    }
+
+    return {
+      verbo,
+      dir,
+      tense,
+      labelDir,
+      labelTense,
+      prompt,
+      risposteAccettate,
+      rispostaCompleta
+    };
+  }
+
+  function avviaAllenamento() {
+    if (!verbi.length) return;
+
+    const { start, end } = normalizzaIntervallo();
+    const numDomande = normalizzaNumDomande();
+
+    document.getElementById('idx-start').value = start;
+    document.getElementById('idx-end').value = end;
+    document.getElementById('num-questions').value = numDomande;
+
+    const verbiMescolati = mescolaArray(verbi.slice(start - 1, end));
+    const selezionati = verbiMescolati.slice(0, Math.min(numDomande, verbiMescolati.length));
+    codaDomande = selezionati.map(v => preparaDomandaDaVerbo(v));
+
+    maxDomande = codaDomande.length;
+    risposteSbagliate = [];
+    modalitaRipasso = false;
+    totale = 0;
+    corrette = 0;
+    sessioneAttiva = true;
+    sessioneCompletata = false;
+
+    document.getElementById('stats').textContent = `Corrette: 0 / ${maxDomande}`;
+    document.getElementById('stats').classList.remove('hidden');
+    document.getElementById('home-btn').classList.remove('hidden');
+
+    const { dirText, tenseText } = getEtichetteModalita();
     document.getElementById('mode-summary').textContent =
       `${dirText} · ${tenseText} · ${maxDomande} domande · Indici ${start}–${end}`;
 
+    document.getElementById('summary-area').classList.add('hidden');
+    document.getElementById('active-question-area').classList.remove('hidden');
     document.body.classList.add('quiz-active');
     document.getElementById('setup-screen').classList.add('hidden');
     document.getElementById('quiz-screen').classList.remove('hidden');
+
+    prossimaDomanda();
+  }
+
+  function ripetiSbagliate() {
+    if (!risposteSbagliate.length) return;
+
+    const daRipetere = mescolaArray(risposteSbagliate).map(item =>
+      costruisciDomanda(item.verbo, item.dir, item.tense)
+    );
+
+    codaDomande = daRipetere;
+    maxDomande = codaDomande.length;
+    risposteSbagliate = [];
+    modalitaRipasso = true;
+    totale = 0;
+    corrette = 0;
+    sessioneAttiva = true;
+    sessioneCompletata = false;
+
+    document.getElementById('stats').textContent = `Corrette: 0 / ${maxDomande}`;
+    const { dirText, tenseText } = getEtichetteModalita();
+    document.getElementById('mode-summary').textContent =
+      `Ripasso errori · ${dirText} · ${tenseText} · ${maxDomande} domande`;
+
+    document.getElementById('summary-area').classList.add('hidden');
+    document.getElementById('active-question-area').classList.remove('hidden');
 
     prossimaDomanda();
   }
@@ -709,7 +888,9 @@
     sessioneAttiva = false;
     inAttesaProssima = false;
     sessioneCompletata = false;
-    codaVerbi = [];
+    modalitaRipasso = false;
+    codaDomande = [];
+    risposteSbagliate = [];
     document.body.classList.remove('quiz-active');
     document.getElementById('home-btn').classList.add('hidden');
     document.getElementById('stats').classList.add('hidden');
@@ -734,68 +915,63 @@
       .replace(/\s+/g, ' ');
   }
 
-  function prossimaDomanda() {
-    const input = document.getElementById('answer-input');
-    const feedback = document.getElementById('feedback');
+  function mostraRiepilogoErrori() {
+    sessioneCompletata = true;
+    inAttesaProssima = false;
+    domandaCorrente = null;
 
-    if (domandeProposte >= maxDomande || !codaVerbi.length) {
-      sessioneCompletata = true;
-      inAttesaProssima = false;
-      domandaCorrente = null;
-      document.getElementById('prompt-word').textContent = 'Sessione completata';
-      input.value = '';
-      input.disabled = true;
-      feedback.className = 'feedback correct';
-      feedback.innerHTML = `Hai completato ${totale} verbi su ${maxDomande} senza ripetizioni.`;
-      document.getElementById('main-btn').textContent = 'Ricomincia sessione';
+    document.getElementById('active-question-area').classList.add('hidden');
+    document.getElementById('summary-area').classList.remove('hidden');
+
+    const summaryTitle = document.getElementById('summary-title');
+    const summaryEmpty = document.getElementById('summary-empty');
+    const mistakesList = document.getElementById('mistakes-list');
+    const retryBtn = document.getElementById('retry-mistakes-btn');
+
+    mistakesList.innerHTML = '';
+
+    if (!risposteSbagliate.length) {
+      summaryTitle.textContent = 'Sessione completata';
+      summaryEmpty.classList.remove('hidden');
+      mistakesList.classList.add('hidden');
+      retryBtn.classList.add('hidden');
       return;
     }
 
-    const verbo = codaVerbi.pop();
-    domandeProposte++;
+    summaryTitle.textContent = `Risposte sbagliate (${risposteSbagliate.length})`;
+    summaryEmpty.classList.add('hidden');
+    mistakesList.classList.remove('hidden');
+    retryBtn.classList.remove('hidden');
 
-    const dirsArray = [...state.dirs];
-    const tensesArray = [...state.tenses];
+    for (const item of risposteSbagliate) {
+      const li = document.createElement('li');
+      li.className = 'mistake-item';
+      li.innerHTML =
+        `<div class="mistake-prompt">${item.prompt} → <span>${item.rispostaCompleta}</span></div>` +
+        `<div class="mistake-given">Tua risposta: ${item.rispostaUtente}</div>` +
+        `<div class="mistake-forms">Presente: <strong>${item.verbo.de}</strong> · Passato: <strong>${item.verbo.perf}</strong></div>`;
+      mistakesList.appendChild(li);
+    }
+  }
 
-    const dir = dirsArray[Math.floor(Math.random() * dirsArray.length)];
-    const tense = tensesArray[Math.floor(Math.random() * tensesArray.length)];
-
-    const formaTedesca = tense === 'pres' ? verbo.de : verbo.perf;
-    const labelDir = dir === 'it-de' ? 'IT → DE' : 'DE → IT';
-    const labelTense = tense === 'pres' ? 'Presente / Infinito' : 'Passato (Perfekt)';
-
-    let prompt = '';
-    let risposteAccettate = [];
-    let rispostaCompleta = '';
-
-    if (dir === 'it-de') {
-      prompt = verbo.it;
-      risposteAccettate = [normalizza(formaTedesca)];
-      rispostaCompleta = formaTedesca;
-    } else {
-      prompt = formaTedesca;
-      const parti = verbo.it.split('/').map(s => normalizza(s)).filter(Boolean);
-      risposteAccettate = [normalizza(verbo.it), ...parti];
-      rispostaCompleta = verbo.it;
+  function prossimaDomanda() {
+    if (!codaDomande.length) {
+      mostraRiepilogoErrori();
+      return;
     }
 
-    domandaCorrente = {
-      verbo,
-      dir,
-      tense,
-      prompt,
-      risposteAccettate,
-      rispostaCompleta
-    };
+    domandaCorrente = codaDomande.pop();
 
-    document.getElementById('badge-dir').textContent = labelDir;
-    document.getElementById('badge-tense').textContent = labelTense;
-    document.getElementById('prompt-word').textContent = prompt;
+    document.getElementById('badge-dir').textContent = domandaCorrente.labelDir;
+    document.getElementById('badge-tense').textContent = domandaCorrente.labelTense;
+    document.getElementById('prompt-word').textContent = domandaCorrente.prompt;
 
+    const input = document.getElementById('answer-input');
     input.value = '';
     input.disabled = false;
     input.focus();
 
+    const feedback = document.getElementById('feedback');
     feedback.className = 'feedback';
     feedback.innerHTML = '';
 
@@ -806,12 +982,24 @@
   function verificaRisposta() {
     if (!domandaCorrente) return;
     const input = document.getElementById('answer-input');
-    const utente = normalizza(input.value);
+    const grezza = input.value.trim();
+    const utente = normalizza(grezza);
     if (!utente) return;
 
     totale++;
     const isCorretta = domandaCorrente.risposteAccettate.includes(utente);
-    if (isCorretta) corrette++;
+    if (isCorretta) {
+      corrette++;
+    } else {
+      risposteSbagliate.push({
+        verbo: domandaCorrente.verbo,
+        dir: domandaCorrente.dir,
+        tense: domandaCorrente.tense,
+        prompt: domandaCorrente.prompt,
+        rispostaCompleta: domandaCorrente.rispostaCompleta,
+        rispostaUtente: grezza
+      });
+    }
 
     document.getElementById('stats').textContent = `Corrette: ${corrette} / ${maxDomande}`;
 
@@ -833,7 +1021,11 @@
 
   function gestisciInvio() {
     if (sessioneCompletata) {
-      avviaAllenamento();
+      if (risposteSbagliate.length) {
+        ripetiSbagliate();
+      } else {
+        avviaAllenamento();
+      }
       return;
     }
     if (inAttesaProssima) {
