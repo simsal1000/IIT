@@ -169,7 +169,7 @@
       transition: all 0.15s ease;
     }
 
-    .toggle-btn:hover {
+    .toggle-btn:hover:not(:disabled) {
       border-color: var(--primary);
       color: var(--primary);
     }
@@ -178,6 +178,11 @@
       background: var(--primary);
       border-color: var(--primary);
       color: #fff;
+    }
+
+    .toggle-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
     /* Selezione gruppo / indici e numero domande */
@@ -299,11 +304,24 @@
       border: 1px solid #cbd5e1;
     }
 
+    .badge.pronoun {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
     .prompt-word {
       font-size: 1.45rem;
       font-weight: 700;
       line-height: 1.25;
       color: var(--text);
+    }
+
+    .prompt-pronoun {
+      margin-top: 6px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
     }
 
     .input-area {
@@ -598,6 +616,13 @@
       </div>
 
       <div class="control-group">
+        <span class="control-label">Esercizio extra</span>
+        <div class="toggle-group">
+          <button type="button" id="btn-coniuga" class="toggle-btn" onclick="toggleConiuga()">Coniuga</button>
+        </div>
+      </div>
+
+      <div class="control-group">
         <span class="control-label">Numero di domande</span>
         <div class="range-inputs">
           <div class="range-field">
@@ -646,8 +671,10 @@
         <div class="badges">
           <span id="badge-dir" class="badge">IT → DE</span>
           <span id="badge-tense" class="badge tense">Presente / Infinito</span>
+          <span id="badge-pronoun" class="badge pronoun hidden">ich</span>
         </div>
         <div id="prompt-word" class="prompt-word"></div>
+        <div id="prompt-pronoun" class="prompt-pronoun hidden"></div>
       </div>
 
       <div class="input-area">
@@ -700,6 +727,8 @@
 </div>
 
 <script>
+  const PRONOMI_CONIUGA = ['ich', 'du', 'er/sie/es', 'ihr'];
+
   let verbi = [];
   let codaDomande = [];
   let risposteSbagliate = [];
@@ -717,6 +746,7 @@
   const state = {
     dirs: new Set(['it-de']),
     tenses: new Set(['pres']),
+    coniuga: false,
     numQuestions: 50,
     startIdx: 1,
     endIdx: 300
@@ -747,6 +777,8 @@
       state.endIdx = maxIdx;
       state.numQuestions = parseInt(numInput.value, 10) || 50;
 
+      aggiornaStatoConiuga();
+
       startBtn.disabled = false;
       startBtn.textContent = 'Inizia allenamento';
       loadStatus.textContent = `${maxIdx} verbi caricati da verbi.json`;
@@ -756,6 +788,26 @@
         'Impossibile caricare verbi.json. Avvia tramite server locale (es. Live Server).';
       console.error(err);
     }
+  }
+
+  function puoUsareConiuga() {
+    return state.dirs.has('it-de') && state.tenses.has('pres');
+  }
+
+  function aggiornaStatoConiuga() {
+    const btnConiuga = document.getElementById('btn-coniuga');
+    const compatibile = puoUsareConiuga();
+    if (!compatibile && state.coniuga) {
+      state.coniuga = false;
+    }
+    btnConiuga.disabled = !compatibile;
+    btnConiuga.classList.toggle('active', state.coniuga);
+  }
+
+  function toggleConiuga() {
+    if (!puoUsareConiuga()) return;
+    state.coniuga = !state.coniuga;
+    document.getElementById('btn-coniuga').classList.toggle('active', state.coniuga);
   }
 
   function normalizzaNumDomande() {
@@ -820,6 +872,7 @@
       state.dirs.add(dir);
     }
     document.getElementById(`btn-${dir}`).classList.toggle('active');
+    aggiornaStatoConiuga();
   }
 
   function toggleTense(tense) {
@@ -830,6 +883,7 @@
       state.tenses.add(tense);
     }
     document.getElementById(`btn-${tense}`).classList.toggle('active');
+    aggiornaStatoConiuga();
   }
 
   function selezionaAusiliare(aux) {
@@ -857,6 +911,16 @@
     return { ausiliare, participio };
   }
 
+  function getChiaveConiugazione(pronome) {
+    return pronome === 'er/sie/es' ? 'er_sie_es' : pronome;
+  }
+
+  function estraiVariantiForma(formaRaw) {
+    if (!formaRaw) return [];
+    const parti = String(formaRaw).split('/').map(p => normalizza(p)).filter(Boolean);
+    return parti.length ? [normalizza(String(formaRaw)), ...parti] : [normalizza(String(formaRaw))];
+  }
+
   function mescolaArray(lista) {
     const copia = [...lista];
     for (let i = copia.length - 1; i > 0; i--) {
@@ -881,7 +945,9 @@
         ? 'Presente'
         : 'Passato';
 
-    return { dirText, tenseText };
+    const extraText = state.coniuga ? ' · Coniuga' : '';
+
+    return { dirText, tenseText, extraText };
   }
 
   function preparaDomandaDaVerbo(verbo) {
@@ -890,22 +956,37 @@
 
     const dir = dirsArray[Math.floor(Math.random() * dirsArray.length)];
     const tense = tensesArray[Math.floor(Math.random() * tensesArray.length)];
+    const usaConiuga = state.coniuga && dir === 'it-de' && tense === 'pres' && verbo.pres_conj;
+    const pronome = usaConiuga
+      ? PRONOMI_CONIUGA[Math.floor(Math.random() * PRONOMI_CONIUGA.length)]
+      : null;
 
-    return costruisciDomanda(verbo, dir, tense);
+    return costruisciDomanda(verbo, dir, tense, pronome);
   }
 
-  function costruisciDomanda(verbo, dir, tense) {
+  function costruisciDomanda(verbo, dir, tense, pronomeSalvato = null) {
     const formaTedesca = tense === 'pres' ? verbo.de : verbo.perf;
     const labelDir = dir === 'it-de' ? 'IT → DE' : 'DE → IT';
     const labelTense = tense === 'pres' ? 'Presente / Infinito' : 'Passato (Perfekt)';
     const usaSelettoreAux = dir === 'it-de' && tense === 'past';
+    const usaConiuga = state.coniuga && dir === 'it-de' && tense === 'pres' && verbo.pres_conj;
 
     let prompt = '';
     let risposteAccettate = [];
     let rispostaCompleta = '';
     let ausiliareCorretto = null;
+    let pronome = null;
 
-    if (dir === 'it-de') {
+    if (usaConiuga) {
+      pronome = pronomeSalvato && PRONOMI_CONIUGA.includes(pronomeSalvato)
+        ? pronomeSalvato
+        : PRONOMI_CONIUGA[Math.floor(Math.random() * PRONOMI_CONIUGA.length)];
+      const chiave = getChiaveConiugazione(pronome);
+      const formaConiugata = verbo.pres_conj[chiave] || formaTedesca;
+      prompt = verbo.it;
+      risposteAccettate = [...new Set(estraiVariantiForma(formaConiugata))];
+      rispostaCompleta = `${pronome} ${formaConiugata}`;
+    } else if (dir === 'it-de') {
       prompt = verbo.it;
       if (usaSelettoreAux) {
         const { ausiliare, participio } = dividiPerfekt(formaTedesca);
@@ -927,6 +1008,7 @@
       verbo,
       dir,
       tense,
+      pronome,
       labelDir,
       labelTense,
       usaSelettoreAux,
@@ -1003,9 +1085,9 @@
     document.getElementById('stats').classList.remove('hidden');
     document.getElementById('home-btn').classList.remove('hidden');
 
-    const { dirText, tenseText } = getEtichetteModalita();
+    const { dirText, tenseText, extraText } = getEtichetteModalita();
     document.getElementById('mode-summary').textContent =
-      `${dirText} · ${tenseText} · ${maxDomande} domande · Indici ${start}–${end}`;
+      `${dirText} · ${tenseText}${extraText} · ${maxDomande} domande · Indici ${start}–${end}`;
 
     document.getElementById('summary-area').classList.add('hidden');
     document.getElementById('active-question-area').classList.remove('hidden');
@@ -1020,7 +1102,7 @@
     if (!risposteSbagliate.length) return;
 
     const daRipetere = mescolaArray(risposteSbagliate).map(item =>
-      costruisciDomanda(item.verbo, item.dir, item.tense)
+      costruisciDomanda(item.verbo, item.dir, item.tense, item.pronome)
     );
 
     codaDomande = daRipetere;
@@ -1033,9 +1115,9 @@
     sessioneCompletata = false;
 
     document.getElementById('stats').textContent = `Corrette: 0 / ${maxDomande}`;
-    const { dirText, tenseText } = getEtichetteModalita();
+    const { dirText, tenseText, extraText } = getEtichetteModalita();
     document.getElementById('mode-summary').textContent =
-      `Ripasso errori · ${dirText} · ${tenseText} · ${maxDomande} domande`;
+      `Ripasso errori · ${dirText} · ${tenseText}${extraText} · ${maxDomande} domande`;
 
     document.getElementById('summary-area').classList.add('hidden');
     document.getElementById('active-question-area').classList.remove('hidden');
@@ -1106,8 +1188,9 @@
     for (const item of risposteSbagliate) {
       const li = document.createElement('li');
       li.className = 'mistake-item';
+      const etichettaPrompt = item.pronome ? `${item.prompt} (${item.pronome})` : item.prompt;
       li.innerHTML =
-        `<div class="mistake-prompt">${item.prompt} → <span>${item.rispostaCompleta}</span></div>` +
+        `<div class="mistake-prompt">${etichettaPrompt} → <span>${item.rispostaCompleta}</span></div>` +
         `<div class="mistake-given">Tua risposta: ${item.rispostaUtente}</div>` +
         `<div class="mistake-forms">Presente: <strong>${item.verbo.de}</strong> · Passato: <strong>${item.verbo.perf}</strong></div>`;
       mistakesList.appendChild(li);
@@ -1127,6 +1210,19 @@
     document.getElementById('badge-tense').textContent = domandaCorrente.labelTense;
     document.getElementById('prompt-word').textContent = domandaCorrente.prompt;
 
+    const badgePronoun = document.getElementById('badge-pronoun');
+    const promptPronoun = document.getElementById('prompt-pronoun');
+
+    if (domandaCorrente.pronome) {
+      badgePronoun.textContent = domandaCorrente.pronome;
+      badgePronoun.classList.remove('hidden');
+      promptPronoun.textContent = `Coniuga per: ${domandaCorrente.pronome}`;
+      promptPronoun.classList.remove('hidden');
+    } else {
+      badgePronoun.classList.add('hidden');
+      promptPronoun.classList.add('hidden');
+    }
+
     const auxSelector = document.getElementById('aux-selector');
     const input = document.getElementById('answer-input');
 
@@ -1139,7 +1235,9 @@
       auxSelector.classList.add('hidden');
       resettaAusiliare();
       impostaStatoAusiliareDisabilitato(true);
-      input.placeholder = 'Scrivi qui la traduzione...';
+      input.placeholder = domandaCorrente.pronome
+        ? `Scrivi la forma per "${domandaCorrente.pronome}"...`
+        : 'Scrivi qui la traduzione...';
     }
 
     input.value = '';
@@ -1203,6 +1301,8 @@
     totale++;
     const rispostaMostrataUtente = domandaCorrente.usaSelettoreAux
       ? `${ausiliareSelezionato} ${grezza}`
+      : domandaCorrente.pronome
+      ? `${domandaCorrente.pronome} ${grezza}`
       : grezza;
     const rispostaMostrataCorretta = domandaCorrente.usaSelettoreAux
       ? `${domandaCorrente.ausiliareCorretto} ${domandaCorrente.rispostaCompleta}`
@@ -1215,6 +1315,7 @@
         verbo: domandaCorrente.verbo,
         dir: domandaCorrente.dir,
         tense: domandaCorrente.tense,
+        pronome: domandaCorrente.pronome,
         prompt: domandaCorrente.prompt,
         rispostaCompleta: rispostaMostrataCorretta,
         rispostaUtente: rispostaMostrataUtente
