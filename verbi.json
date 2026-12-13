@@ -274,7 +274,7 @@
   },
   {
     "de": "stehen",
-    "it": "stare in piedi / trovarsi dritto / essere collocato",
+    "it": "stare in piedi / trovarsi verticale / essere collocato",
     "perf": "hat gestanden",
     "pres_conj": {
       "ich": "stehe",
@@ -287,7 +287,7 @@
   },
   {
     "de": "liegen",
-    "it": "giacere / essere sdraiato / trovarsi in orizzontale",
+    "it": "stare sdraiato / essere sdraiato / trovarsi in orizzontale",
     "perf": "hat gelegen",
     "pres_conj": {
       "ich": "liege",
@@ -482,7 +482,7 @@
   },
   {
     "de": "stellen",
-    "it": "mettere in piedi / collocare / porre in posizione",
+    "it": "mettere in piedi / collocare / porre in verticale",
     "perf": "hat gestellt",
     "pres_conj": {
       "ich": "stelle",
@@ -495,7 +495,7 @@
   },
   {
     "de": "legen",
-    "it": "posare / appoggiare / mettere sdraiato",
+    "it": "mettere sdraiato / posare / porre in orizzontale",
     "perf": "hat gelegt",
     "pres_conj": {
       "ich": "lege",
