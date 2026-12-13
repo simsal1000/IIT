@@ -156,12 +156,12 @@
       gap: 8px;
     }
 
-    .toggle-btn {
+    button.toggle-btn {
       flex: 1;
       padding: 9px 12px;
       border: 1.5px solid var(--border);
-      background: #fff;
-      color: var(--muted);
+      background-color: #ffffff;
+      color: #475569;
       border-radius: 10px;
       font-size: 0.86rem;
       font-weight: 600;
@@ -169,18 +169,20 @@
       transition: all 0.15s ease;
     }
 
-    .toggle-btn:hover:not(:disabled) {
+    button.toggle-btn:hover:not(:disabled):not(.active) {
       border-color: var(--primary);
       color: var(--primary);
     }
 
-    .toggle-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
+    button.toggle-btn.active,
+    button.toggle-btn.active:hover,
+    button.toggle-btn.active:disabled {
+      background-color: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
     }
 
-    .toggle-btn:disabled {
+    button.toggle-btn:disabled {
       opacity: 0.5;
       cursor: not-allowed;
     }
