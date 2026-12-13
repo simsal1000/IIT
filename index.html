@@ -312,6 +312,58 @@
       gap: 8px;
     }
 
+    .aux-selector {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 7px 10px;
+    }
+
+    .aux-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .aux-buttons {
+      display: flex;
+      gap: 6px;
+    }
+
+    .aux-btn {
+      padding: 5px 14px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .aux-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .aux-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .aux-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
     input[type="text"] {
       width: 100%;
       padding: 11px 14px;
@@ -597,6 +649,14 @@
       </div>
 
       <div class="input-area">
+        <div id="aux-selector" class="aux-selector hidden">
+          <span class="aux-label">Ausiliare Perfekt</span>
+          <div class="aux-buttons">
+            <button type="button" id="btn-aux-ist" class="aux-btn active" onclick="selezionaAusiliare('ist')">ist</button>
+            <button type="button" id="btn-aux-hat" class="aux-btn" onclick="selezionaAusiliare('hat')">hat</button>
+          </div>
+        </div>
+
         <input
           type="text"
           id="answer-input"
@@ -642,6 +702,7 @@
   let codaDomande = [];
   let risposteSbagliate = [];
   let domandaCorrente = null;
+  let ausiliareSelezionato = 'ist';
   let tentativoCorrente = 1;
   let inAttesaProssima = false;
   let sessioneCompletata = false;
@@ -769,6 +830,25 @@
     document.getElementById(`btn-${tense}`).classList.toggle('active');
   }
 
+  function selezionaAusiliare(aux) {
+    ausiliareSelezionato = aux;
+    document.getElementById('btn-aux-ist').classList.toggle('active', aux === 'ist');
+    document.getElementById('btn-aux-hat').classList.toggle('active', aux === 'hat');
+    document.getElementById('answer-input').focus();
+  }
+
+  function impostaStatoAusiliareDisabilitato(disabilitato) {
+    document.getElementById('btn-aux-ist').disabled = disabilitato;
+    document.getElementById('btn-aux-hat').disabled = disabilitato;
+  }
+
+  function dividiPerfekt(perfText) {
+    const parti = perfText.trim().split(/\s+/);
+    const ausiliare = parti[0] || '';
+    const participio = parti.slice(1).join(' ');
+    return { ausiliare, participio };
+  }
+
   function mescolaArray(lista) {
     const copia = [...lista];
     for (let i = copia.length - 1; i > 0; i--) {
@@ -810,15 +890,24 @@
     const formaTedesca = tense === 'pres' ? verbo.de : verbo.perf;
     const labelDir = dir === 'it-de' ? 'IT → DE' : 'DE → IT';
     const labelTense = tense === 'pres' ? 'Presente / Infinito' : 'Passato (Perfekt)';
+    const usaSelettoreAux = dir === 'it-de' && tense === 'past';
 
     let prompt = '';
     let risposteAccettate = [];
     let rispostaCompleta = '';
+    let ausiliareCorretto = null;
 
     if (dir === 'it-de') {
       prompt = verbo.it;
-      risposteAccettate = [normalizza(formaTedesca)];
-      rispostaCompleta = formaTedesca;
+      if (usaSelettoreAux) {
+        const { ausiliare, participio } = dividiPerfekt(formaTedesca);
+        ausiliareCorretto = normalizza(ausiliare);
+        risposteAccettate = [normalizza(participio)];
+        rispostaCompleta = participio;
+      } else {
+        risposteAccettate = [normalizza(formaTedesca)];
+        rispostaCompleta = formaTedesca;
+      }
     } else {
       prompt = formaTedesca;
       const parti = verbo.it.split('/').map(s => normalizza(s)).filter(Boolean);
@@ -832,6 +921,8 @@
       tense,
       labelDir,
       labelTense,
+      usaSelettoreAux,
+      ausiliareCorretto,
       prompt,
       risposteAccettate,
       rispostaCompleta
@@ -1028,7 +1119,20 @@
     document.getElementById('badge-tense').textContent = domandaCorrente.labelTense;
     document.getElementById('prompt-word').textContent = domandaCorrente.prompt;
 
+    const auxSelector = document.getElementById('aux-selector');
     const input = document.getElementById('answer-input');
+
+    if (domandaCorrente.usaSelettoreAux) {
+      auxSelector.classList.remove('hidden');
+      selezionaAusiliare('ist');
+      impostaStatoAusiliareDisabilitato(false);
+      input.placeholder = 'Scrivi qui il participio passato...';
+    } else {
+      auxSelector.classList.add('hidden');
+      impostaStatoAusiliareDisabilitato(true);
+      input.placeholder = 'Scrivi qui la traduzione...';
+    }
+
     input.value = '';
     input.disabled = false;
     input.focus();
@@ -1048,14 +1152,31 @@
     const utente = normalizza(grezza);
     if (!utente) return;
 
-    const isCorretta = domandaCorrente.risposteAccettate.includes(utente);
+    const participioCorretto = domandaCorrente.risposteAccettate.includes(utente);
+    const ausiliareCorretto = !domandaCorrente.usaSelettoreAux
+      || normalizza(ausiliareSelezionato) === domandaCorrente.ausiliareCorretto;
+    const isCorretta = participioCorretto && ausiliareCorretto;
+
     const feedback = document.getElementById('feedback');
     const v = domandaCorrente.verbo;
 
-    if (!isCorretta && tentativoCorrente === 1 && eErroreDiUnaLettera(utente, domandaCorrente.risposteAccettate)) {
+    if (!isCorretta && tentativoCorrente === 1 && participioCorretto && !ausiliareCorretto) {
+      tentativoCorrente = 2;
+      feedback.className = 'feedback retry';
+      feedback.innerHTML = `<strong>Riprova!</strong> Il participio è corretto, ma controlla l'ausiliare (<strong>ist</strong> / <strong>hat</strong>).`;
+      impostaStatoAusiliareDisabilitato(false);
+      input.disabled = false;
+      input.focus();
+      document.getElementById('main-btn').textContent = 'Verifica';
+      inAttesaProssima = false;
+      return;
+    }
+
+    if (!isCorretta && tentativoCorrente === 1 && ausiliareCorretto && eErroreDiUnaLettera(utente, domandaCorrente.risposteAccettate)) {
       tentativoCorrente = 2;
       feedback.className = 'feedback retry';
       feedback.innerHTML = `<strong>Riprova!</strong> C'è solo una lettera sbagliata: hai un secondo tentativo.`;
+      impostaStatoAusiliareDisabilitato(false);
       input.disabled = false;
       input.focus();
       input.select();
@@ -1065,6 +1186,13 @@
     }
 
     totale++;
+    const rispostaMostrataUtente = domandaCorrente.usaSelettoreAux
+      ? `${ausiliareSelezionato} ${grezza}`
+      : grezza;
+    const rispostaMostrataCorretta = domandaCorrente.usaSelettoreAux
+      ? `${domandaCorrente.ausiliareCorretto} ${domandaCorrente.rispostaCompleta}`
+      : domandaCorrente.rispostaCompleta;
+
     if (isCorretta) {
       corrette++;
     } else {
@@ -1073,8 +1201,8 @@
         dir: domandaCorrente.dir,
         tense: domandaCorrente.tense,
         prompt: domandaCorrente.prompt,
-        rispostaCompleta: domandaCorrente.rispostaCompleta,
-        rispostaUtente: grezza
+        rispostaCompleta: rispostaMostrataCorretta,
+        rispostaUtente: rispostaMostrataUtente
       });
     }
 
@@ -1087,9 +1215,10 @@
       feedback.innerHTML = `<strong>Corretto!</strong><br>Presente: <strong>${v.de}</strong><br>Passato: <strong>${v.perf}</strong>${conjHtml}`;
     } else {
       feedback.className = 'feedback wrong';
-      feedback.innerHTML = `<strong>Sbagliato!</strong> Risposta: <strong>${domandaCorrente.rispostaCompleta}</strong><br>Presente: <strong>${v.de}</strong><br>Passato: <strong>${v.perf}</strong>${conjHtml}`;
+      feedback.innerHTML = `<strong>Sbagliato!</strong> Risposta: <strong>${rispostaMostrataCorretta}</strong><br>Presente: <strong>${v.de}</strong><br>Passato: <strong>${v.perf}</strong>${conjHtml}`;
     }
 
+    impostaStatoAusiliareDisabilitato(true);
     input.disabled = true;
     document.getElementById('main-btn').textContent = 'Prossimo verbo';
     inAttesaProssima = true;
